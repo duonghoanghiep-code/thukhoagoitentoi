@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { findSubject, pad, subjects } from '@/content/subjects';
+import { dLabel, findSubject, pad, subjects, viDate } from '@/content/subjects';
 import { Arrow, ArrowDisc } from '@/components/Lines';
 import { NotFound } from './NotFound';
 
@@ -19,7 +19,11 @@ export function SubjectPage() {
         <Arrow dir="left" /> Trang chính
       </Link>
 
-      <p className="eyebrow mt-10">Môn {pad(idx + 1)}</p>
+      <p className="eyebrow mt-10 flex gap-4">
+        <span>{pad(idx + 1)}</span>
+        <span className="text-bronze">{dLabel(s.examDate)}</span>
+        <span className="num">{viDate(s.examDate)}</span>
+      </p>
       <h1 className="mt-3 text-[44px] leading-[1.1] tracking-[-0.01em] sm:text-[60px]">{s.code}</h1>
       {s.name && <p className="mt-3 text-[18px] text-ink-2">{s.name}</p>}
 

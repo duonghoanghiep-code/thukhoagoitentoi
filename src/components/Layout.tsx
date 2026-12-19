@@ -13,9 +13,7 @@ function Header() {
           aria-label="Trang chính"
         >
           <Ring className="text-gold" />
-          <span>Thủ Khoa</span>
-          <span className="hidden text-ink-3 sm:inline">/</span>
-          <span className="hidden sm:inline">Gọi Tên Tôi</span>
+          <span className="hidden sm:inline">Thủ Khoa Gọi Tên Tôi</span>
         </Link>
         <nav aria-label="Các môn" className="-mr-2 flex gap-1 overflow-x-auto">
           {subjects.map((s) => (
