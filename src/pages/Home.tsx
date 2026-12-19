@@ -3,6 +3,10 @@ import { dLabel, pad, subjects, viDate } from '@/content/subjects';
 import { ArrowDisc, Motif } from '@/components/Lines';
 import { Timeline } from '@/components/Timeline';
 
+/** Amber glow corner per card, turning clockwise around the 2×2 grid:
+ *  BAS top-left → ELT1 top-right → Ling2 bottom-right → TTHCM bottom-left. */
+const GLOW = ['0% 0%', '100% 0%', '0% 100%', '100% 100%'];
+
 export function Home() {
   return (
     <>
@@ -30,7 +34,10 @@ export function Home() {
               className="group relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-[22px] border border-line bg-white p-8 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-gold-soft hover:shadow-[0_18px_40px_-28px_rgba(120,80,20,0.35)] sm:min-h-[260px]"
             >
               <span
-                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#fdf0d9] via-[#fdf6ea] to-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+                style={{
+                  background: `radial-gradient(120% 120% at ${GLOW[i % 4]}, #fcebcc 0%, #fdf5e7 38%, #ffffff 75%)`,
+                }}
                 aria-hidden
               />
               <Motif
