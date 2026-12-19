@@ -10,7 +10,7 @@ const GLOW = ['0% 0%', '100% 0%', '0% 100%', '100% 100%'];
 export function Home() {
   return (
     <>
-      <h1 className="text-[clamp(25px,7.4vw,64px)] leading-[1.1] tracking-[-0.01em] whitespace-nowrap uppercase">
+      <h1 className="text-[clamp(25px,7.4vw,64px)] leading-[1.1] tracking-[-0.01em] whitespace-nowrap text-center uppercase">
         Thủ khoa <span className="text-bronze">gọi tên</span> tôi
       </h1>
 
