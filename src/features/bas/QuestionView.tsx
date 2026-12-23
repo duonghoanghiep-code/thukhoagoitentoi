@@ -27,9 +27,42 @@ export type ViewProps<Q extends Question = Question> = {
 
 const RIGHT = 'border-ok bg-ok-soft';
 const WRONG = 'border-no bg-no-soft';
+/** Đáp án của câu làm sai hoặc bỏ trống. Màu xanh chỉ dành cho câu làm đúng. */
+const ANSWER = 'border-gold bg-gold-soft/50';
 const IDLE = 'border-line-2 bg-white';
 
-function Prompt({ children, compact }: { children: React.ReactNode; compact?: boolean }) {
+/** Dấu kết quả ở cuối câu hỏi: đúng, một nửa, sai (kể cả bỏ trống). */
+function Verdict({ value }: { value: number }) {
+  const [tone, label] =
+    value === 1
+      ? ['bg-ok text-white', 'Đúng']
+      : value > 0
+        ? ['bg-gold text-ink', 'Đúng một nửa']
+        : ['bg-no text-white', 'Sai'];
+  return (
+    <>
+      {'\u00a0'}
+      <span
+        role="img"
+        aria-label={label}
+        className={`ml-1 inline-grid size-6 place-items-center rounded-full align-middle text-[13px] leading-none font-normal ${tone}`}
+      >
+        {value === 1 ? <Check /> : value > 0 ? '½' : <Cross />}
+      </span>
+    </>
+  );
+}
+
+function Prompt({
+  children,
+  compact,
+  verdict,
+}: {
+  children: React.ReactNode;
+  compact?: boolean;
+  /** Điểm 0..1, chỉ có sau khi đã chấm. */
+  verdict?: number;
+}) {
   return (
     <div
       className={
@@ -39,14 +72,15 @@ function Prompt({ children, compact }: { children: React.ReactNode; compact?: bo
       }
     >
       {children}
+      {verdict !== undefined && <Verdict value={verdict} />}
     </div>
   );
 }
 
-function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
+function ChoiceView({ q, value, onChange, shown, mark, compact }: ViewProps<Choice>) {
   return (
     <>
-      <Prompt compact={compact}>
+      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
       <div
@@ -56,7 +90,8 @@ function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
       >
         {q.o.map((o, i) => {
           const picked = value === String(i);
-          const right = shown && i === q.a;
+          const right = shown && picked && i === q.a;
+          const answer = shown && !picked && i === q.a;
           const wrong = shown && picked && i !== q.a;
           return (
             <button
@@ -71,9 +106,11 @@ function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
                   ? RIGHT
                   : wrong
                     ? WRONG
-                    : picked
-                      ? 'border-gold bg-gold-soft/60'
-                      : `${IDLE} ${shown ? 'text-ink-2' : ''}`
+                    : answer
+                      ? ANSWER
+                      : picked
+                        ? 'border-gold bg-gold-soft/60'
+                        : `${IDLE} ${shown ? 'text-ink-2' : ''}`
               } ${shown ? 'cursor-default' : ''}`}
             >
               <span
@@ -82,7 +119,7 @@ function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
                     ? 'bg-ok text-white'
                     : wrong
                       ? 'bg-no text-white'
-                      : picked
+                      : picked || answer
                         ? 'bg-gold text-ink'
                         : 'bg-paper-2 text-ink-2'
                 }`}
@@ -100,10 +137,10 @@ function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
   );
 }
 
-function TrueFalseView({ q, value, onChange, shown, compact }: ViewProps<TrueFalse>) {
+function TrueFalseView({ q, value, onChange, shown, mark, compact }: ViewProps<TrueFalse>) {
   return (
     <>
-      <Prompt compact={compact}>
+      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
       <div
@@ -113,8 +150,10 @@ function TrueFalseView({ q, value, onChange, shown, compact }: ViewProps<TrueFal
       >
         {(['T', 'F'] as const).map((k) => {
           const picked = value === k;
-          const right = shown && (k === 'T') === q.a;
-          const wrong = shown && picked && !right;
+          const correct = (k === 'T') === q.a;
+          const right = shown && picked && correct;
+          const wrong = shown && picked && !correct;
+          const answer = shown && !picked && correct;
           return (
             <button
               key={k}
@@ -128,9 +167,11 @@ function TrueFalseView({ q, value, onChange, shown, compact }: ViewProps<TrueFal
                   ? `${RIGHT} text-ok`
                   : wrong
                     ? `${WRONG} text-no`
-                    : picked
-                      ? 'border-gold bg-gold-soft/60'
-                      : `${IDLE} ${shown ? 'text-ink-3' : ''}`
+                    : answer
+                      ? `${ANSWER} text-bronze`
+                      : picked
+                        ? 'border-gold bg-gold-soft/60'
+                        : `${IDLE} ${shown ? 'text-ink-3' : ''}`
               } ${shown ? 'cursor-default' : ''}`}
             >
               {k === 'T' ? 'TRUE' : 'FALSE'}
@@ -172,7 +213,7 @@ function GapView({
 
   return (
     <>
-      <Prompt compact={compact}>
+      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <span className={compact ? 'leading-[2.1]' : 'leading-[1.9]'}>
           <Rich text={before} />
           <span className="whitespace-nowrap">
@@ -181,7 +222,9 @@ function GapView({
                 {value.trim() && !ok && (
                   <span className="mr-2 text-no line-through decoration-1">{value.trim()}</span>
                 )}
-                <span className="border-b-[1.5px] border-ok px-1 font-normal text-ok">
+                <span
+                  className={`border-b-[1.5px] px-1 font-normal ${ok ? 'border-ok text-ok' : 'border-gold text-bronze'}`}
+                >
                   {display}
                 </span>
               </>
@@ -217,7 +260,7 @@ function GapView({
       )}
       {shown && (others.length > 0 || (value.trim() && !exact)) && (
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {others.length > 0 && <p className="text-[15px] text-ok">/ {others.join(' / ')}</p>}
+          {others.length > 0 && <p className="text-[15px] text-ink-2">/ {others.join(' / ')}</p>}
           {value.trim() && !exact && (
             <button
               type="button"
@@ -282,7 +325,7 @@ function ShortView({
 
   return (
     <>
-      <Prompt compact={compact}>
+      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
       {!result ? (
@@ -306,9 +349,9 @@ function ShortView({
               </div>
             )}
             <div
-              className={`rounded-2xl border p-5 text-[16px] leading-relaxed ${RIGHT} ${value.trim() ? '' : 'md:col-span-2'}`}
+              className={`rounded-2xl border p-5 text-[16px] border-gold bg-white leading-relaxed ${value.trim() ? '' : 'md:col-span-2'}`}
             >
-              <p className="mb-2 text-[13px] text-ok">Đáp án mẫu</p>
+              <p className="mb-2 text-[13px] text-bronze">Đáp án mẫu</p>
               <p>{value.trim() ? <Marked pieces={result.model} /> : <Rich text={q.a} />}</p>
             </div>
           </div>
@@ -363,7 +406,6 @@ export function QuestionView(p: ViewProps) {
       {q.s === 4 && <ShortView {...p} q={q} />}
       {p.shown && (
         <div aria-live="polite" data-note className="scroll-mb-28">
-          <span className="sr-only">{score(q, p.value, p.mark) === 1 ? 'Đúng' : 'Chưa đúng'}</span>
           <Note q={q} />
         </div>
       )}
