@@ -1,0 +1,128 @@
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+
+/** `*in nghiêng*` và chỗ trống `____` trong ngân hàng đề. */
+export function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*.+?\*|_{4})/g).map((t, i) => {
+        if (t === '____')
+          return (
+            <span key={i} className="inline-block w-[4.5em] border-b border-ink-3">
+              <span className="sr-only">____</span>
+            </span>
+          );
+        return i % 2 ? <em key={i}>{t.slice(1, -1)}</em> : t;
+      })}
+    </>
+  );
+}
+
+const base =
+  'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-normal whitespace-nowrap transition-colors disabled:opacity-35';
+
+const tones = {
+  ink: 'bg-ink text-paper hover:bg-[#443c32]',
+  line: 'border border-line-2 bg-white/60 text-ink-2 hover:border-gold hover:text-ink',
+};
+
+export const Button = forwardRef<
+  HTMLButtonElement,
+  ButtonHTMLAttributes<HTMLButtonElement> & { tone?: keyof typeof tones }
+>(({ tone = 'ink', className = '', ...props }, ref) => (
+  <button ref={ref} type="button" className={`${base} ${tones[tone]} ${className}`} {...props} />
+));
+Button.displayName = 'Button';
+
+export function Segmented<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  small,
+}: {
+  label: string;
+  value: T | undefined;
+  options: { value: T; label: ReactNode }[];
+  onChange: (v: T) => void;
+  small?: boolean;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="inline-flex rounded-full border border-line-2 bg-white/60 p-1"
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          aria-pressed={o.value === value}
+          onClick={() => onChange(o.value)}
+          className={`rounded-full font-normal whitespace-nowrap transition-colors ${small ? 'h-8 px-3.5 text-[13px]' : 'h-10 px-4 text-[14px] sm:px-5'} ${o.value === value ? 'bg-gold-soft text-ink' : 'text-ink-2 hover:text-ink'}`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Check({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" className={className} aria-hidden>
+      <path
+        d="m3 8.5 3.4 3.4L13 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function Cross({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" className={className} aria-hidden>
+      <path
+        d="m4 4 8 8M12 4l-8 8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Vòng phần trăm. */
+export function Dial({ pct }: { pct: number }) {
+  const c = 2 * Math.PI * 24;
+  return (
+    <span className="relative grid size-16 shrink-0 place-items-center">
+      <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden>
+        <circle cx="28" cy="28" r="24" fill="none" strokeWidth="2" className="stroke-line-2" />
+        <circle
+          cx="28"
+          cy="28"
+          r="24"
+          fill="none"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          className="stroke-gold transition-[stroke-dashoffset] duration-700"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - pct / 100)}
+          opacity={pct ? 1 : 0}
+        />
+      </svg>
+      <span className="text-[15px] font-normal">{pct}%</span>
+    </span>
+  );
+}
+
+export const num = (n: number, digits = 1) =>
+  n.toLocaleString('vi-VN', { maximumFractionDigits: digits });
+
+export const clock = (s: number) =>
+  `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;

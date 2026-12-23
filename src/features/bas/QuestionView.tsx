@@ -1,0 +1,371 @@
+import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react';
+import type { Choice, Gap, Question, Short, TrueFalse } from './bank';
+import {
+  compareShort,
+  GAP_LIMIT,
+  gapCorrect,
+  score,
+  suggestMark,
+  wordCount,
+  type Piece,
+} from './grade';
+import { Check, Cross, Dial, Rich, Segmented } from './ui';
+
+export type ViewProps<Q extends Question = Question> = {
+  q: Q;
+  value: string;
+  onChange: (v: string) => void;
+  /** Enter trong ô điền từ, Ctrl/⌘ + Enter trong ô tự luận. */
+  onSubmit?: () => void;
+  shown: boolean;
+  mark?: number;
+  onMark: (m: number | undefined) => void;
+  autoFocus?: boolean;
+  /** Đề nhiều câu trên một trang: chữ nhỏ hơn. */
+  compact?: boolean;
+};
+
+const RIGHT = 'border-ok bg-ok-soft';
+const WRONG = 'border-no bg-no-soft';
+const IDLE = 'border-line-2 bg-white';
+
+function Prompt({ children, compact }: { children: React.ReactNode; compact?: boolean }) {
+  return (
+    <div
+      className={
+        compact
+          ? 'text-[17px] leading-relaxed text-pretty'
+          : 'text-[21px] leading-[1.5] text-pretty sm:text-[25px]'
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
+function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
+  return (
+    <>
+      <Prompt compact={compact}>
+        <Rich text={q.q} />
+      </Prompt>
+      <div
+        role="radiogroup"
+        aria-label="A B C D"
+        className={compact ? 'mt-5 space-y-2' : 'mt-8 space-y-3'}
+      >
+        {q.o.map((o, i) => {
+          const picked = value === String(i);
+          const right = shown && i === q.a;
+          const wrong = shown && picked && i !== q.a;
+          return (
+            <button
+              key={i}
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              aria-disabled={shown}
+              onClick={() => !shown && onChange(String(i))}
+              className={`flex w-full items-center gap-4 rounded-2xl border text-left transition-colors ${compact ? 'px-3.5 py-2.5 text-[15px]' : 'px-4 py-3.5 text-[16px] sm:px-5 sm:py-4'} ${
+                right
+                  ? RIGHT
+                  : wrong
+                    ? WRONG
+                    : picked
+                      ? 'border-gold bg-gold-soft/60'
+                      : `${IDLE} ${shown ? 'text-ink-2' : 'hover:border-gold'}`
+              } ${shown ? 'cursor-default' : ''}`}
+            >
+              <span
+                className={`grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-normal ${
+                  right
+                    ? 'bg-ok text-white'
+                    : wrong
+                      ? 'bg-no text-white'
+                      : picked
+                        ? 'bg-gold text-ink'
+                        : 'bg-paper-2 text-ink-2'
+                }`}
+              >
+                {right ? <Check /> : wrong ? <Cross /> : 'ABCD'[i]}
+              </span>
+              <span>
+                <Rich text={o} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function TrueFalseView({ q, value, onChange, shown, compact }: ViewProps<TrueFalse>) {
+  return (
+    <>
+      <Prompt compact={compact}>
+        <Rich text={q.q} />
+      </Prompt>
+      <div
+        role="radiogroup"
+        aria-label="TRUE FALSE"
+        className={`grid grid-cols-2 gap-3 ${compact ? 'mt-5' : 'mt-10 sm:gap-4'}`}
+      >
+        {(['T', 'F'] as const).map((k) => {
+          const picked = value === k;
+          const right = shown && (k === 'T') === q.a;
+          const wrong = shown && picked && !right;
+          return (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              aria-disabled={shown}
+              onClick={() => !shown && onChange(k)}
+              className={`flex items-center justify-center gap-3 rounded-2xl border tracking-[0.08em] transition-colors ${compact ? 'h-12 text-[14px]' : 'h-24 text-[18px] sm:h-32 sm:text-[22px]'} ${
+                right
+                  ? `${RIGHT} text-ok`
+                  : wrong
+                    ? `${WRONG} text-no`
+                    : picked
+                      ? 'border-gold bg-gold-soft/60'
+                      : `${IDLE} ${shown ? 'text-ink-3' : 'hover:border-gold'}`
+              } ${shown ? 'cursor-default' : ''}`}
+            >
+              {k === 'T' ? 'TRUE' : 'FALSE'}
+              {right && <Check />}
+              {wrong && <Cross />}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function GapView({
+  q,
+  value,
+  onChange,
+  onSubmit,
+  shown,
+  mark,
+  onMark,
+  autoFocus,
+  compact,
+}: ViewProps<Gap>) {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (autoFocus) input.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
+
+  const [before, after] = q.q.split('____');
+  const words = wordCount(value);
+  const over = words > GAP_LIMIT;
+  const exact = gapCorrect(q, value);
+  const ok = mark !== undefined ? mark === 1 : exact;
+  // dấu câu dính liền chỗ trống không được rớt xuống dòng
+  const tail = after.match(/^[^\s\w]+/)?.[0] ?? '';
+
+  return (
+    <>
+      <Prompt compact={compact}>
+        <span className={compact ? 'leading-[2.1]' : 'leading-[1.9]'}>
+          <Rich text={before} />
+          <span className="whitespace-nowrap">
+            {shown ? (
+              <>
+                {value.trim() && !ok && (
+                  <span className="mr-2 text-no line-through decoration-1">{value.trim()}</span>
+                )}
+                <span className="border-b-[1.5px] border-ok px-1 font-normal text-ok">
+                  {ok ? value.trim() : q.a[0]}
+                </span>
+              </>
+            ) : (
+              <input
+                ref={input}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    onSubmit?.();
+                  }
+                }}
+                aria-label={`${before} … ${after}`}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                style={{ width: `min(${Math.max(11, value.length * 1.15 + 2)}ch, 72vw)` }}
+                className={`rounded-none border-0 border-b-[1.5px] bg-transparent px-1 text-center font-normal outline-none transition-colors ${over ? 'border-no text-no' : 'border-line-2 focus:border-gold'}`}
+              />
+            )}
+            {tail}
+          </span>
+          <Rich text={after.slice(tail.length)} />
+        </span>
+      </Prompt>
+      {!shown && over && (
+        <p className="mt-3 text-[14px] text-no" role="status">
+          {words}/{GAP_LIMIT} từ
+        </p>
+      )}
+      {shown && (q.a.length > 1 || (value.trim() && !exact)) && (
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {q.a.length > 1 && <p className="text-[15px] text-ok">{q.a.join(' / ')}</p>}
+          {value.trim() && !exact && (
+            <button
+              type="button"
+              aria-pressed={ok}
+              onClick={() => onMark(ok ? undefined : 1)}
+              className="rounded-full border border-line-2 px-3.5 py-1.5 text-[13px] text-ink-2 transition-colors hover:border-gold hover:text-ink aria-pressed:border-ok aria-pressed:text-ok"
+            >
+              Tính đúng
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+function Marked({ pieces }: { pieces: Piece[] }) {
+  return (
+    <>
+      {pieces.map((p, i) =>
+        p.hit ? (
+          <mark key={i} className="rounded-[4px] bg-gold-soft px-0.5 text-ink">
+            {p.text}
+          </mark>
+        ) : (
+          p.text
+        ),
+      )}
+    </>
+  );
+}
+
+function ShortView({
+  q,
+  value,
+  onChange,
+  onSubmit,
+  shown,
+  mark,
+  onMark,
+  autoFocus,
+  compact,
+}: ViewProps<Short>) {
+  const area = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (autoFocus) area.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight + 2}px`;
+  }, [value, shown]);
+
+  const result = useMemo(() => (shown ? compareShort(q.q, q.a, value) : null), [q, value, shown]);
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      onSubmit?.();
+    }
+  };
+
+  return (
+    <>
+      <Prompt compact={compact}>
+        <Rich text={q.q} />
+      </Prompt>
+      {!result ? (
+        <textarea
+          ref={area}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={onKey}
+          rows={compact ? 3 : 5}
+          aria-label={q.q}
+          className={`block w-full resize-none rounded-2xl border border-line-2 bg-white leading-relaxed transition-colors outline-none focus:border-gold ${compact ? 'mt-5 p-4 text-[16px]' : 'mt-8 p-5 text-[17px]'}`}
+        />
+      ) : (
+        <>
+          <div className={`grid gap-3 sm:gap-4 md:grid-cols-2 ${compact ? 'mt-5' : 'mt-8'}`}>
+            {value.trim() && (
+              <div className="rounded-2xl border border-line-2 bg-white p-5 text-[16px] leading-relaxed">
+                <p className="mb-2 text-[13px] text-ink-2">Bài làm</p>
+                <p className="break-words whitespace-pre-wrap">
+                  <Marked pieces={result.mine} />
+                </p>
+              </div>
+            )}
+            <div
+              className={`rounded-2xl border p-5 text-[16px] leading-relaxed ${RIGHT} ${value.trim() ? '' : 'md:col-span-2'}`}
+            >
+              <p className="mb-2 text-[13px] text-ok">Đáp án mẫu</p>
+              <p>{value.trim() ? <Marked pieces={result.model} /> : <Rich text={q.a} />}</p>
+            </div>
+          </div>
+          {value.trim() && (
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              <Dial pct={result.pct} />
+              <Segmented
+                small
+                label="Tự chấm"
+                value={mark ?? suggestMark(result.pct)}
+                onChange={onMark}
+                options={[
+                  { value: 0, label: 'Chưa đạt' },
+                  { value: 0.5, label: 'Một nửa' },
+                  { value: 1, label: 'Đạt' },
+                ]}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+const REF = { W: 'BAS_WEAPON.pdf', CB: 'Coursebook' };
+
+function Note({ q }: { q: Question }) {
+  if (!q.x && !q.ref) return null;
+  return (
+    <p className="mt-6 max-w-[68ch] text-[15px] leading-relaxed text-ink-2">
+      {q.x && <Rich text={q.x} />}{' '}
+      {q.ref && (
+        <span
+          className="text-[13px] whitespace-nowrap text-bronze"
+          title={q.ref.startsWith('CB') ? REF.CB : REF.W}
+        >
+          {q.ref}
+        </span>
+      )}
+    </p>
+  );
+}
+
+export function QuestionView(p: ViewProps) {
+  const { q } = p;
+  return (
+    <div>
+      {q.s === 1 && <ChoiceView {...p} q={q} />}
+      {q.s === 2 && <TrueFalseView {...p} q={q} />}
+      {q.s === 3 && <GapView {...p} q={q} />}
+      {q.s === 4 && <ShortView {...p} q={q} />}
+      {p.shown && (
+        <div aria-live="polite" data-note className="scroll-mb-28">
+          <span className="sr-only">{score(q, p.value, p.mark) === 1 ? 'Đúng' : 'Chưa đúng'}</span>
+          <Note q={q} />
+        </div>
+      )}
+    </div>
+  );
+}

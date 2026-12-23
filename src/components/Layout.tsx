@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { subjects } from '@/content/subjects';
 import { Ring } from './Lines';
@@ -63,7 +63,9 @@ export function Layout() {
         key={pathname}
         className="rise mx-auto max-w-5xl px-5 pt-14 sm:px-10 sm:pt-24"
       >
-        <Outlet />
+        <Suspense>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

@@ -18,6 +18,10 @@
   --color-bronze: #b07a22;
   --color-gold: #d9962f;
   --color-gold-soft: #f6e6c4;
+  --color-ok: #46704d;
+  --color-ok-soft: #edf3ea;
+  --color-no: #a8452a;
+  --color-no-soft: #fbece6;
 }
 
 html {
@@ -43,10 +47,11 @@ h3 {
 ::selection {
   background: var(--color-gold-soft);
 }
-:focus-visible {
-  outline: 1.5px solid var(--color-gold);
-  outline-offset: 3px;
-  border-radius: 6px;
+@layer base {
+  :focus-visible {
+    outline: 1.5px solid var(--color-gold);
+    outline-offset: 3px;
+  }
 }
 
 .eyebrow {
