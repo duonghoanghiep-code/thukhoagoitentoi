@@ -70,7 +70,7 @@ function Paper({ initial }: { initial: Mock }) {
     if (!done)
       return answered(m, id)
         ? 'border-gold bg-gold-soft text-ink'
-        : 'border-line-2 bg-white text-ink-2 hover:border-gold';
+        : 'border-line-2 bg-white text-ink-2';
     const s = scoreOf(m, id);
     return s === 1
       ? 'border-ok bg-ok-soft text-ok'
@@ -101,7 +101,7 @@ function Paper({ initial }: { initial: Mock }) {
         <Link
           to="/bas?che-do=thi-thu"
           aria-label="Thoát"
-          className="-ml-3 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+          className="-ml-3 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-gold-soft hover:text-bronze"
         >
           <Cross />
         </Link>
@@ -181,7 +181,7 @@ function Paper({ initial }: { initial: Mock }) {
                 type="button"
                 onClick={() => jump(id)}
                 aria-label={`Câu ${i + 1}`}
-                className={`grid aspect-square place-items-center rounded-full border text-[12px] font-normal transition-colors ${dot(id)}`}
+                className={`grid aspect-square place-items-center rounded-full border text-[12px] font-normal lift ${dot(id)}`}
               >
                 {i + 1}
               </button>

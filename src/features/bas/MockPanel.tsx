@@ -27,9 +27,9 @@ export function MockPanel() {
 
   return (
     <div>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line-2 bg-line-2 md:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         {sections.map((s) => (
-          <li key={s.n} className="bg-white p-5 sm:p-6">
+          <li key={s.n} className="lift rounded-2xl border border-line-2 bg-white p-5 sm:p-6">
             <p className="text-[14px] text-ink-2">{s.name}</p>
             <p className="mt-4 flex items-baseline justify-between">
               <span className="text-[40px] leading-none">{s.count}</span>
@@ -60,7 +60,10 @@ export function MockPanel() {
             const p = mockPoints(m);
             return (
               <li key={m.id} className="max-w-20 min-w-0 flex-1">
-                <Link to={`/bas/thi-thu/${m.id}`} className="group block text-center">
+                <Link
+                  to={`/bas/thi-thu/${m.id}`}
+                  className="group block text-center transition duration-300 hover:-translate-y-1 hover:text-bronze"
+                >
                   <span className="text-[15px] font-normal">{num(p)}</span>
                   <span className="mt-2 flex h-28 items-end overflow-hidden rounded-lg bg-paper-2">
                     <span

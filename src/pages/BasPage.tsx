@@ -1,6 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { dLabel, findSubject, pad, viDate } from '@/content/subjects';
-import { Arrow } from '@/components/Lines';
 import { MockPanel } from '@/features/bas/MockPanel';
 import { PracticePanel } from '@/features/bas/PracticePanel';
 import { Segmented } from '@/features/bas/ui';
@@ -15,14 +14,7 @@ export function BasPage() {
 
   return (
     <div className="-mt-6 sm:-mt-12">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-[14px] text-ink-2 transition-colors hover:text-ink"
-      >
-        <Arrow dir="left" /> Trang chính
-      </Link>
-
-      <div className="mt-6 flex items-end justify-between gap-6">
+      <div className="flex items-end justify-between gap-6">
         <h1 className="text-[44px] leading-none tracking-[-0.01em] sm:text-[60px]">{s.code}</h1>
         <p className="flex items-baseline gap-4 pb-1 text-[14px] text-ink-2">
           <span className="font-normal text-bronze">{dLabel(s.examDate)}</span>
@@ -35,15 +27,15 @@ export function BasPage() {
           <button
             key={p.slug}
             type="button"
+            aria-label={p.title}
             aria-current={part === i + 1 ? 'page' : undefined}
             onClick={() => setParams(i === 0 ? {} : { part: String(i + 1) }, { replace: true })}
-            className="group relative flex items-baseline gap-3 pb-5 text-left text-ink-2 transition-colors hover:text-ink aria-[current]:text-ink"
+            className="group relative pb-5 text-left text-ink-2 aria-[current]:text-bronze"
           >
-            <span className="text-[34px] leading-none tracking-[-0.03em] transition-colors group-aria-[current]:text-bronze sm:text-[48px]">
+            <span className="inline-block text-[40px] leading-none tracking-[-0.03em] transition duration-300 group-hover:-translate-y-1 group-hover:text-gold sm:text-[52px]">
               {pad(i + 1)}
             </span>
-            <span className="text-[14px] font-normal sm:text-[16px]">{p.title}</span>
-            <span className="absolute inset-x-0 -bottom-px h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-aria-[current]:scale-x-100" />
+            <span className="absolute inset-x-0 -bottom-px h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-[0.35] group-aria-[current]:scale-x-100" />
           </button>
         ))}
       </nav>

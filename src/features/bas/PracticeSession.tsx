@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Arrow } from '@/components/Lines';
-import { byId, chapters, sections } from './bank';
+import { byId, chapters } from './bank';
 import { newPractice } from './build';
 import { scoreOf } from './points';
 import { QuestionView } from './QuestionView';
@@ -83,7 +83,7 @@ function Runner({ p, update }: Props) {
         <Link
           to="/bas"
           aria-label="Thoát"
-          className="-ml-2 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+          className="-ml-2 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-gold-soft hover:text-bronze"
         >
           <Cross />
         </Link>
@@ -129,7 +129,7 @@ function Runner({ p, update }: Props) {
           aria-label="Câu trước"
           disabled={p.i === 0}
           onClick={() => move(-1)}
-          className="grid size-12 place-items-center rounded-full border border-line-2 text-ink-2 transition-colors hover:border-gold hover:text-ink disabled:opacity-0"
+          className="grid size-12 place-items-center rounded-full border border-line-2 text-ink-2 lift hover:text-ink disabled:opacity-0"
         >
           <Arrow dir="left" />
         </button>
@@ -217,7 +217,7 @@ function Summary({ p, update }: Props) {
             return (
               <li key={id} className="border-b border-line py-9">
                 <p className="mb-3 text-[13px] text-bronze">
-                  Chapter {q.ch} · {sections[q.s - 1].name}
+                  {q.ch}. {chapters.find((c) => c.n === q.ch)!.title}
                 </p>
                 <QuestionView
                   compact

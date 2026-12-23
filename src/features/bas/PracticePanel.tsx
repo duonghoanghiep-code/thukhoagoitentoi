@@ -22,6 +22,8 @@ export function PracticePanel() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [count, setCount] = useState(20);
   const [onlyWrong, setOnlyWrong] = useState(false);
+  /** Ô, hàng hoặc cột đang được trỏ tới. */
+  const [at, setAt] = useState<{ ch?: number; s?: number }>({});
   const [progress] = useState(getProgress);
   const [saved] = useState(getPractice);
 
@@ -57,22 +59,29 @@ export function PracticePanel() {
   const col = (s: number) => chapters.map((c) => cellKey(c.n, s));
   const full = (keys: string[]) => keys.every((k) => picked.has(k));
 
+  /** Trỏ vào tên chương hoặc tên dạng câu thì cả hàng, cả cột sáng lên. */
+  const lit = (ch: number, s: number) =>
+    (at.ch === ch && at.s === undefined) || (at.s === s && at.ch === undefined);
+
   const start = () => {
     savePractice(newPractice(pool, size));
     go('/bas/luyen-tap');
   };
 
-  const head =
-    'rounded-xl py-2 text-ink-2 transition-colors hover:text-ink aria-pressed:text-bronze';
+  const head = 'rounded-xl py-2 text-ink-2 transition-colors aria-pressed:text-bronze';
 
   return (
     <div>
-      <div className="grid grid-cols-4 gap-2 md:grid-cols-[minmax(0,1.7fr)_repeat(4,minmax(0,1fr))] md:gap-3">
+      <div
+        onPointerLeave={() => setAt({})}
+        className="grid grid-cols-4 gap-2 md:grid-cols-[minmax(0,1.7fr)_repeat(4,minmax(0,1fr))] md:gap-3"
+      >
         <button
           type="button"
           aria-pressed={mix}
+          onPointerEnter={() => setAt({})}
           onClick={() => setPicked(new Set())}
-          className="col-span-4 flex h-12 items-center justify-between rounded-2xl border border-line-2 bg-white px-5 text-[16px] font-normal transition-colors hover:border-gold aria-pressed:border-gold aria-pressed:bg-gold-soft md:col-span-1"
+          className="col-span-4 flex h-12 items-center justify-between rounded-2xl border border-line-2 bg-white px-5 text-[16px] font-normal lift aria-pressed:border-gold aria-pressed:bg-gold-soft md:col-span-1"
         >
           Mix <span className="text-[14px] font-light text-ink-2">{questions.length}</span>
         </button>
@@ -82,8 +91,9 @@ export function PracticePanel() {
             type="button"
             aria-pressed={full(col(s.n))}
             aria-label={s.name}
+            onPointerEnter={() => setAt({ s: s.n })}
             onClick={() => toggle(col(s.n))}
-            className={`${head} text-center text-[13px] sm:text-[14px]`}
+            className={`${head} ${at.s === s.n ? 'text-bronze!' : ''} text-center text-[13px] sm:text-[14px]`}
           >
             <span className="sm:hidden">{s.glyph}</span>
             <span className="hidden sm:inline">{s.name}</span>
@@ -95,8 +105,9 @@ export function PracticePanel() {
             <button
               type="button"
               aria-pressed={full(row(c.n))}
+              onPointerEnter={() => setAt({ ch: c.n })}
               onClick={() => toggle(row(c.n))}
-              className={`${head} col-span-4 mt-3 flex items-baseline gap-3 text-left md:col-span-1 md:mt-0 md:items-center md:px-2`}
+              className={`${head} ${at.ch === c.n ? 'text-bronze!' : ''} col-span-4 mt-3 flex items-baseline gap-3 text-left md:col-span-1 md:mt-0 md:items-center md:px-2`}
             >
               <span className="text-[26px] leading-none md:w-8 md:text-[34px]">{c.n}</span>
               <span className="text-[15px] leading-snug">{c.title}</span>
@@ -110,8 +121,9 @@ export function PracticePanel() {
                   type="button"
                   aria-pressed={picked.has(k)}
                   aria-label={`Chapter ${c.n}, ${s.name}, ${v.total}`}
+                  onPointerEnter={() => setAt({ ch: c.n, s: s.n })}
                   onClick={() => toggle([k])}
-                  className="rounded-2xl border border-line-2 bg-white px-3 pt-3.5 pb-3.5 text-left transition-colors hover:border-gold aria-pressed:border-gold aria-pressed:bg-gold-soft sm:px-4"
+                  className={`lift rounded-2xl border border-line-2 bg-white px-3 py-3.5 text-left aria-pressed:border-gold aria-pressed:bg-gold-soft sm:px-4 ${lit(c.n, s.n) ? 'lit' : ''}`}
                 >
                   <span className="text-[20px] leading-none">{v.total}</span>
                   <Bar right={v.right / v.total} wrong={v.wrong / v.total} />
@@ -134,7 +146,7 @@ export function PracticePanel() {
             type="button"
             aria-pressed={useWrong}
             onClick={() => setOnlyWrong(!useWrong)}
-            className="h-12 rounded-full border border-line-2 bg-white/60 px-5 text-[14px] font-normal text-ink-2 transition-colors hover:border-gold hover:text-ink aria-pressed:border-no aria-pressed:bg-no-soft aria-pressed:text-no"
+            className="h-12 rounded-full border border-line-2 bg-white/60 px-5 text-[14px] font-normal text-ink-2 lift hover:text-ink aria-pressed:border-no aria-pressed:bg-no-soft aria-pressed:text-no"
           >
             Câu sai {wrongCount}
           </button>

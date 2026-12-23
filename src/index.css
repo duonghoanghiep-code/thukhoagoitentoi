@@ -120,3 +120,32 @@ h3 {
     transform: scaleX(1);
   }
 }
+
+/* Di chuột: nổi lên, viền hổ phách, quầng sáng đi theo con trỏ (--x, --y đặt trong Layout). */
+.lift {
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.28s,
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.lift.lit {
+  border-color: var(--color-gold);
+  background-image: linear-gradient(rgb(217 150 47 / 0.1), rgb(217 150 47 / 0.1));
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-gold);
+    background-image: radial-gradient(
+      280px circle at var(--x, 50%) var(--y, 50%),
+      rgb(217 150 47 / 0.24),
+      rgb(217 150 47 / 0.05) 100%
+    );
+    box-shadow: 0 14px 28px -14px rgb(176 122 34 / 0.45);
+  }
+}
+.lift:active {
+  transform: scale(0.98);
+}

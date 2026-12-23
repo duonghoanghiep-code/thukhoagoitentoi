@@ -18,11 +18,11 @@ export function Rich({ text }: { text: string }) {
 }
 
 const base =
-  'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-normal whitespace-nowrap transition-colors disabled:opacity-35';
+  'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-normal whitespace-nowrap [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1 disabled:opacity-35';
 
 const tones = {
-  ink: 'bg-ink text-paper hover:bg-[#443c32]',
-  line: 'border border-line-2 bg-white/60 text-ink-2 hover:border-gold hover:text-ink',
+  ink: 'lift bg-ink text-paper hover:bg-gold hover:text-ink',
+  line: 'lift border border-line-2 bg-white/60 text-ink-2 hover:text-ink',
 };
 
 export const Button = forwardRef<
@@ -58,7 +58,7 @@ export function Segmented<T extends string | number>({
           type="button"
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`rounded-full font-normal whitespace-nowrap transition-colors ${small ? 'h-8 px-3.5 text-[13px]' : 'h-10 px-4 text-[14px] sm:px-5'} ${o.value === value ? 'bg-gold-soft text-ink' : 'text-ink-2 hover:text-ink'}`}
+          className={`rounded-full font-normal whitespace-nowrap transition-colors ${small ? 'h-8 px-3.5 text-[13px]' : 'h-10 px-4 text-[14px] sm:px-5'} ${o.value === value ? 'bg-gold-soft text-ink' : 'text-ink-2 hover:bg-gold-soft/60 hover:text-bronze'}`}
         >
           {o.label}
         </button>

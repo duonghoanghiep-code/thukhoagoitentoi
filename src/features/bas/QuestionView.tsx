@@ -66,14 +66,14 @@ function ChoiceView({ q, value, onChange, shown, compact }: ViewProps<Choice>) {
               aria-checked={picked}
               aria-disabled={shown}
               onClick={() => !shown && onChange(String(i))}
-              className={`flex w-full items-center gap-4 rounded-2xl border text-left transition-colors ${compact ? 'px-3.5 py-2.5 text-[15px]' : 'px-4 py-3.5 text-[16px] sm:px-5 sm:py-4'} ${
+              className={`flex w-full items-center gap-4 rounded-2xl border text-left ${shown ? '' : 'lift'} ${compact ? 'px-3.5 py-2.5 text-[15px]' : 'px-4 py-3.5 text-[16px] sm:px-5 sm:py-4'} ${
                 right
                   ? RIGHT
                   : wrong
                     ? WRONG
                     : picked
                       ? 'border-gold bg-gold-soft/60'
-                      : `${IDLE} ${shown ? 'text-ink-2' : 'hover:border-gold'}`
+                      : `${IDLE} ${shown ? 'text-ink-2' : ''}`
               } ${shown ? 'cursor-default' : ''}`}
             >
               <span
@@ -123,14 +123,14 @@ function TrueFalseView({ q, value, onChange, shown, compact }: ViewProps<TrueFal
               aria-checked={picked}
               aria-disabled={shown}
               onClick={() => !shown && onChange(k)}
-              className={`flex items-center justify-center gap-3 rounded-2xl border tracking-[0.08em] transition-colors ${compact ? 'h-12 text-[14px]' : 'h-24 text-[18px] sm:h-32 sm:text-[22px]'} ${
+              className={`flex items-center justify-center gap-3 rounded-2xl border tracking-[0.08em] ${shown ? '' : 'lift'} ${compact ? 'h-12 text-[14px]' : 'h-24 text-[18px] sm:h-32 sm:text-[22px]'} ${
                 right
                   ? `${RIGHT} text-ok`
                   : wrong
                     ? `${WRONG} text-no`
                     : picked
                       ? 'border-gold bg-gold-soft/60'
-                      : `${IDLE} ${shown ? 'text-ink-3' : 'hover:border-gold'}`
+                      : `${IDLE} ${shown ? 'text-ink-3' : ''}`
               } ${shown ? 'cursor-default' : ''}`}
             >
               {k === 'T' ? 'TRUE' : 'FALSE'}
@@ -165,6 +165,8 @@ function GapView({
   const over = words > GAP_LIMIT;
   const exact = gapCorrect(q, value);
   const ok = mark !== undefined ? mark === 1 : exact;
+  const display = ok ? value.trim() : q.a[0];
+  const others = q.a.filter((a) => a.toLowerCase() !== display.toLowerCase());
   // dấu câu dính liền chỗ trống không được rớt xuống dòng
   const tail = after.match(/^[^\s\w]+/)?.[0] ?? '';
 
@@ -180,7 +182,7 @@ function GapView({
                   <span className="mr-2 text-no line-through decoration-1">{value.trim()}</span>
                 )}
                 <span className="border-b-[1.5px] border-ok px-1 font-normal text-ok">
-                  {ok ? value.trim() : q.a[0]}
+                  {display}
                 </span>
               </>
             ) : (
@@ -200,7 +202,7 @@ function GapView({
                 autoCapitalize="off"
                 spellCheck={false}
                 style={{ width: `min(${Math.max(11, value.length * 1.15 + 2)}ch, 72vw)` }}
-                className={`rounded-none border-0 border-b-[1.5px] bg-transparent px-1 text-center font-normal outline-none transition-colors ${over ? 'border-no text-no' : 'border-line-2 focus:border-gold'}`}
+                className={`rounded-none border-0 border-b-[1.5px] bg-transparent px-1 text-center font-normal outline-none transition-colors ${over ? 'border-no text-no' : 'border-line-2 hover:border-gold focus:border-gold'}`}
               />
             )}
             {tail}
@@ -213,15 +215,15 @@ function GapView({
           {words}/{GAP_LIMIT} từ
         </p>
       )}
-      {shown && (q.a.length > 1 || (value.trim() && !exact)) && (
+      {shown && (others.length > 0 || (value.trim() && !exact)) && (
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {q.a.length > 1 && <p className="text-[15px] text-ok">{q.a.join(' / ')}</p>}
+          {others.length > 0 && <p className="text-[15px] text-ok">/ {others.join(' / ')}</p>}
           {value.trim() && !exact && (
             <button
               type="button"
               aria-pressed={ok}
               onClick={() => onMark(ok ? undefined : 1)}
-              className="rounded-full border border-line-2 px-3.5 py-1.5 text-[13px] text-ink-2 transition-colors hover:border-gold hover:text-ink aria-pressed:border-ok aria-pressed:text-ok"
+              className="lift rounded-full border border-line-2 px-3.5 py-1.5 text-[13px] text-ink-2 hover:text-ink aria-pressed:border-ok aria-pressed:text-ok"
             >
               Tính đúng
             </button>
@@ -291,14 +293,13 @@ function ShortView({
           onKeyDown={onKey}
           rows={compact ? 3 : 5}
           aria-label={q.q}
-          className={`block w-full resize-none rounded-2xl border border-line-2 bg-white leading-relaxed transition-colors outline-none focus:border-gold ${compact ? 'mt-5 p-4 text-[16px]' : 'mt-8 p-5 text-[17px]'}`}
+          className={`block w-full resize-none rounded-2xl border border-line-2 bg-white leading-relaxed transition-colors outline-none hover:border-gold hover:shadow-[0_14px_28px_-18px_rgb(176_122_34/0.45)] focus:border-gold ${compact ? 'mt-5 p-4 text-[16px]' : 'mt-8 p-5 text-[17px]'}`}
         />
       ) : (
         <>
           <div className={`grid gap-3 sm:gap-4 md:grid-cols-2 ${compact ? 'mt-5' : 'mt-8'}`}>
             {value.trim() && (
               <div className="rounded-2xl border border-line-2 bg-white p-5 text-[16px] leading-relaxed">
-                <p className="mb-2 text-[13px] text-ink-2">Bài làm</p>
                 <p className="break-words whitespace-pre-wrap">
                   <Marked pieces={result.mine} />
                 </p>
