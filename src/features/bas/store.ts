@@ -45,4 +45,4 @@ export const savePractice = (p: Practice) => write(K.practice, p);
 
 export const getMocks = () => read<Mock[]>(K.mocks, []).filter(intact);
 export const saveMock = (m: Mock) =>
-  write(K.mocks, [...getMocks().filter((x) => x.id !== m.id), m].slice(-30));
+  write(K.mocks, [...getMocks().filter((x) => x.id !== m.id), m].slice(-300));
