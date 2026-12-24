@@ -17,3 +17,7 @@ python3 scripts/build-bas-part1.py "BAS_Question_Bank_Part_1.docx"
 ```
 
 Mỗi lần đẩy mã lên nhánh `main`, Vercel tự deploy lại.
+
+BAS Part 2 (đọc, học thuộc 6 essay) nằm trong `src/features/bas/essay/`. Nội dung sửa trực tiếp ở `src/content/bas/part2.txt`.
+
+Mật khẩu vào web được so bằng mã băm trong `src/components/Gate.tsx`. Đây chỉ là lớp che ở trình duyệt, không bảo vệ nội dung trong repo.

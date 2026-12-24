@@ -11,7 +11,7 @@ export type Mock = Work & { id: string; at: number; elapsed: number; submitted?:
 
 const memory = new Map<string, string>();
 
-function read<T>(key: string, fallback: T): T {
+export function read<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key) ?? memory.get(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
@@ -19,7 +19,7 @@ function read<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
-function write(key: string, value: unknown) {
+export function write(key: string, value: unknown) {
   const raw = JSON.stringify(value);
   memory.set(key, raw);
   try {

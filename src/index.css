@@ -130,6 +130,27 @@ h3 {
     background-color 0.2s,
     color 0.2s;
 }
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+.shake {
+  animation: shake 0.28s ease-in-out;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1.1s step-end infinite;
+}
 .lift.lit {
   border-color: var(--color-gold);
   background-image: linear-gradient(rgb(217 150 47 / 0.1), rgb(217 150 47 / 0.1));

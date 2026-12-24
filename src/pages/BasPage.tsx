@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { dLabel, findSubject, pad, viDate } from '@/content/subjects';
+import { EssayPanel } from '@/features/bas/essay/EssayPanel';
 import { MockPanel } from '@/features/bas/MockPanel';
 import { PracticePanel } from '@/features/bas/PracticePanel';
 import { Segmented } from '@/features/bas/ui';
@@ -11,6 +12,7 @@ export function BasPage() {
   const [params, setParams] = useSearchParams();
   const part = Math.min(Math.max(Number(params.get('part')) || 1, 1), s.parts.length);
   const mode: Mode = params.get('che-do') === 'thi-thu' ? 'thi-thu' : 'luyen-tap';
+  const recite = params.get('che-do') === 'thuoc';
 
   return (
     <div className="-mt-6 sm:-mt-12">
@@ -53,6 +55,25 @@ export function BasPage() {
           />
           <div key={mode} className="rise mt-8">
             {mode === 'luyen-tap' ? <PracticePanel /> : <MockPanel />}
+          </div>
+        </section>
+      ) : part === 2 ? (
+        <section key={part} aria-label="Part 2" className="rise mt-10">
+          <Segmented
+            label="Chế độ"
+            value={recite ? 'thuoc' : 'doc'}
+            onChange={(m) =>
+              setParams(m === 'thuoc' ? { part: '2', 'che-do': m } : { part: '2' }, {
+                replace: true,
+              })
+            }
+            options={[
+              { value: 'doc', label: 'Đọc' },
+              { value: 'thuoc', label: 'Học thuộc' },
+            ]}
+          />
+          <div className="mt-8">
+            <EssayPanel recite={recite} />
           </div>
         </section>
       ) : (
