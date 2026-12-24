@@ -1,8 +1,8 @@
 import { read, write } from '../store';
 import type { Essay } from './essays';
 
-/** 0: thấy cả từ. 1: chỉ chữ cái đầu. 2: chỉ số ô. */
-export type Level = 0 | 1 | 2;
+/** 1: gợi ý chữ cái đầu. 2: chỉ số ô. */
+export type Level = 1 | 2;
 
 export type Recite = {
   level: Level;
@@ -128,7 +128,7 @@ export function getRecite(e: Essay): Recite {
     s &&
     s.pos?.length === e.paragraphs.length &&
     s.pos.every((x, i) => x <= e.paragraphs[i].words.length);
-  return ok ? { ...s, ...fresh } : blank(e, 1);
+  return ok ? { ...s, ...fresh, level: s.level === 2 ? 2 : 1 } : blank(e, 1);
 }
 export const saveRecite = (e: Essay, s: Recite) => write(key(e.n), s);
 

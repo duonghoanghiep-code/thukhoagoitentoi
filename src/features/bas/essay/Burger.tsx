@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent } from 'react';
+import { Motif } from '@/components/Lines';
 import { Rich } from '../ui';
 import { keySentence, type Essay, type Paragraph, type Sentence } from './essays';
 
@@ -152,7 +153,6 @@ function Layer({
 export function Burger({ essay }: { essay: Essay }) {
   const count = essay.paragraphs.length;
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
-  const [prompt, setPrompt] = useState(false);
   const all = open.size === count;
   const toggle = (i: number) => {
     const next = new Set(open);
@@ -161,33 +161,37 @@ export function Burger({ essay }: { essay: Essay }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl pt-10">
-      <div className="flex items-end justify-between gap-6">
-        <h1 className="text-[32px] leading-tight sm:text-[42px]">{essay.topic}</h1>
+    <div className="mx-auto max-w-3xl pt-8">
+      <header className="relative overflow-hidden rounded-[30px] border border-[#ecd9b4] bg-[linear-gradient(120deg,#fbedcf,#fdf6e8_55%,#fbf3e2)] px-7 py-8 shadow-[0_30px_60px_-44px_rgb(176_122_34/0.6)] sm:px-14 sm:py-12">
+        <Motif
+          index={0}
+          className="pointer-events-none absolute -top-px -right-px size-20 -scale-y-100 text-gold/45 sm:size-32"
+        />
+        <div className="relative">
+          <h1 className="text-[34px] leading-tight tracking-[-0.01em] text-bronze sm:text-[46px]">
+            {essay.topic}
+          </h1>
+          <div className="mt-5 space-y-3 text-[16px] leading-[1.75] text-pretty sm:text-[17px]">
+            {essay.prompt.map((t) => (
+              <p
+                key={t}
+                className={t.startsWith('*') ? 'text-[13px] break-words text-ink-2' : undefined}
+              >
+                {t}
+              </p>
+            ))}
+          </div>
+        </div>
+      </header>
+      <div className="mt-6 mb-2 flex justify-end">
         <button
           type="button"
           onClick={() => setOpen(all ? new Set() : new Set(essay.paragraphs.keys()))}
-          className="mb-1.5 shrink-0 rounded-full px-3 py-1.5 text-[14px] font-normal text-ink-2 transition-colors hover:bg-gold-soft/60 hover:text-bronze"
+          className="rounded-full px-3 py-1.5 text-[14px] font-normal text-ink-2 transition-colors hover:bg-gold-soft/60 hover:text-bronze"
         >
           {all ? 'Đóng hết' : 'Mở hết'}
         </button>
       </div>
-      <button
-        type="button"
-        aria-expanded={prompt}
-        onClick={() => setPrompt(!prompt)}
-        className="mt-4 mb-9 block w-full text-left text-[15px] leading-relaxed text-ink-2 transition-colors hover:text-ink"
-      >
-        {prompt ? (
-          essay.prompt.map((t) => (
-            <span key={t} className="mb-2 block break-words">
-              {t}
-            </span>
-          ))
-        ) : (
-          <span className="line-clamp-2">{essay.prompt.join(' ')}</span>
-        )}
-      </button>
       <div className="space-y-1.5">
         {essay.paragraphs.map((p, i) => (
           <Layer

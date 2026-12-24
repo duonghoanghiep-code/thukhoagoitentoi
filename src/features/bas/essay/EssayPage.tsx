@@ -45,7 +45,7 @@ export function EssayPage() {
           value={mode}
           onChange={(m) => setParams(m === 'thuoc' ? { 'che-do': m } : {}, { replace: true })}
           options={[
-            { value: 'doc', label: 'Đọc' },
+            { value: 'doc', label: 'Học hiểu' },
             { value: 'thuoc', label: 'Học thuộc' },
           ]}
         />

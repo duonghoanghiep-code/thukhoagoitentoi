@@ -1,5 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Button, Dial, Segmented } from '../ui';
+import { Button, Dial } from '../ui';
 import type { Essay, Paragraph, Word } from './essays';
 import { playMiss, playNote } from './piano';
 import {
@@ -50,7 +50,6 @@ const Note = memo(function Note({
         const filled = state === 'past' || (state === 'now' && i < cursor);
         const hinted =
           !key ||
-          level === 0 ||
           (level === 1 && i === first) ||
           (state === 'now' && i >= cursor && i < cursor + reveal);
         return (
@@ -205,12 +204,6 @@ function Tool({
 
 /* ---------- Khung chính ---------- */
 
-const LEVELS: { value: Level; label: string }[] = [
-  { value: 0, label: 'dog' },
-  { value: 1, label: 'd _ _' },
-  { value: 2, label: '_ _ _' },
-];
-
 export function Reciter({ essay }: { essay: Essay }) {
   const [s, setS] = useState(() => getRecite(essay));
   const [sound, setSound] = useState(getSound);
@@ -331,11 +324,7 @@ export function Reciter({ essay }: { essay: Essay }) {
           <Button tone="line" onClick={() => change(blank(essay, s.level))}>
             Làm lại
           </Button>
-          {s.level < 2 && (
-            <Button onClick={() => change(blank(essay, (s.level + 1) as Level))}>
-              {LEVELS[s.level + 1].label}
-            </Button>
-          )}
+          {s.level === 1 && <Button onClick={() => change(blank(essay, 2))}>Khó hơn</Button>}
         </div>
       ) : (
         <div className="sticky top-16 z-10 -mx-5 bg-paper px-5 pt-1 pb-3 sm:static sm:mx-0 sm:p-0 sm:pt-3">
@@ -395,15 +384,15 @@ export function Reciter({ essay }: { essay: Essay }) {
       )}
 
       {!done && (
-        <div className="mt-2 flex items-center justify-between gap-3 sm:mt-5">
-          <Segmented
-            small
-            label="Độ khó"
-            value={s.level}
-            onChange={(level) => change({ ...live.current, level })}
-            options={LEVELS}
-          />
+        <div className="mt-2 flex justify-end sm:mt-5">
           <div className="flex gap-2">
+            <Tool
+              label="Chữ cái đầu"
+              pressed={s.level === 1}
+              onClick={() => change({ ...live.current, level: live.current.level === 1 ? 2 : 1 })}
+            >
+              <path d="M2 13.5 5.7 4.5l3.7 9M3.3 10.5h4.8M11.5 13.5h4.5" />
+            </Tool>
             <Tool label="Xem từ này (Tab)" onClick={() => change({ ...live.current, peek: true })}>
               <path d="M1.5 9S4.2 4 9 4s7.5 5 7.5 5-2.7 5-7.5 5S1.5 9 1.5 9Z" />
               <circle cx="9" cy="9" r="2.1" />

@@ -68,7 +68,7 @@ export function BasPage() {
               })
             }
             options={[
-              { value: 'doc', label: 'Đọc' },
+              { value: 'doc', label: 'Học hiểu' },
               { value: 'thuoc', label: 'Học thuộc' },
             ]}
           />
