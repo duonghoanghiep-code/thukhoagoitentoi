@@ -58,14 +58,25 @@ export function useSession(key: string, minutes: number) {
 export const clock = (sec: number) =>
   `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 
-export function TimerBar({ left, onSubmit }: { left: number; onSubmit: () => void }) {
+export function TimerBar({
+  left,
+  onSubmit,
+  lead,
+}: {
+  left: number;
+  onSubmit: () => void;
+  lead?: React.ReactNode;
+}) {
   return (
     <div className="sticky top-14 z-20 -mx-2 flex items-center justify-between bg-paper px-2 py-3">
-      <span
-        role="timer"
-        className={`text-[34px] leading-none tabular-nums ${left <= 300 ? 'text-no' : 'text-bronze'}`}
-      >
-        {clock(left)}
+      <span className="flex items-center gap-3">
+        {lead}
+        <span
+          role="timer"
+          className={`text-[34px] leading-none tabular-nums ${left <= 300 ? 'text-no' : 'text-bronze'}`}
+        >
+          {clock(left)}
+        </span>
       </span>
       <button
         type="button"

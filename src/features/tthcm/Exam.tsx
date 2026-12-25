@@ -1,12 +1,22 @@
-import { useMemo } from 'react';
-import { exams, type Exam } from '@/content/tthcm/exams';
-import { read, write } from '@/features/bas/store';
-import { compare } from './compare';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Scores } from '@/components/Scores';
+import { type Exam } from '@/content/tthcm/exams';
+import { Button, Cross } from '@/features/bas/ui';
 import { sample } from './lessons';
-import { Editor, Result, TimerBar, useSession } from './Writing';
-
-const MINUTES = 90;
-const ID = 'tthcm:thi:de';
+import {
+  dropMock,
+  examOf,
+  getMocks,
+  MINUTES,
+  newMock,
+  points,
+  saveMock,
+  scored,
+  written,
+  type Mock,
+} from './mock';
+import { Editor, Result, TimerBar } from './Writing';
 
 /** `*…*` in nghiêng. */
 const rich = (t: string) => t.split('*').map((x, i) => (i % 2 ? <i key={i}>{x}</i> : x));
@@ -19,7 +29,7 @@ function Paper({ exam }: { exam: Exam }) {
         <header className="grid items-start gap-y-4 leading-[1.4] @xl:grid-cols-[5fr_8fr] @xl:gap-x-[2.5cqw]">
           <div className="text-center uppercase">
             <p>Đại học Quốc gia Hà Nội</p>
-            <p className="font-bold whitespace-pre-line">{exam.school}</p>
+            <p className="font-bold text-balance whitespace-pre-line">{exam.school}</p>
             <div className="mx-auto mt-[0.5em] w-[9em] border-t border-dashed border-current" />
           </div>
           <div>
@@ -63,36 +73,15 @@ function Paper({ exam }: { exam: Exam }) {
   );
 }
 
-const quarter = (x: number) => Math.round(x * 4) / 4;
 const vn = (x: number) => x.toLocaleString('vi-VN');
+const HOME = '/tthcm?part=3';
+const path = (id: string) => `/tthcm/thi/${id}`;
 
-export function MockExam() {
-  const { s, left, begin, answer, mark, submit } = useSession('tthcm:thi', MINUTES);
-  const exam = exams.find((e) => e.id === read(ID, ''));
-  const done = !!s?.done;
-
-  /** Điểm ước tính: điểm câu × tỉ lệ giống bài mẫu. Câu chưa có bài mẫu thì tự chấm. */
-  const auto = useMemo(
-    () =>
-      done && exam
-        ? exam.questions.map((q, i) => {
-            const model = q.code ? sample(q.code) : null;
-            return model ? quarter(q.points * compare(model, s.answers[i] ?? '').ratio) : null;
-          })
-        : [],
-    [done, exam, s],
-  );
-
-  const draw = () => {
-    const pool = exams.filter((e) => e.id !== exam?.id);
-    write(ID, pool[Math.floor(Math.random() * pool.length)].id);
-    begin();
-  };
-
-  const dice = (
+function Dice({ onClick }: { onClick: () => void }) {
+  return (
     <button
       type="button"
-      onClick={draw}
+      onClick={onClick}
       aria-label="Bốc đề ngẫu nhiên"
       className="lift grid size-24 place-items-center rounded-full border border-[#d29d3c] bg-linear-to-br from-[#f0ca76] to-[#dfad4c] text-[#3b2806] shadow-[0_24px_40px_-24px_rgb(150_101_26/0.9)]"
     >
@@ -106,47 +95,144 @@ export function MockExam() {
       </svg>
     </button>
   );
+}
 
-  if (!s || !exam) return <div className="grid min-h-80 place-items-center">{dice}</div>;
-
-  const given = (i: number) => auto[i] ?? s.marks?.[i];
-  const complete = exam.questions.every((_, i) => given(i) !== undefined);
-  const total = exam.questions.reduce((t, _, i) => t + (given(i) ?? 0), 0);
+/** Trang phần 03: bốc đề, làm tiếp bài dở và thành tích các lần thi. */
+export function MockExam() {
+  const go = useNavigate();
+  const [mocks] = useState(getMocks);
+  const open = mocks.filter((m) => !m.done && written(m)).at(-1);
 
   return (
     <div>
+      <div className="flex flex-col items-center gap-6 py-10">
+        <Dice onClick={() => go(path(newMock().id))} />
+        {open && (
+          <Button tone="line" onClick={() => go(path(open.id))}>
+            Tiếp tục
+          </Button>
+        )}
+      </div>
+      <Scores
+        total={10}
+        attempts={mocks
+          .filter((m) => m.done)
+          .map((m) => ({ id: m.id, at: m.at, score: m.score ?? 0, to: path(m.id) }))}
+      />
+    </div>
+  );
+}
+
+export function MockSession() {
+  const { id } = useParams();
+  const found = getMocks().find((m) => m.id === id);
+  return found ? <Attempt key={found.id} initial={found} /> : <Navigate to={HOME} replace />;
+}
+
+function Attempt({ initial }: { initial: Mock }) {
+  const go = useNavigate();
+  const [m, setM] = useState(initial);
+  const latest = useRef(m);
+  const exam = examOf(m)!;
+  const done = !!m.done;
+  const left = Math.max(0, MINUTES * 60 - m.elapsed);
+
+  const update = (next: Mock) => {
+    latest.current = next;
+    setM(next);
+    saveMock(next);
+  };
+  const submit = () => {
+    update(scored({ ...latest.current, done: true }));
+    window.scrollTo({ top: 0 });
+  };
+
+  useEffect(() => {
+    if (done) return;
+    const t = setInterval(() => {
+      if (document.hidden) return;
+      const next = { ...latest.current, elapsed: latest.current.elapsed + 1 };
+      // hết giờ thì tự nộp
+      update(next.elapsed >= MINUTES * 60 ? scored({ ...next, done: true }) : next);
+    }, 1000);
+    return () => clearInterval(t);
+  }, [done]);
+
+  const exit = () => {
+    // chưa viết gì thì không tính là một lần làm
+    if (!done && !written(latest.current)) dropMock(m.id);
+    go(HOME);
+  };
+  const onEsc = useRef(exit);
+  useEffect(() => {
+    onEsc.current = exit;
+  });
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => e.key === 'Escape' && !e.isComposing && onEsc.current();
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, []);
+
+  const given = done ? points(exam, m) : [];
+  const complete = given.every((p) => p !== undefined);
+
+  const close = (
+    <Link
+      to={HOME}
+      onClick={(e) => {
+        e.preventDefault();
+        exit();
+      }}
+      aria-label="Thoát"
+      className="-ml-3 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-gold-soft hover:text-bronze"
+    >
+      <Cross />
+    </Link>
+  );
+
+  return (
+    <div className="-mt-7 sm:-mt-14">
+      {done ? (
+        <div className="sticky top-14 z-20 -mx-2 bg-paper px-2 py-3">{close}</div>
+      ) : (
+        <TimerBar left={left} onSubmit={submit} lead={close} />
+      )}
       {done && (
         <p className="mb-6 leading-none tracking-[-0.03em]" aria-label="Điểm ước tính">
-          <span className="text-[72px] text-bronze">{vn(total)}</span>
+          <span className="text-[72px] text-bronze">{vn(m.score ?? 0)}</span>
           <span className="text-[26px] text-ink-3">/10</span>
           {!complete && <span className="ml-3 text-[14px] text-ink-2">chưa đủ câu</span>}
         </p>
       )}
       <Paper exam={exam} />
-      {!done && <TimerBar left={left} onSubmit={submit} />}
       {exam.questions.map((q, i) => {
         const model = q.code ? sample(q.code) : null;
+        const got = given[i];
         return (
           <section key={i} className="mt-8" aria-label={`Câu ${i + 1}`}>
             <h2 className="mb-3 flex items-baseline justify-between text-[18px]">
               <span>Câu {i + 1}</span>
               <span className="text-[15px] text-bronze">
-                {done && given(i) !== undefined && `${vn(given(i)!)}/`}
+                {got !== undefined && `${vn(got)}/`}
                 {q.points}đ
               </span>
             </h2>
             {!done ? (
               <Editor
                 label={`Câu ${i + 1}`}
-                value={s.answers[i] ?? ''}
-                onChange={(v) => answer(i, v)}
+                value={m.answers[i] ?? ''}
+                onChange={(v) => {
+                  const answers = [...latest.current.answers];
+                  answers[i] = v;
+                  update({ ...latest.current, answers });
+                }}
               />
             ) : model ? (
-              <Result sample={model} text={s.answers[i] ?? ''} />
+              <Result sample={model} text={m.answers[i] ?? ''} />
             ) : (
               <>
                 <p className="rounded-[22px] border border-line-2 bg-white px-5 py-6 leading-[1.9] whitespace-pre-wrap sm:px-8">
-                  {s.answers[i]}
+                  {m.answers[i]}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   <span className="mr-2 text-[14px] text-ink-2">Chưa có bài mẫu, tự chấm</span>
@@ -154,8 +240,12 @@ export function MockExam() {
                     <button
                       key={v}
                       type="button"
-                      aria-pressed={s.marks?.[i] === v}
-                      onClick={() => mark(i, v)}
+                      aria-pressed={m.marks?.[i] === v}
+                      onClick={() => {
+                        const marks = [...(m.marks ?? [])];
+                        marks[i] = v;
+                        update(scored({ ...latest.current, marks }));
+                      }}
                       className="size-10 rounded-full border border-line-2 text-[13px] aria-pressed:border-gold aria-pressed:bg-gold-soft"
                     >
                       {vn(v)}
@@ -167,7 +257,11 @@ export function MockExam() {
           </section>
         );
       })}
-      {done && <div className="mt-10 flex justify-center">{dice}</div>}
+      {done && (
+        <div className="mt-10 flex justify-center">
+          <Dice onClick={() => go(path(newMock().id))} />
+        </div>
+      )}
     </div>
   );
 }
