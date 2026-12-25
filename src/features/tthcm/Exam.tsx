@@ -24,7 +24,8 @@ function Paper({ exam }: { exam: Exam }) {
           </div>
           <div>
             <p className="text-[1.08em] font-bold text-balance uppercase @xl:whitespace-nowrap">
-              Đề thi hết môn học {exam.term}, năm học {exam.year}
+              <span className="inline-block">Đề thi hết môn học {exam.term},</span>{' '}
+              <span className="inline-block">năm học {exam.year}</span>
             </p>
             <p>
               Môn thi: <b>Tư tưởng Hồ Chí Minh</b>
