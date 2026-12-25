@@ -8,9 +8,9 @@ In the traditional view, history and historiography are not the same. In the oth
 @20, 21 | 3 4 112 113
 The history of the UK starts with the first Homo sapiens in Britain, about 35,000 to 10,000 years ago. But the history of the US starts with the first Europeans who reached North America, around the year 1000. Millions of Native Americans had lived there for thousands of years before that. In this version, they are not part of the beginning. They appear only later, as a problem for the settlers.
 @21 | 5
-**Romans** (until the 5th century CE): They ruled England and Wales and built cities. Names ending in -chester, -cester or -caster (Manchester, Leicester, Lancaster) come from Latin castrum, a fort.
+[8:3]
 @21 | 6
-**Celts:** 1500–500 BCE. **Romans:** until the 5th century CE. **Anglo-Saxons:** 5th–6th centuries. **Vikings:** 9th–10th centuries. **Normans:** 1066.
+[8:2-6]
 @22 | 7 114
 The Norman Conquest matters most for the language. For about 300 years the king and the nobles spoke French, the priests used Latin, and ordinary people spoke English. The three slowly mixed into modern English.
 @22 | 8
@@ -36,7 +36,7 @@ Elizabeth's Scottish relative, King James VI of Scotland, now also became King J
 @24 | 19
 1536–1543: England + Wales. … 1707: Great Britain. The Treaty of Union (made law by the Acts of Union) joined the English and Scottish Parliaments. … 1800: the United Kingdom. The Acts of Union 1800 merged the Kingdom of Great Britain with the Kingdom of Ireland.
 @24 | 20 122
-**Great Britain:** England + Scotland + Wales. The big island (from 1707). **The United Kingdom:** England + Scotland + Wales + Northern Ireland. The state (from 1801, present form 1922).
+[9:1-3]
 @25 | 12 16 18 116 120
 For the exam: **1603** = same king; **1707** = Great Britain (two Parliaments become one); **1800** = union with Ireland.
 @25 | 21 123 199
@@ -68,9 +68,9 @@ On 1 September 1939 Nazi Germany, under Hitler, invaded **Poland**. Britain and 
 @30 | 32
 One reason was World War I. Women had worked in factories, on buses and in hospitals, so it was harder to say that they were too weak for politics.
 @31 | 31 131
-**UK, 1918:** Women over 30 who met a property condition. **UK, 1928:** All women from the age of 21, the same as men.
+[10:1-3]
 @31 | 132 186 208
-**US, 1920:** All women, by the 19th Amendment. In practice, many Black women in the South still could not vote until 1965.
+[10:1-3]
 @32 | 31 131
 "First" is the important word. The first year that some British women could vote was 1918. Equal suffrage came in 1928.
 @33 | 24 33 34 127 135 209
@@ -82,7 +82,7 @@ Most of the former colonies joined the **Commonwealth of Nations**, a free club 
 @35 | 36
 1997–2007: Tony Blair and "New Labour". He was a gifted speaker, but his support for the US invasion of Iraq in 2003 disappointed many people on the left.
 @36 | 37 138 211
-**Jamestown, Virginia** (1607): Workers of the Virginia Company. Reason: Money. **Plymouth, Massachusetts** (1620): Puritans. Reason: Religion.
+[11:1-4]
 @36 | 38 139
 The Puritans ran away from intolerance, but they were intolerant too. They punished heretics, drunks and people who worked on Sunday.
 @36 | 39
@@ -96,7 +96,7 @@ The **American Revolution** was the struggle through which 13 British colonies i
 @37 | 41 140 141 213
 **"No taxation without representation."** The colonists had no members in the British Parliament. So they said that only their own colonial assemblies could tax them. The slogan means: if we have no voice in your Parliament, you have no right to our money.
 @37 | 42 46
-The Seven Years' War ended in 1763. Britain won, but it was deep in debt. It thought that the Americans should help to pay, because the war had protected them too. Britain put new taxes on the colonies.
+The Seven Years' War ended in 1763. Britain won, but it was deep in debt. It thought that the Americans should help to pay, because the war had protected them too. … Britain put new taxes on the colonies.
 @38 | 43 44 46 142 214
 **The Boston Tea Party (1773).** Britain took away all the taxes except the one on tea. It was a small tax, but it was a matter of principle. One night in December 1773 a group of patriots dressed up as Native Americans, went onto British ships and threw 342 crates (chests) of tea into Boston harbor.
 @38 | 45 143
@@ -126,7 +126,7 @@ In 1803 Jefferson bought the **Louisiana Territory** from France. It almost doub
 @44 | 57 152 222
 The immediate question was not "Should we end slavery everywhere?" It was: should slavery be legal in the new western territories? Every new state could change the balance in Congress.
 @44 | 62 63 223
-**North:** The Union. Factories, cities, paid workers. More people, more factories, more railways. **South:** The Confederacy. Large cotton plantations, slave labour. Excellent generals, such as Robert E. Lee.
+[12:1-4]
 @45 | 58 59 153 154 155 224 225
 In 1860 **Abraham Lincoln**, an opponent of slavery, was elected president. Eleven southern states then left the Union. They called themselves the **Confederate States of America**. To leave a country in this way is called **secession** (ly khai).
 @45 | 60 155
@@ -170,11 +170,11 @@ The party ended with the **Wall Street Crash** of October 1929.
 @53 | 78 79 169
 **Buying "on margin".** Investors borrowed up to 90% of the price. When prices fell, they could not pay the banks.
 @53 | 78 169
-**Overproduction.** Factories and farms made more than people could buy. **Too much protection.** High tariffs protected American companies but hurt foreign trade.
+**Overproduction.** Factories and farms made more than people could buy. **Too much protection.** High tariffs (thuế nhập khẩu, taxes on imported goods) protected American companies but hurt foreign trade.
 @55 | 80 173 238
 In 1932 Americans elected **Franklin D. Roosevelt** (FDR). He promised "a **New Deal**". It was a series of programs, laws and regulations between 1933 and 1939 to fight the Depression.
 @56 | 78 81 239
-**Relief:** Help people now. **Recovery:** Make the economy grow again. **Reform:** Stop it from happening again. Rules for banks and business; the Social Security Act (1935), with protection for old age, unemployment and accidents at work.
+[13:1-3]
 @56 | 82 172
 Before it, the rule was laissez-faire. FDR was the first president to intervene substantially in the economy. After him, Americans expected the government to help in a crisis.
 @56 | 171
@@ -186,25 +186,27 @@ The US was neutral again at first. Then, on December 7, 1941, Japan attacked the
 @58 | 85 86 242
 August 6 and 9, 1945: on the order of President Harry Truman, the US dropped atomic bombs on **Hiroshima and Nagasaki**. According to the Coursebook, nearly 200,000 civilians were killed. Japan surrendered. People still argue about this decision. Supporters say that an invasion of Japan would have killed even more people.
 @58 | 87 88 176 177 244 245
-**Bretton Woods** (July 1944): The IMF and the IBRD (part of today's World Bank). **Dumbarton Oaks** (August–October 1944): The plan for the United Nations. … Bretton Woods = banks. Dumbarton Oaks = the UN.
+[14:1-2]
+@58 | 87 88 176 177 244 245
+Bretton Woods = banks. Dumbarton Oaks = the UN.
 @58, 59 | 89 175 178 179 246
 **The Cold War** (Chiến tranh Lạnh) was the long rivalry between the United States and the Soviet Union and their allies. It was political, economic, military and ideological: capitalism and liberal democracy against communism. It is called "cold" because the two superpowers never fought each other directly.
 @59 | 90
-**1948–1949:** The Soviets blocked West Berlin. The West flew in food and fuel.
+[15:1]
 @59 | 91
-**1949:** NATO was founded.
+[15:2]
 @59 | 92 93 180 247
-**1991:** The Soviet Union broke up. The Cold War ended.
+[15:9]
 @59 | 92
 It refers to the long political, economic and ideological rivalry between the US and the Soviet Union and their allies from 1947 to 1991.
 @59 | 94
-**1962:** The Cuban Missile Crisis. Kennedy blockaded Cuba, and the Soviets took their missiles away.
+[15:6]
 @59 | 95
 In the late 1940s and the 1950s Americans were afraid again. The Soviets controlled eastern Europe, they had the atomic bomb, and there was war in Korea. Some people believed that there were traitors inside America.
 @59 | 96 181 248
 Republican Senator **Joseph McCarthy** said that the State Department and the army were full of communists. He had little proof, but many people lost their jobs. This hunt is also called **McCarthyism**.
 @60 | 72 95 165
-**First Red Scare** (1919–1920): Bombings; the Russian Revolution. **Second Red Scare** (late 1940s–1950s): The Cold War; Soviet bombs; Korea.
+[16:1-4]
 @61 | 97 182
 **Lyndon B. Johnson** (president 1963–1969) escalated the war: he sent more and more soldiers. He became so unpopular that he did not try for a second full term.
 @61, 62 | 98 182 249
@@ -224,7 +226,7 @@ The **Civil Rights Movement** (1954–1968) fought this system. Goals: to end se
 @65 | 186
 It began in the early 1960s and lasted about two decades. In 1963 Betty Friedan published The Feminine Mystique.
 @66 | 30 103 132 133 187
-**First wave:** Legal barriers, mainly the vote. **Second wave:** Social inequality: work, pay, family, the body.
+[17:1-4]
 @66 | 104 188 253
 1972–1974, **Watergate**. Men who worked for President Nixon's campaign broke into the office of the Democratic Party. Nixon tried to hide the link. In 1974 he became the only US president to resign.
 @66 | 105
@@ -251,19 +253,19 @@ A month earlier the United States had allied with Belgium, Canada, Denmark, Fran
 Soviet Premier Nikita Khrushchev ultimately agreed to remove the missiles, in return for an American promise not to invade Cuba.
 # 4
 @86 | 1 143
-**Constitution** (hiến pháp): The set of basic principles and rules by which a country is governed, including the people's rights.
+[25:1]
 @86 | 2 144 5
-**Constitutional monarchy** (quân chủ lập hiến): A country governed by a king or queen who accepts the advice of Parliament.
+[25:2]
 @86 | 3 86 87 145
-**Parliamentary democracy** (dân chủ nghị viện): A country whose government is controlled by a parliament that the people have elected.
+[25:3]
 @86 | 4 5 146
-**Representative democracy** (dân chủ đại diện): A system in which power belongs to the people, who use it by voting for representatives.
+[25:4]
 @86 | 8 88 147
-**Separation of powers** (phân chia quyền lực): The major institutions of the state (executive, legislature, judiciary) should be independent, and no individual should have powers in more than one of them.
+[25:5]
 @86 | 9
-**Fusion of powers** (hợp nhất quyền lực): The executive and the legislature are joined: government ministers are also members of Parliament.
+[25:6]
 @86 | 161
-**Bill** (dự luật): A proposal for a new law or for a change to a law. It is not yet a law.
+[25:7]
 @86, 87 | 13 149 150 151
 **Legislative** (lập pháp): makes the laws. **Executive** (hành pháp): carries out the laws. **Judicial** (tư pháp): interprets the laws and judges.
 @87 | 2 85
@@ -277,17 +279,19 @@ Some are written in laws passed by Parliament; some come from court judgments, w
 @88 | 9 10 11 86 89 90 148
 In the US, a member of the government cannot sit in Congress. In the UK it is the opposite: the Prime Minister and almost all ministers must be members of Parliament. The people who propose the laws also vote on them. The writer Walter Bagehot called this a **"fusion of powers"**.
 @88 | 12 14 91
-**Executive:** The Crown and the Government (Prime Minister and Cabinet ministers). **Legislature:** Parliament = the Crown + the House of Commons + the House of Lords. … Look at the Crown. It appears in the executive and in the legislature. That is fusion.
+[26:1-2]
+@88 | 12 14 91
+Look at the Crown. It appears in the executive and in the legislature. That is fusion.
 @88 | 13
-**Judiciary:** Judges in the courts, those who hold judicial office in tribunals, and lay magistrates; the highest court is the Supreme Court. Upholds the law.
+[26:3]
 @89 | 14 152
 "______ is the supreme legislative body in the United Kingdom which includes the Crown, House of Lords and House of Commons." Write **Parliament**. Do not write "House of Commons", which is only one part.
 @89 | 15
 If you read only the written law, the British monarch looks almost like an absolute ruler. … "In practice, of course, the reality is very different."
 @89 | 16 92
-The monarch must appoint the leader of the party that has a majority in the Commons. The Prime Minister chooses all the other ministers.
+[27:1]
 @89 | 17 93
-Nothing that Parliament has decided can become law until the monarch agrees. True, but the monarch always agrees. No monarch has refused since 1708.
+[27:3]
 @89 | 18
 So why keep a monarch? The monarch is a symbol that stands above party politics. Prime Ministers come and go, but the head of state stays the same.
 @89 | 58 141 154 155
@@ -311,19 +315,19 @@ It has two Houses, but they are not equal. The Commons is by far the more import
 @90 | 109
 Britain normally has **single-party government**: all ministers belong to one party.
 @91 | 25 99 101 158
-**House of Commons:** Elected by the people at a general election. 650, one for each constituency. Makes laws, decides on taxes and money, controls the government. Real power: Great. The largest party forms the government.
+[28:2,5,6]
 @91 | 26 99 102
-**House of Lords:** Discusses bills in detail, suggests amendments. Real power: Small. It can only delay a law, for as short as six months, not stop it.
+[28:5,6]
 @91 | 25 103
-**Money bills.** Commons: Decides alone. Lords: Can consider them, but cannot block or change them.
+[28:7]
 @91 | 27
 Its supporters say that the Commons is too busy to read every bill carefully, while the Lords have time and experience. They also say that the Lords are a check on a government that controls the Commons and could become dictatorial.
 @91 | 28
 Its critics say that in a democracy nobody should make laws without being elected.
 @91 | 29 100 101 159
-**Peers.** Not elected. Life peers are appointed; hereditary peers inherited their title. How long: For life.
+[28:1,2,4]
 @91 | 170
-**Members of Parliament (MPs).** How long: Up to five years, until the next election.
+[28:4]
 @93 | 30
 Before the bill, the government often publishes a **Green Paper** (first ideas, for discussion) and a **White Paper** (a firmer plan).
 @94 | 31 32 33 104 162
@@ -357,11 +361,11 @@ They were afraid that power would again fall into the hands of a few people. So 
 @98 | 46 171
 **Federalism** (chủ nghĩa liên bang) means that authority is divided between the central (federal) government and the individual states.
 @98 | 47 118 173
-**Federal only:** Regulate foreign trade and trade between states. Raise and support the armed forces. Declare war and make peace. Govern territories and admit new states.
+[29:1-8]
 @98, 99 | 48 116
-**State only:** Regulate trade inside the state. Establish local governments. Conduct elections. Ratify amendments. License professional workers. Establish and support public schools.
+[29:1-8]
 @98 | 49 117 172
-**Concurrent, shared:** Collect taxes. Borrow money. Establish courts. Make and enforce laws. Provide for health and welfare.
+[29:1-8]
 @99 | 50 119
 Because of federalism, American life changes when you cross a state line. The death penalty, the legal marriage rules, the school programme and the abortion law can all be different.
 @99 | 8 88
@@ -371,11 +375,11 @@ The federal government has powers over national concerns such as defence, foreig
 @99 | 121 174 175
 **Congress** makes the laws. It has two houses, and both are elected.
 @99 | 51 177
-**House of Representatives:** 435 members. Based on Population: big states have more. Term: Two years.
+[30:1-3]
 @99 | 53 120 122 175 176
-**Senate:** 100 (two from each of the 50 states). Equality: every state has two. Term: Six years; one third is elected every two years.
+[30:1-3]
 @99 | 187
-**House of Representatives.** Special power: Can impeach (accuse) the president. **Senate.** Special power: Confirms judges and Cabinet members, approves treaties, tries impeachments.
+[30:4]
 @100 | 52 53 177
 Why two houses? It was a deal. The big states wanted seats by population. The small states were afraid and wanted equality. So the Constitution gave both: population in the House, equality in the Senate.
 @100 | 54
@@ -407,11 +411,11 @@ The power to declare a law unconstitutional is called **judicial review** (quy�
 @103 | 66 186
 **Checks and balances** (kiềm chế và đối trọng) means that each branch can limit the other two, so that no branch becomes too strong.
 @104 | 55 67 69 132 187
-**Legislative (Congress).** On the president: can override a veto; can reject appointments and treaties; can impeach the president. On the courts: can reject the appointment of judges; can impeach judges.
+[31:1]
 @104 | 68
-**Executive (President).** On Congress: can veto legislation. On the courts: appoints judges.
+[31:2]
 @104 | 64 70 131
-**Judicial (Courts).** On Congress: can declare laws unconstitutional. On the president: can declare acts of the president unconstitutional.
+[31:3]
 @105 | 66 70
 It is the system in which each branch of government can limit the power of the other branches, so that none becomes superior. For example, the president can veto a bill, but Congress can override the veto.
 @105 | 45 188
@@ -421,7 +425,7 @@ Third parties appear from time to time, but they are soon absorbed or they disap
 @105 | 71 133
 The two parties are similar in their basic goals. Neither wants to destroy the American economic or social system. They disagree about the way, not about the system.
 @105 | 72 134
-**Democratic Party:** Should provide social and economic programs for people in need. **Republican Party (GOP):** Should be limited; many social programs cost the taxpayer too much. Big business, private enterprise, lower taxes.
+[32:3,4]
 @106 | 74 136 190
 A candidate must be a **natural-born citizen**, at least 35 years old, and must have lived in the US for 14 years.
 @106 | 189 191
@@ -441,15 +445,15 @@ Because of this system, a candidate can win more votes in the whole country and 
 @107 | 194
 It also explains why candidates spend most of their time in a few **swing states** (bang dao động), where both parties have a chance.
 @108 | 58 141
-**Head of state.** UK: The monarch (inherited). US: The president (elected). **Head of government.** UK: The prime minister. US: The president.
+[33:5,6]
 @108 | 43 79
-**Election of the leader.** UK: People elect MPs; the leader of the largest party becomes PM. US: People choose electors; the electors choose the president.
+[33:10]
 @108 | 80
-**Structure.** UK: Unitary. US: Federal: 50 states.
+[33:3]
 @108 | 81 121
-**Legislature.** UK: Parliament: Commons (650, elected) and Lords (not elected). US: Congress: House (435) and Senate (100), both elected.
+[33:7]
 @108 | 142
-**Judiciary.** UK: Supreme Court; cannot cancel an Act of Parliament. US: Supreme Court; can declare laws unconstitutional.
+[33:8]
 @109 | 11
 In the US, the three branches are independent, and nobody can hold power in more than one of them (separation of powers).
 @CB 70 | 135
@@ -470,21 +474,21 @@ First, the numbers are made by people, so people can change them. On one day in 
 @111 | 3 94
 Second, almost all indicators measure one nation state, although business today is global.
 @111 | 4 95 156
-**GDP** (tổng sản phẩm quốc nội): The total value of all goods and services that are produced inside a country in one year.
+[35:1]
 @111 | 7 97 160
-**Real GDP:** GDP after inflation has been taken out, so that you can compare years fairly.
+[35:2]
 @111 | 5 157
-**GDP per capita** (bình quân đầu người): GDP divided by the number of people. The size of one slice, if all the slices were equal.
+[35:3]
 @111 | 6 96
 GDP per capita is only an average. It says nothing about the gap between rich and poor.
 @111 | 8 158
-**Inflation rate** (tỷ lệ lạm phát): How fast the general level of prices goes up.
+[35:4]
 @111 | 159
-**Unemployment rate** (tỷ lệ thất nghiệp): The percentage of the labour force that has no job.
+[35:5]
 @111 | 9 98 159
 Unemployed does not mean "not working". A person is unemployed only if he has no job, is actively looking for one and is available for work. A full-time student or a retired person is not in the labour force.
 @111 | 10
-**PPP** (sức mua tương đương): Compares economies after correcting for different price levels.
+[35:6]
 @112 | 11 12 100 161
 Both the UK and the US have a **mixed economy** (nền kinh tế hỗn hợp): a private sector and a public sector live side by side, and the government plays an important role.
 @112 | 101
@@ -536,11 +540,11 @@ But dependence is dangerous. In the crisis of 2007–2010 the banks nearly colla
 @118 | 32
 The finance sector, centred in the City of London, is a key driver of GDP growth. It earns large invisible exports that help to balance the UK's trade deficit in goods, and it makes London a global financial centre.
 @118 | 35 119 173 174
-The **Bank of England** is the country's central bank. Since 1997 it has been independent of the government. Its main job is to control inflation by setting **interest rates**.
+The **Bank of England** is the country's central bank (its nickname is "the Old Lady of Threadneedle Street"). Since 1997 it has been independent of the government. Its main job is to control inflation by setting **interest rates**.
 @118 | 36 120
 If prices rise too fast, it raises the rate. Then borrowing becomes expensive, people spend less, and prices calm down.
 @119 | 38
-**The UK sells to (exports):** United States (15), Germany (10), China (7), Netherlands (7), France (7), Ireland (6).
+[36:1-6]
 @119 | 37 38 122 177
 The single biggest country for exports is the US. But if you count the EU as one partner, the EU is the largest: 42% of UK exports and 48% of UK imports in 2022.
 @119 | 39 40 121 175
@@ -552,9 +556,9 @@ After the vote the pound fell by 15%. So imports became more expensive and price
 @119 | 43
 But be careful: Covid-19 came at the same time. The Coursebook says that it is not easy to separate the effects of Brexit and the pandemic.
 @122 | 39 125 176
-**Budget deficit** (bội chi ngân sách): The government spends more than it receives in taxes. **Trade deficit** (nhập siêu): The country imports more than it exports.
+[37:1,2]
 @122 | 44 126 179 180
-**Devaluation** (phá giá): The government decides to lower the value of its currency (fixed exchange rate). **Depreciation** (mất giá): The value of the currency falls by itself on the market (floating exchange rate).
+[37:3,4]
 @122 | 126
 The pound has been a floating currency since 1972. So the fall after the Brexit vote was a depreciation, not a devaluation.
 @122 | 45 124
@@ -598,15 +602,15 @@ The practical conclusion was **laissez-faire**: leave business alone.
 @126 | 61 99 135
 Even Adam Smith accepted some rules. So the US is not a purely capitalist country. It has a mixed economy.
 @127 | 62 64 138 189
-**Economic regulation:** To control prices and protect competition. Protects consumers and small companies against powerful ones. **Antitrust laws** break up monopolies.
+[38:1-3]
 @127 | 61 63 137 138 190
-**Social regulation:** To protect people and the environment. Protects workers, citizens, nature. Limits on factory smoke; safe workplaces.
+[38:1-3]
 @127 | 65
-**Who likes it?** Economic regulation: Both parties now want less of it. Social regulation: Liberals want more, conservatives want less.
+[38:4]
 @127 | 66 68 77 139 191
-**Fiscal policy** (chính sách tài khóa). Who decides? The government (president and Congress). Tools: Taxes and government spending. In a recession: Spend more, tax less.
+[39:1-4]
 @127 | 67 139 140 192
-**Monetary policy** (chính sách tiền tệ). Who decides? The central bank: the Federal Reserve (the Fed). Tools: Interest rates and the money supply. In a recession: Lower the interest rate.
+[39:1-4]
 @127 | 69 193
 A **recession** (suy thoái) is a period of falling output and high unemployment. It is often defined as two quarters in a row in which GDP falls.
 @127 | 70 141 194
@@ -614,7 +618,9 @@ President Franklin D. Roosevelt answered with the **New Deal** (1933–1939). He
 @128 | 71 195
 To prevent social and economic hardship, above all through the **Social Security Act** (1935).
 @129 | 72 142
-**Roosevelt (US, 1933):** The market had failed. Answer: More government. **Thatcher (UK, 1979):** The state had failed. Answer: Less government. … The two leaders moved in opposite directions, but each changed what people expect from the state.
+[40:1-4]
+@129 | 72 142
+The two leaders moved in opposite directions, but each changed what people expect from the state.
 @129 | 57
 **Services:** more than three quarters of GDP and of all jobs. Examples are finance, health care, education, IT, hotels and trade.
 @129 | 145
@@ -660,14 +666,14 @@ Of the children who were born in the poorest fifth, 57% moved up, but only 4% re
 @133 | 91
 Both economies have moved from agriculture to industry and then to services. Since the 1970s traditional manufacturing has declined, while finance, technology and other services have become dominant.
 @133 | 112 168
-**Largest sector.** UK: Services, nearly 80% of GDP. US: Services, over 75% of GDP.
+[41:2]
 @CB 85 | 128
 Majority of British workforce is employed in the **service sector**.
 # 6
 @59 | 54
 Republican Senator Joseph McCarthy said that the State Department and the army were full of communists. He had little proof, but many people lost their jobs.
 @60 | 54
-**Second Red Scare.** Main victims: Americans called "communists" in government, schools and Hollywood.
+[16:1,4]
 @99 | 138
 In the US there is no single national curriculum, because schools belong to the states.
 @135 | 1 82 140
@@ -676,7 +682,7 @@ In the US there is no single national curriculum, because schools belong to the 
 Young people drive too fast? Teach road safety at school. Children are too fat? Teach healthy eating at school. Teenagers get pregnant? Teach sex education at school. The country is poor? Improve the schools.
 @135 | 3 83
 **The dark side.** Schools were not built mainly to free people. They were built for social control, discipline and standardization. Children learned to sit still, obey and write between the lines.
-@135 | 4 84
+@135, 136 | 4 84
 **The bright side.** Once you teach people to read and think, you cannot control what they think about. Education always has an emancipating effect (giải phóng), even when nobody planned it.
 @136 | 85
 Labaree says that American schools try to do three things at the same time, and that these goals fight against each other.
@@ -690,6 +696,8 @@ Examples: free and compulsory public schools; civics lessons; the Pledge of Alle
 Examples: vocational education; land-grant colleges for farming and engineering; money for science teaching after Sputnik; community colleges.
 @137 | 7 10 87 88 89 144
 **Social mobility** (dịch chuyển xã hội): the individual consumer is speaking, that is, the student or the parent. "I do not care about society. I want my child to get ahead of the others." Education is a commodity (hàng hóa) that gives a person an advantage in the race for good positions. Education is a **private good** (lợi ích tư).
+@137 | 8 12 88 144 145
+[43:1,2,5]
 @137 | 10
 Examples: competition for Ivy League universities; private schools; SAT test-prep courses; honours and advanced classes; choosing a house near a "good" school.
 @137 | 12 85
@@ -705,9 +713,9 @@ In Britain a **"public school"** is an expensive private school, such as Eton. A
 @138 | 16
 Then the Industrial Revolution needed workers who could read and count, and the state had to act.
 @139 | 15 17 92
-**1870, Forster Act:** Local school boards were created. State elementary schools appeared in England and Wales.
+[44:2]
 @139 | 92 149
-**1944, Butler Act:** Free and universal secondary education.
+[44:6]
 @139 | 93
 By 1920 only 9.2% of 13-year-olds in England and Wales got a free place in a secondary school. A clever poor child could win a scholarship, but most left school early.
 @139 | 80 94
@@ -735,15 +743,15 @@ Labour wanted **comprehensive schools** (trường phổ thông hỗn hợp, kh�
 @141 | 28 103
 Nobody won completely. Today most state schools are comprehensive, but about 160 grammar schools still exist in England.
 @143 | 29 104 155
-**Academies:** State schools that leave the local authority. A charitable trust runs them, and the central government pays. They have more freedom over the curriculum and administration.
+[45:1]
 @143 | 30 105
-**Free schools:** New schools started by teachers, parents or charities, with the same freedom as academies.
+[45:2]
 @143 | 31
 Before 2010, exam grades rose every year, but pupils did not really know more (**grade inflation**).
 @143 | 34
-**English Baccalaureate (EBacc):** Schools are measured by how many pupils take five academic subjects: maths, English, sciences, a humanity and a language.
+[45:3]
 @143 | 33 106
-**Progress 8:** Schools are measured by how much progress every pupil makes, not only by how many pass.
+[45:4]
 @143 | 32 81 106
 Remember the formula **autonomy + accountability** (tự chủ + trách nhiệm giải trình): give schools more freedom, but measure their results strictly. You will see the same idea in the US: charter schools and No Child Left Behind.
 @144 | 35 107 156
@@ -823,31 +831,33 @@ Many targets were unrealistic. By 2012 President Obama had freed 26 states from 
 @155 | 130
 "The No Child Left Behind Act was passed in 1990 in the U.S." FALSE. It belongs to George W. Bush, 2001–2002.
 @156 | 74 135 179
-**Magnet school:** A public school with a special subject, such as science or arts. It attracts pupils from other districts, like a magnet. Hope: voluntary desegregation.
+[46:2]
 @156 | 45 162
-**Private / parochial school:** Parents pay. **Parochial** = run by a church.
+[46:4]
 @156 | 75 136 180
-**Voucher:** Public money that parents can use to pay a private school.
+[46:5]
 @156 | 181
-**Home schooling:** Parents teach at home. About 2 million children in 2008.
+[46:6]
 @156 | 76
 Against: the best pupils and teachers leave, and the weakest schools become even weaker. Critics call it elitist and against democratic ideals.
 @156 | 73
-**Quality** (United States): Only 33% of the class of 2010 were "college-ready"; low results in international tests.
+[47:3]
 @156 | 77 137 139
-**Social inequality.** UK: Middle-class pupils do better and dominate grammar schools and top universities. US: Rich suburbs have rich schools, because schools depend on local taxes. Poor areas have poor schools.
+[47:1]
 @157 | 78
-**Safety** (United States): School shootings, from Columbine to Sandy Hook.
+[47:6]
 @157 | 28
-**Policy conflict** (United Kingdom): Selective or comprehensive?
+[47:5]
 @157 | 81
-**Common idea.** UK and US: More freedom for schools, more measurement of results.
+[48:8]
 @157 | 138
-**Who is in charge?** US: States and local districts; a limited federal role.
+[48:1]
 @157 | 139
 Both countries struggle with inequality: children from richer families still get a better education.
-@157, 158 | 79
-**Great dividing question.** UK: Class: grammar or comprehensive? US: Race: segregation and desegregation. … British education has fought mainly about class. American education has fought mainly about race.
+@157 | 79
+[48:5]
+@158 | 79
+British education has fought mainly about class. American education has fought mainly about race.
 @CB 123 | 45
 In the North and Midwest, immigrant groups began to establish **parochial** (private, church-related) elementary and secondary schools in the 1840s to preserve their ethnic heritage and avoid pressure to assimilate in public schools.
 @CB 125 | 47

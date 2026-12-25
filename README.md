@@ -18,7 +18,7 @@ python3 scripts/build-bas-part1.py "BAS_Question_Bank_Part_1.docx"
 
 Mỗi lần đẩy mã lên nhánh `main`, Vercel tự deploy lại.
 
-Đoạn trích BAS_WEAPON dưới mỗi câu sửa ở `src/content/bas/weapon.txt`.
+Đoạn trích BAS_WEAPON dưới mỗi câu sửa ở `src/content/bas/weapon.txt`, bảng ở `weapon-tables.txt` cùng thư mục.
 
 BAS Part 2 (đọc, học thuộc 6 essay) nằm trong `src/features/bas/essay/`. Nội dung sửa trực tiếp ở `src/content/bas/part2.txt`.
 

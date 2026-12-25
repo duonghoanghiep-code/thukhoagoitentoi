@@ -10,7 +10,7 @@ import {
   type Piece,
 } from './grade';
 import { playTyping } from './sound';
-import { quotesOf } from './weapon';
+import { quotesOf, type Table } from './weapon';
 import { Check, Cross, Dial, Rich, Segmented } from './ui';
 
 export type ViewProps<Q extends Question = Question> = {
@@ -385,6 +385,62 @@ function ShortView({
   );
 }
 
+function QuoteTable({ table, page }: { table: Table; page: string }) {
+  // cột đầu là nhãn của dòng, trừ bảng hai danh sách ngang hàng
+  const labelled = table.head[0] === '' || !/^(Myth|Federal|The UK sells)/.test(table.head[0]);
+  return (
+    <figure className="overflow-hidden rounded-[14px] border border-[#e6cf9f] bg-white/70">
+      <div className="overflow-x-auto">
+        <table
+          lang="en"
+          className={`w-full border-collapse text-left text-[13px] leading-[1.55] hyphens-auto sm:text-[14px] sm:leading-[1.6] ${table.head.length > 3 ? 'min-w-[540px]' : ''}`}
+        >
+          <thead>
+            <tr className="bg-[#f3dcab]/70">
+              {table.head.map((h, i) => (
+                <th
+                  key={i}
+                  scope="col"
+                  className="px-2 py-2.5 align-bottom font-normal text-[#7a500d] first:pl-3 last:pr-3 sm:px-4"
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r, k) => (
+              <tr
+                key={k}
+                className="border-t border-[#ecd9b4] align-top transition-colors hover:bg-gold-soft/45"
+              >
+                {r.map((c, i) =>
+                  i === 0 && labelled ? (
+                    <th
+                      key={i}
+                      scope="row"
+                      className="py-2.5 pr-2 pl-3 font-normal text-[#8f5f12] sm:min-w-32 sm:pr-3 sm:pl-4"
+                    >
+                      {c}
+                    </th>
+                  ) : (
+                    <td key={i} className="px-2 py-2.5 first:pl-3 last:pr-3 sm:px-4">
+                      {c}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <figcaption className="border-t border-[#ecd9b4] px-4 py-1.5 text-right text-[13px] text-bronze">
+        {page}
+      </figcaption>
+    </figure>
+  );
+}
+
 function Note({ q }: { q: Question }) {
   const quotes = quotesOf(q.id);
   // nguồn coursebook chưa có đoạn trích thì vẫn ghi số trang
@@ -403,21 +459,27 @@ function Note({ q }: { q: Question }) {
         </p>
       )}
       {quotes.length > 0 && (
-        <div className="mt-5 space-y-5 rounded-[22px] border border-[#ecd9b4] bg-[linear-gradient(120deg,#fbedcf,#fdf6e8_60%,#fbf3e2)] px-5 py-5 shadow-[0_24px_44px_-36px_rgb(176_122_34/0.6)] sm:px-7 sm:py-6">
-          {quotes.map((x) => (
-            <blockquote key={x.text} className="text-[15px] leading-[1.75] text-pretty">
-              {x.text.split(/\*\*(.+?)\*\*/g).map((t, i) =>
-                i % 2 ? (
-                  <strong key={i} className="font-normal text-[#8f5f12]">
-                    {t}
-                  </strong>
-                ) : (
-                  t
-                ),
-              )}{' '}
-              <cite className="text-[13px] whitespace-nowrap text-bronze not-italic">{x.page}</cite>
-            </blockquote>
-          ))}
+        <div className="mt-5 space-y-5 rounded-[22px] border border-[#ecd9b4] bg-[linear-gradient(120deg,#fbedcf,#fdf6e8_60%,#fbf3e2)] px-3.5 py-4 shadow-[0_24px_44px_-36px_rgb(176_122_34/0.6)] sm:px-7 sm:py-6">
+          {quotes.map((x, k) =>
+            'table' in x ? (
+              <QuoteTable key={k} table={x.table} page={x.page} />
+            ) : (
+              <blockquote key={k} className="px-1.5 text-[15px] sm:px-0 leading-[1.75] text-pretty">
+                {x.text.split(/\*\*(.+?)\*\*/g).map((t, i) =>
+                  i % 2 ? (
+                    <strong key={i} className="font-normal text-[#8f5f12]">
+                      {t}
+                    </strong>
+                  ) : (
+                    t
+                  ),
+                )}{' '}
+                <cite className="text-[13px] whitespace-nowrap text-bronze not-italic">
+                  {x.page}
+                </cite>
+              </blockquote>
+            ),
+          )}
         </div>
       )}
     </>
