@@ -10,6 +10,7 @@ import {
   type Piece,
 } from './grade';
 import { playTyping } from './sound';
+import { quotesOf } from './weapon';
 import { Check, Cross, Dial, Rich, Segmented } from './ui';
 
 export type ViewProps<Q extends Question = Question> = {
@@ -384,22 +385,42 @@ function ShortView({
   );
 }
 
-const REF = { W: 'BAS_WEAPON.pdf', CB: 'Coursebook' };
-
 function Note({ q }: { q: Question }) {
-  if (!q.x && !q.ref) return null;
+  const quotes = quotesOf(q.id);
+  // nguồn coursebook chưa có đoạn trích thì vẫn ghi số trang
+  const rest = quotes.length
+    ? (q.ref ?? '')
+        .split('; ')
+        .filter((r) => r.startsWith('CB') && !quotes.some((x) => x.page === r))
+        .join('; ')
+    : q.ref;
   return (
-    <p className="mt-6 max-w-[68ch] text-[15px] leading-relaxed text-ink-2">
-      {q.x && <Rich text={q.x} />}{' '}
-      {q.ref && (
-        <span
-          className="text-[13px] whitespace-nowrap text-bronze"
-          title={q.ref.startsWith('CB') ? REF.CB : REF.W}
-        >
-          {q.ref}
-        </span>
+    <>
+      {(q.x || rest) && (
+        <p className="mt-6 max-w-[68ch] text-[15px] leading-relaxed text-ink-2">
+          {q.x && <Rich text={q.x} />}{' '}
+          {rest && <span className="text-[13px] whitespace-nowrap text-bronze">{rest}</span>}
+        </p>
       )}
-    </p>
+      {quotes.length > 0 && (
+        <div className="mt-5 space-y-5 rounded-[22px] border border-[#ecd9b4] bg-[linear-gradient(120deg,#fbedcf,#fdf6e8_60%,#fbf3e2)] px-5 py-5 shadow-[0_24px_44px_-36px_rgb(176_122_34/0.6)] sm:px-7 sm:py-6">
+          {quotes.map((x) => (
+            <blockquote key={x.text} className="text-[15px] leading-[1.75] text-pretty">
+              {x.text.split(/\*\*(.+?)\*\*/g).map((t, i) =>
+                i % 2 ? (
+                  <strong key={i} className="font-normal text-[#8f5f12]">
+                    {t}
+                  </strong>
+                ) : (
+                  t
+                ),
+              )}{' '}
+              <cite className="text-[13px] whitespace-nowrap text-bronze not-italic">{x.page}</cite>
+            </blockquote>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -412,7 +433,8 @@ export function QuestionView(p: ViewProps) {
       {q.s === 3 && <GapView {...p} q={q} />}
       {q.s === 4 && <ShortView {...p} q={q} />}
       {p.shown && (
-        <div aria-live="polite" data-note className="scroll-mb-28">
+        <div aria-live="polite">
+          <span data-note className="block scroll-mb-72" />
           <Note q={q} />
         </div>
       )}
