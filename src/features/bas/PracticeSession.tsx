@@ -7,6 +7,7 @@ import { answerOf, ignored } from './keys';
 import { scoreOf } from './points';
 import { QuestionView } from './QuestionView';
 import { SoundToggle } from './sound';
+import { recordAnswer, regradeAnswer, Streak } from './streak';
 import { getPractice, savePractice, saveProgress, type Practice } from './store';
 import { Button, Cross, num } from './ui';
 
@@ -40,6 +41,7 @@ function Runner({ p, update }: Props) {
       };
       update(n);
       saveProgress({ [id]: scoreOf(n, id) });
+      recordAnswer(id, scoreOf(n, id));
     },
     [p, id, update],
   );
@@ -76,7 +78,8 @@ function Runner({ p, update }: Props) {
 
   return (
     <div className="mx-auto -mt-7 max-w-3xl sm:-mt-14">
-      <div className="flex items-center gap-4">
+      {/* ghim dưới menu: trả lời xong trang cuộn xuống phần giải thích mà vẫn thấy chuỗi đổi */}
+      <div className="sticky top-16 z-10 -mx-5 flex items-center gap-4 bg-paper px-5 py-2 sm:-mx-3 sm:px-3">
         <Link
           to="/bas"
           aria-label="Thoát"
@@ -93,6 +96,7 @@ function Runner({ p, update }: Props) {
         <span className="text-[14px] text-ink-2 tabular-nums">
           {p.i + 1}/{p.ids.length}
         </span>
+        <Streak />
         {typed && !shown && <SoundToggle />}
       </div>
 
@@ -117,6 +121,7 @@ function Runner({ p, update }: Props) {
             const n = { ...p, marks };
             update(n);
             saveProgress({ [id]: scoreOf(n, id) });
+            regradeAnswer(id, scoreOf(n, id));
           }}
         />
       </div>
@@ -169,6 +174,7 @@ function Summary({ p, update }: Props) {
         <span className="text-bronze">{num(total)}</span>
         <span className="text-[0.4em] text-ink-3">/{ids.length}</span>
       </p>
+      <Streak className="mt-8 justify-center" />
 
       <ul className="mx-auto mt-12 max-w-xl space-y-4">
         {groups.map(({ c, n, got }) => (
@@ -231,6 +237,7 @@ function Summary({ p, update }: Props) {
                     const n = { ...p, marks };
                     update(n);
                     saveProgress({ [id]: scoreOf(n, id) });
+                    regradeAnswer(id, scoreOf(n, id));
                   }}
                 />
               </li>
