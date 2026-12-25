@@ -8,41 +8,56 @@ import { Editor, Result, TimerBar, useSession } from './Writing';
 const MINUTES = 90;
 const ID = 'tthcm:thi:de';
 
+/** `*…*` in nghiêng. */
+const rich = (t: string) => t.split('*').map((x, i) => (i % 2 ? <i key={i}>{x}</i> : x));
+
+/** Trình bày theo đề in của ĐHQGHN: Times New Roman, hai cột tiêu đề, căn đều. */
 function Paper({ exam }: { exam: Exam }) {
   return (
-    <article className="border border-line-2 bg-white px-5 py-7 font-serif text-[#222] shadow-[0_30px_60px_-48px_rgb(176_122_34/0.8)] sm:px-12 sm:py-10">
-      <header className="grid gap-5 text-[15px] leading-relaxed sm:grid-cols-[2fr_3fr]">
-        <div className="text-center font-bold uppercase">
-          <p>Đại học Quốc gia Hà Nội</p>
-          <p>{exam.school}</p>
-          <div className="mx-auto mt-2 w-24 border-t border-dashed border-current" />
+    <article className="@container border border-line-2 bg-white font-exam font-[400] text-[#141414] shadow-[0_30px_60px_-48px_rgb(176_122_34/0.8)]">
+      <div className="px-[6cqw] py-[5.5cqw] text-[16px] @xl:text-[min(18px,2.05cqw)]">
+        <header className="grid items-start gap-y-4 leading-[1.4] @xl:grid-cols-[5fr_8fr] @xl:gap-x-[2.5cqw]">
+          <div className="text-center uppercase">
+            <p>Đại học Quốc gia Hà Nội</p>
+            <p className="font-bold whitespace-pre-line">{exam.school}</p>
+            <div className="mx-auto mt-[0.5em] w-[9em] border-t border-dashed border-current" />
+          </div>
+          <div>
+            <p className="text-[1.08em] font-bold text-balance uppercase @xl:whitespace-nowrap">
+              Đề thi hết môn học {exam.term}, năm học {exam.year}
+            </p>
+            <p>
+              Môn thi: <b>Tư tưởng Hồ Chí Minh</b>
+            </p>
+            <p>Thời gian làm bài: {MINUTES} phút</p>
+            <p>Loại đề thi: {exam.openBook ? 'Được' : 'Không được'} sử dụng tài liệu</p>
+            {exam.audience && <p className="whitespace-pre-wrap">Đối tượng thi: {exam.audience}</p>}
+          </div>
+        </header>
+        <ol className="mt-[2.2em] space-y-[0.9em] text-justify text-[1.06em] leading-[1.65]">
+          {exam.questions.map((q, i) => (
+            <li key={i}>
+              {q.text.split('\n').map((line, k) => (
+                <p key={k} className="indent-[2.2em]">
+                  {k === 0 && (
+                    <>
+                      <b className="underline underline-offset-[0.2em]">Câu {i + 1}</b>{' '}
+                      <i>({q.points.toFixed(1)} điểm)</i>:{' '}
+                    </>
+                  )}
+                  {rich(line)}
+                </p>
+              ))}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-[1em] flex items-end">
+          <span className="mb-[0.35em] flex-1 border-b-2 border-dotted border-current" />
+          HẾT
+          <span className="mb-[0.35em] flex-1 border-b-2 border-dotted border-current" />
         </div>
-        <div>
-          <p className="text-[17px] font-bold uppercase">
-            Đề thi hết môn học {exam.term}, năm học {exam.year}
-          </p>
-          <p>
-            Môn thi: <b>Tư tưởng Hồ Chí Minh</b>
-          </p>
-          <p>Thời gian làm bài: {MINUTES} phút</p>
-          <p>Loại đề thi: {exam.openBook ? 'Được' : 'Không được'} sử dụng tài liệu</p>
-          {exam.audience && <p>Đối tượng thi: {exam.audience}</p>}
-        </div>
-      </header>
-      <ol className="mt-8 space-y-4 text-[17px] leading-[1.8]">
-        {exam.questions.map((q, i) => (
-          <li key={i} className="indent-8">
-            <b className="underline underline-offset-4">Câu {i + 1}</b>{' '}
-            <i>({q.points.toFixed(1)} điểm)</i>: {q.text}
-          </li>
-        ))}
-      </ol>
-      <div className="mt-6 flex items-center gap-2">
-        <span className="flex-1 border-b border-dotted border-current" />
-        HẾT
-        <span className="flex-1 border-b border-dotted border-current" />
+        <p className="mt-[1.1em] text-center italic">Cán bộ coi thi không giải thích gì thêm!</p>
       </div>
-      <p className="mt-4 text-center italic">Cán bộ coi thi không giải thích gì thêm!</p>
     </article>
   );
 }

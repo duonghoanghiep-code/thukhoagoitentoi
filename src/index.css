@@ -4,9 +4,23 @@
 @import '@fontsource/lexend/vietnamese-400.css';
 @import '@fontsource/lexend/latin-400.css';
 @import '@fontsource/lexend/latin-ext-400.css';
+/* Tờ đề dùng Times New Roman của máy; máy không có thì tải Tinos (cùng số đo chữ, mã nguồn mở) */
+@import '@fontsource/tinos/vietnamese-400.css';
+@import '@fontsource/tinos/latin-400.css';
+@import '@fontsource/tinos/latin-ext-400.css';
+@import '@fontsource/tinos/vietnamese-700.css';
+@import '@fontsource/tinos/latin-700.css';
+@import '@fontsource/tinos/latin-ext-700.css';
+@import '@fontsource/tinos/vietnamese-400-italic.css';
+@import '@fontsource/tinos/latin-400-italic.css';
+@import '@fontsource/tinos/latin-ext-400-italic.css';
+@import '@fontsource/tinos/vietnamese-700-italic.css';
+@import '@fontsource/tinos/latin-700-italic.css';
+@import '@fontsource/tinos/latin-ext-700-italic.css';
 @import 'tailwindcss';
 
 @theme {
+  --font-exam: 'Times New Roman', Tinos, serif;
   --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
   --color-paper: #fbf8f3;
   --color-paper-2: #f6efe3;
