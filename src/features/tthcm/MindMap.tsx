@@ -2,7 +2,7 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Reciter } from '@/features/bas/essay/Reciter';
 import { getRecite } from '@/features/bas/essay/recite';
 import { Segmented } from '@/features/bas/ui';
-import { mindMap, outlineDoc, type Block, type Node } from './lessons';
+import { mindMap, outlineDoc, words, type Block, type Node } from './lessons';
 
 /** Một màu hổ phách, đậm nhạt theo tầng. */
 const LEVELS = [
@@ -28,6 +28,26 @@ function Rich({ block }: { block: Block }) {
     );
 }
 
+/** Chữ trong ô khi đang gõ: gõ tới đâu rõ tới đó. */
+function Typed({ node, count }: { node: Node; count: number }) {
+  const rows = node.text.map((b) => words(b.text, b.italic));
+  return rows.map((row, r) => {
+    const before = rows.slice(0, r).reduce((t, x) => t + x.length, 0);
+    return (
+      <span key={r} className="block">
+        {row.map((w, i) => (
+          <span
+            key={i}
+            className={`transition duration-300 ${w.italic ? 'italic' : ''} ${before + i < count ? '' : 'blur-[5px] select-none'}`}
+          >
+            {w.chars}{' '}
+          </span>
+        ))}
+      </span>
+    );
+  });
+}
+
 /** Mọi id của ô còn mở rộng được. */
 function openable(node: Node, id: string): string[] {
   const kids = node.children ?? [];
@@ -40,20 +60,20 @@ function Branch({
   id,
   open,
   onToggle,
-  shown,
+  typed,
 }: {
   node: Node;
   id: string;
   open: ReadonlySet<string>;
   onToggle: (id: string) => void;
-  /** Khi đang gõ dàn: ô nào đã hiện chữ. `null` là hiện hết. */
-  shown: ReadonlySet<string> | null;
+  /** Khi đang gõ dàn: số từ đã gõ trong từng ô và ô đang gõ. */
+  typed: { counts: ReadonlyMap<string, number>; active?: string } | null;
 }) {
   const depth = id ? id.split('.').length : 0;
   const expanded = open.has(id);
   const kids = node.children ?? [];
   const more = kids.length > 0 || node.rest !== undefined;
-  const hidden = shown !== null && depth > 0 && !shown.has(id);
+  const active = typed?.active === id;
   return (
     <div className="flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:gap-10">
       <button
@@ -61,7 +81,7 @@ function Branch({
         data-id={id}
         aria-expanded={more ? expanded : undefined}
         onClick={() => more && onToggle(id)}
-        className={`relative w-full shrink-0 border text-left shadow-[0_16px_30px_-24px_rgb(150_101_26/0.9)] transition hover:-translate-y-0.5 hover:border-gold ${LEVELS[depth]}`}
+        className={`relative w-full shrink-0 border text-left shadow-[0_16px_30px_-24px_rgb(150_101_26/0.9)] transition duration-300 hover:-translate-y-0.5 hover:border-gold ${LEVELS[depth]} ${active ? 'glow z-10 scale-[1.03] !border-[#c8861a]' : ''}`}
       >
         <span className="flex items-center justify-between gap-3">
           <span className={`text-[12px] ${depth ? 'text-[#96651a]' : 'text-[#5c3f0b]'}`}>
@@ -73,16 +93,17 @@ function Branch({
             </span>
           )}
         </span>
-        <span
-          className={`mt-1 block space-y-1.5 leading-relaxed transition duration-300 ${hidden ? 'blur-[5px] select-none' : ''}`}
-          aria-hidden={hidden}
-        >
-          {node.text.map((b) => (
-            <span key={b.text} className={`block ${b.heading ? 'font-normal' : ''}`}>
-              <Rich block={b} />
-            </span>
-          ))}
-          {node.rest && expanded && !hidden && (
+        <span className="mt-1 block space-y-1.5 leading-relaxed">
+          {typed && depth > 0 ? (
+            <Typed node={node} count={typed.counts.get(id) ?? 0} />
+          ) : (
+            node.text.map((b) => (
+              <span key={b.text} className={`block ${b.heading ? 'font-normal' : ''}`}>
+                <Rich block={b} />
+              </span>
+            ))
+          )}
+          {node.rest && expanded && !typed && (
             <span className="rise block border-t border-[#e8d29c] pt-2">
               <Rich block={node.rest} />
             </span>
@@ -98,7 +119,7 @@ function Branch({
               id={id ? `${id}.${i}` : `${i}`}
               open={open}
               onToggle={onToggle}
-              shown={shown}
+              typed={typed}
             />
           ))}
         </div>
@@ -116,7 +137,12 @@ export function MindMap({ code }: { code: string }) {
   const [pos, setPos] = useState<number[]>(() => (typing ? getRecite(typing.doc).pos : []));
   const [edges, setEdges] = useState<Edge[]>([]);
   const canvas = useRef<HTMLDivElement>(null);
-  const onProgress = useCallback((p: number[]) => setPos(p), []);
+  const [at, setAt] = useState(() => (typing ? getRecite(typing.doc).at : 0));
+  const onProgress = useCallback((p: number[], a: number) => {
+    setPos(p);
+    setAt(a);
+  }, []);
+  const bar = useRef<HTMLDivElement>(null);
 
   const go = view === 'go';
   // lúc gõ dàn thì mở tới tầng luận cứ, còn chữ hiện dần theo phần đã gõ
@@ -125,11 +151,29 @@ export function MindMap({ code }: { code: string }) {
     [root],
   );
   const visible = go ? branches : open;
-  const shown = useMemo(
-    () =>
-      go && typing ? new Set(typing.marks.filter((m) => pos[m.p] >= m.end).map((m) => m.id)) : null,
-    [go, typing, pos],
-  );
+  const typed = useMemo(() => {
+    if (!go || !typing) return null;
+    const counts = new Map<string, number>();
+    let active: string | undefined;
+    typing.marks.forEach((m, i) => {
+      const before = typing.marks[i - 1];
+      const start = before?.p === m.p ? before.end : 0;
+      counts.set(m.id, Math.max(0, Math.min(pos[m.p], m.end) - start));
+      if (m.p === at && pos[at] >= start && pos[at] < m.end) active = m.id;
+    });
+    return { counts, active };
+  }, [go, typing, pos, at]);
+
+  // ô đang gõ luôn nằm trong tầm mắt, ngay dưới thanh gõ
+  const activeId = typed?.active;
+  useLayoutEffect(() => {
+    const el = canvas.current?.querySelector(`[data-id="${activeId}"]`);
+    if (!el || !bar.current) return;
+    const box = el.getBoundingClientRect();
+    const top = bar.current.getBoundingClientRect().bottom + 16;
+    if (box.top >= top && box.bottom <= window.innerHeight - 16) return;
+    window.scrollBy({ top: box.top - Math.max(top, 300), behavior: 'smooth' });
+  }, [activeId]);
 
   const toggle = (id: string) => {
     if (go) return;
@@ -181,7 +225,7 @@ export function MindMap({ code }: { code: string }) {
       watch.disconnect();
       box.removeEventListener('animationend', draw);
     };
-  }, [visible, shown]);
+  }, [visible, typed]);
 
   return (
     <div className="pt-8">
@@ -207,7 +251,11 @@ export function MindMap({ code }: { code: string }) {
         )}
       </div>
 
-      {go && typing && <Reciter essay={typing.doc} paper={false} onProgress={onProgress} />}
+      {go && typing && (
+        <div ref={bar} className="sticky top-14 z-20 -mx-2 bg-paper px-2 pb-2">
+          <Reciter essay={typing.doc} paper={false} onProgress={onProgress} />
+        </div>
+      )}
 
       <div className="-mx-5 mt-6 overflow-x-auto px-5 pb-6 sm:-mx-10 sm:px-10">
         <div ref={canvas} className="relative mx-auto py-2 lg:w-max">
@@ -216,7 +264,7 @@ export function MindMap({ code }: { code: string }) {
               <path key={e.d} d={e.d} fill="none" stroke={LINE} strokeWidth="1.5" />
             ))}
           </svg>
-          <Branch node={root} id="" open={visible} onToggle={toggle} shown={shown} />
+          <Branch node={root} id="" open={visible} onToggle={toggle} typed={typed} />
         </div>
       </div>
     </div>

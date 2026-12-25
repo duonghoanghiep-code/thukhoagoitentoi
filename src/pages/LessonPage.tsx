@@ -3,10 +3,10 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { Reciter } from '@/features/bas/essay/Reciter';
 import { Cross, Segmented } from '@/features/bas/ui';
 import { essayDoc, items, lesson, topic } from '@/features/tthcm/lessons';
+import { Practice } from '@/features/tthcm/Practice';
 import { MindMap } from '@/features/tthcm/MindMap';
-import { Notebook } from '@/features/tthcm/Notebook';
 
-type Mode = 'hieu' | 'dan' | 'bai';
+type Mode = 'dan' | 'bai' | 'luyen';
 
 function Lesson({ code }: { code: string }) {
   const [params, setParams] = useSearchParams();
@@ -14,7 +14,7 @@ function Lesson({ code }: { code: string }) {
   const blocks = useMemo(() => lesson(code), [code]);
   const doc = useMemo(() => blocks && essayDoc(code, blocks), [code, blocks]);
   const q = params.get('che-do');
-  const mode: Mode = q === 'dan' || q === 'bai' ? q : 'hieu';
+  const mode: Mode = q === 'bai' || q === 'luyen' ? q : 'dan';
 
   return (
     <div className="-mt-7 sm:-mt-14">
@@ -33,22 +33,20 @@ function Lesson({ code }: { code: string }) {
         <Segmented
           label="Chế độ"
           value={mode}
-          onChange={(m) => setParams(m === 'hieu' ? {} : { 'che-do': m }, { replace: true })}
+          onChange={(m) => setParams(m === 'dan' ? {} : { 'che-do': m }, { replace: true })}
           options={[
-            { value: 'hieu', label: 'Học hiểu' },
             { value: 'dan', label: 'Học dàn' },
             { value: 'bai', label: 'Học bài' },
+            { value: 'luyen', label: 'Luyện tập' },
           ]}
         />
       </div>
 
       {blocks && doc ? (
         <div key={mode} className="rise">
-          {mode === 'hieu' && (
-            <Notebook code={code} title={topic(code) ?? item.title} blocks={blocks} />
-          )}
           {mode === 'dan' && <MindMap code={code} />}
           {mode === 'bai' && <Reciter essay={doc} />}
+          {mode === 'luyen' && <Practice code={code} title={topic(code) ?? item.title} />}
         </div>
       ) : (
         <section className="mt-10 grid min-h-72 place-content-center gap-3 rounded-[26px] border border-dashed border-line-2 p-8 text-center">

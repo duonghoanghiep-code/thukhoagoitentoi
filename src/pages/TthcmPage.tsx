@@ -1,11 +1,12 @@
 import { useSearchParams } from 'react-router-dom';
 import { dLabel, findSubject, pad, viDate } from '@/content/subjects';
+import { MockExam } from '@/features/tthcm/Exam';
 import { Roadmap } from '@/features/tthcm/Roadmap';
 
 export function TthcmPage() {
   const s = findSubject('tthcm')!;
   const [params, setParams] = useSearchParams();
-  const part = params.get('part') === '2' ? 2 : 1;
+  const part = Math.min(Math.max(Number(params.get('part')) || 1, 1), 3);
 
   return (
     <div className="-mt-6 sm:-mt-12">
@@ -17,8 +18,8 @@ export function TthcmPage() {
         </p>
       </div>
 
-      <nav aria-label="Các phần" className="mt-10 grid grid-cols-2 border-b border-line-2">
-        {[1, 2].map((n) => (
+      <nav aria-label="Các phần" className="mt-10 grid grid-cols-3 border-b border-line-2">
+        {[1, 2, 3].map((n) => (
           <button
             key={n}
             type="button"
@@ -38,6 +39,10 @@ export function TthcmPage() {
       {part === 1 ? (
         <section aria-label="Phần 1" className="rise mt-6">
           <Roadmap />
+        </section>
+      ) : part === 3 ? (
+        <section aria-label="Phần 3" className="rise mt-8">
+          <MockExam />
         </section>
       ) : (
         <section

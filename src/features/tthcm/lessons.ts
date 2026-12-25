@@ -102,6 +102,12 @@ const files = import.meta.glob<string>('/src/content/tthcm/*.txt', {
   eager: true,
 });
 
+const samples = import.meta.glob<string>('/src/content/tthcm/mau/*.txt', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
 function parse(raw: string): Block[] {
   return raw
     .split('\n')
@@ -129,10 +135,20 @@ export const lesson = (code: string): Block[] | null => {
   return raw ? parse(raw.replace(/^# .*$/m, '')) : null;
 };
 
+/** Bài mẫu dạng văn bản trơn để chấm: mã đang học, hoặc kho bài mẫu dùng cho thi thử. */
+export function sample(code: string): string | null {
+  const raw = source(code) ?? samples[`/src/content/tthcm/mau/${code}.txt`];
+  return raw
+    ? parse(raw.replace(/^# .*$/m, ''))
+        .map((b) => b.text)
+        .join('\n')
+    : null;
+}
+
 /* ---------- Bài để gõ ---------- */
 
 /** Tách từ; dấu câu đứng riêng được dính vào từ trước. */
-function words(text: string, italic: [number, number][] = []): Word[] {
+export function words(text: string, italic: [number, number][] = []): Word[] {
   const out: Word[] = [];
   let at = 0;
   for (const chars of text.split(' ')) {
@@ -215,7 +231,7 @@ export function mindMap(code: string): Node | null {
     tag: 'Chủ đề lớn',
     text: [{ heading: true, text: title, italic: [] }],
     children: [
-      ...intro.map((b) => leaf('Mở bài', b)),
+      ...intro.map((b): Node => ({ tag: 'Mở bài', text: [b] })),
       ...sections.map(({ head, body }, i): Node => {
         const n = i + 1;
         // phần chỉ có một đoạn thì mỗi câu là một luận cứ
@@ -226,11 +242,14 @@ export function mindMap(code: string): Node | null {
           tag: `Luận điểm ${n}`,
           text: [head, ...lead],
           children: rows.map((b, k) => {
-            const kind = /^Như vậy/.test(b.text)
-              ? 'Tiểu kết'
-              : /^Song/.test(b.text)
-                ? 'Nhận xét'
-                : 'Luận cứ';
+            // câu cuối gói lại cả đoạn thì là tiểu kết, không phải luận cứ
+            const closing = single && k === rows.length - 1 && /^(Đó là|Tóm lại)/.test(b.text);
+            const kind =
+              closing || /^Như vậy/.test(b.text)
+                ? 'Tiểu kết'
+                : /^Song/.test(b.text)
+                  ? 'Nhận xét'
+                  : 'Luận cứ';
             return leaf(`${kind} ${n}.${k + 1}`, b);
           }),
         };

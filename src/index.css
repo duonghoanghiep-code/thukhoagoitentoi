@@ -229,3 +229,27 @@ h3 {
   opacity: 0;
   animation: halo 0.9s ease-out;
 }
+
+/* ô đang gõ trên sơ đồ tư duy */
+.glow {
+  animation: glow 1.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgb(217 150 47 / 0.55),
+      0 0 18px 4px rgb(240 186 80 / 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgb(217 150 47 / 0.8),
+      0 0 34px 12px rgb(240 186 80 / 0.75);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+    box-shadow: 0 0 0 4px rgb(217 150 47 / 0.8);
+  }
+}

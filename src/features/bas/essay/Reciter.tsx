@@ -223,7 +223,7 @@ export function Reciter({
   essay: Doc;
   /** Trang giấy hiện dần phần đã gõ. */
   paper?: boolean;
-  onProgress?: (pos: number[]) => void;
+  onProgress?: (pos: number[], at: number) => void;
 }) {
   const [s, setS] = useState(() => getRecite(essay));
   const sound = useSound();
@@ -246,7 +246,7 @@ export function Reciter({
     setS(next);
     saveRecite(essay, next);
   };
-  useEffect(() => onProgress?.(s.pos), [s.pos, onProgress]);
+  useEffect(() => onProgress?.(s.pos, s.at), [s.pos, s.at, onProgress]);
   const focus = () => input.current?.focus({ preventScroll: true });
   const change = (next: Recite) => {
     update(next);

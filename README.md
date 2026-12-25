@@ -16,7 +16,7 @@ BAS Part 1 (luyện tập, thi thử) nằm trong `src/features/bas/`. Ngân hà
 python3 scripts/build-bas-part1.py "BAS_Question_Bank_Part_1.docx"
 ```
 
-TTHCM nằm trong `src/features/tthcm/`. Bài mẫu mỗi mã là một file `src/content/tthcm/<mã>.txt` (dòng `# ` là chủ đề lớn, `## ` là đề mục, `*…*` in nghiêng); sơ đồ tư duy tự dựng nguyên văn từ file đó.
+TTHCM nằm trong `src/features/tthcm/`. Bài mẫu mỗi mã là một file `src/content/tthcm/<mã>.txt` (dòng `# ` là chủ đề lớn, `## ` là đề mục, `*…*` in nghiêng); sơ đồ tư duy tự dựng nguyên văn từ file đó. Bài mẫu chỉ dùng để chấm (chưa mở trang học) nằm ở `src/content/tthcm/mau/`; đề thi thử ở `src/content/tthcm/exams.ts`.
 
 Mỗi lần đẩy mã lên nhánh `main`, Vercel tự deploy lại.
 
