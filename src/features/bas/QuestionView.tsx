@@ -9,6 +9,7 @@ import {
   wordCount,
   type Piece,
 } from './grade';
+import { playTyping } from './sound';
 import { Check, Cross, Dial, Rich, Segmented } from './ui';
 
 export type ViewProps<Q extends Question = Question> = {
@@ -232,7 +233,10 @@ function GapView({
               <input
                 ref={input}
                 value={value}
-                onChange={(e) => onChange(e.target.value)}
+                onChange={(e) => {
+                  playTyping(value, e.target);
+                  onChange(e.target.value);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
                     e.preventDefault();
@@ -332,7 +336,10 @@ function ShortView({
         <textarea
           ref={area}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            playTyping(value, e.target);
+            onChange(e.target.value);
+          }}
           onKeyDown={onKey}
           rows={compact ? 3 : 5}
           aria-label={q.q}

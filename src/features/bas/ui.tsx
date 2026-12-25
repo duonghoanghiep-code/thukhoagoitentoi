@@ -126,3 +126,42 @@ export const num = (n: number, digits = 1) =>
 
 export const clock = (s: number) =>
   `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+export function Tool({
+  label,
+  pressed,
+  onClick,
+  children,
+}: {
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      // giữ con trỏ ở ô gõ
+      onPointerDown={(e) => e.preventDefault()}
+      onClick={onClick}
+      className="lift grid size-10 place-items-center rounded-full border border-line-2 bg-white/60 text-ink-2 hover:text-bronze aria-pressed:border-gold aria-pressed:bg-gold-soft aria-pressed:text-ink"
+    >
+      <svg
+        viewBox="0 0 18 18"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        {children}
+      </svg>
+    </button>
+  );
+}

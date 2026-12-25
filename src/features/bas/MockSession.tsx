@@ -4,6 +4,7 @@ import { byId, sections, TOTAL_POINTS } from './bank';
 import { newMock } from './build';
 import { mockPoints, scoreOf } from './points';
 import { QuestionView } from './QuestionView';
+import { SoundToggle } from './sound';
 import { getMocks, saveMock, saveProgress, type Mock } from './store';
 import { Button, clock, Cross, num } from './ui';
 
@@ -169,11 +170,14 @@ function Paper({ initial }: { initial: Mock }) {
       <aside className="hidden lg:block">
         <div className="sticky top-28">
           {done && <div className="mb-3">{points}</div>}
-          <p
-            className={`tabular-nums ${done ? 'text-[15px] text-ink-2' : 'text-[34px] leading-none'}`}
-          >
-            {clock(m.elapsed)}
-          </p>
+          <div className="flex items-center justify-between">
+            <p
+              className={`tabular-nums ${done ? 'text-[15px] text-ink-2' : 'text-[34px] leading-none'}`}
+            >
+              {clock(m.elapsed)}
+            </p>
+            {!done && <SoundToggle />}
+          </div>
           <div className="mt-8 grid grid-cols-5 gap-2">
             {m.ids.map((id, i) => (
               <button
@@ -200,7 +204,10 @@ function Paper({ initial }: { initial: Mock }) {
             </span>
           )}
         </span>
-        {action}
+        <span className="flex items-center gap-3">
+          {!done && <SoundToggle />}
+          {action}
+        </span>
       </div>
     </div>
   );

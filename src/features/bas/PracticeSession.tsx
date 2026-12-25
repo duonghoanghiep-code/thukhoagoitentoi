@@ -5,6 +5,7 @@ import { byId, chapters } from './bank';
 import { newPractice } from './build';
 import { scoreOf } from './points';
 import { QuestionView } from './QuestionView';
+import { SoundToggle } from './sound';
 import { getPractice, savePractice, saveProgress, type Practice } from './store';
 import { Button, Cross, num } from './ui';
 
@@ -96,6 +97,7 @@ function Runner({ p, update }: Props) {
         <span className="text-[14px] text-ink-2 tabular-nums">
           {p.i + 1}/{p.ids.length}
         </span>
+        {typed && !shown && <SoundToggle />}
       </div>
 
       <div key={id} className="rise min-h-[46dvh] pt-10 pb-10 sm:pt-14">

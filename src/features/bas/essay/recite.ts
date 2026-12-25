@@ -131,6 +131,3 @@ export function getRecite(e: Essay): Recite {
   return ok ? { ...s, ...fresh, level: s.level === 2 ? 2 : 1 } : blank(e, 1);
 }
 export const saveRecite = (e: Essay, s: Recite) => write(key(e.n), s);
-
-export const getSound = () => read('bas2:sound', false);
-export const saveSound = (on: boolean) => write('bas2:sound', on);

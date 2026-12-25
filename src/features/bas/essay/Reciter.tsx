@@ -1,19 +1,18 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Button, Dial } from '../ui';
+import { Button, Dial, Tool } from '../ui';
 import type { Essay, Paragraph, Word } from './essays';
-import { playMiss, playNote } from './piano';
+import { playMiss, playNote } from '../piano';
+import { SoundToggle, useSound } from '../sound';
 import {
   accuracy,
   blank,
   getRecite,
-  getSound,
   goTo,
   isDone,
   nextKey,
   press,
   redo,
   saveRecite,
-  saveSound,
   totalWords,
   typedWords,
   type Level,
@@ -161,52 +160,11 @@ const Written = memo(function Written({
   );
 });
 
-/* ---------- Nút nhỏ ---------- */
-
-function Tool({
-  label,
-  pressed,
-  onClick,
-  children,
-}: {
-  label: string;
-  pressed?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      aria-pressed={pressed}
-      // giữ con trỏ ở ô gõ
-      onPointerDown={(e) => e.preventDefault()}
-      onClick={onClick}
-      className="lift grid size-10 place-items-center rounded-full border border-line-2 bg-white/60 text-ink-2 hover:text-bronze aria-pressed:border-gold aria-pressed:bg-gold-soft aria-pressed:text-ink"
-    >
-      <svg
-        viewBox="0 0 18 18"
-        width="17"
-        height="17"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        {children}
-      </svg>
-    </button>
-  );
-}
-
 /* ---------- Khung chính ---------- */
 
 export function Reciter({ essay }: { essay: Essay }) {
   const [s, setS] = useState(() => getRecite(essay));
-  const [sound, setSound] = useState(getSound);
+  const sound = useSound();
   const [shake, setShake] = useState(0);
   const [focused, setFocused] = useState(false);
   const live = useRef(s);
@@ -400,19 +358,7 @@ export function Reciter({ essay }: { essay: Essay }) {
             <Tool label="Gõ lại đoạn này" onClick={() => change(redo(live.current, s.at))}>
               <path d="M3.5 9a5.5 5.5 0 1 0 1.8-4.1M5.5 2v3.2h3.2" />
             </Tool>
-            <Tool
-              label="Âm thanh"
-              pressed={sound}
-              onClick={() => {
-                setSound(!sound);
-                saveSound(!sound);
-                focus();
-              }}
-            >
-              <path d="M6.5 13.5V4l8-1.5v9.5" />
-              <circle cx="4.7" cy="13.5" r="1.8" />
-              <circle cx="12.7" cy="12" r="1.8" />
-            </Tool>
+            <SoundToggle onToggle={focus} />
           </div>
         </div>
       )}
