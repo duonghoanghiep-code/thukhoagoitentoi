@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { byId, sections, TOTAL_POINTS } from './bank';
 import { newMock } from './build';
+import { answerOf, byKey, ignored } from './keys';
 import { mockPoints, scoreOf } from './points';
 import { QuestionView } from './QuestionView';
 import { SoundToggle } from './sound';
@@ -20,6 +21,10 @@ function Paper({ initial }: { initial: Mock }) {
   const go = useNavigate();
   const [m, setM] = useState(initial);
   const [confirm, setConfirm] = useState(false);
+  /** Câu đang nhận phím A W S D. */
+  const [active, setActive] = useState(
+    () => initial.ids.find((id) => byKey(byId.get(id)!) && !answered(initial, id)) ?? '',
+  );
   const latest = useRef(m);
   const done = !!m.submitted;
 
@@ -57,6 +62,55 @@ function Paper({ initial }: { initial: Mock }) {
     );
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
+
+  const answer = (id: string, v: string) => {
+    setConfirm(false);
+    update({ ...latest.current, answers: { ...latest.current.answers, [id]: v } });
+  };
+
+  const goTo = (id: string | undefined) => {
+    if (!id) return;
+    setActive(id);
+    const el = document.getElementById(`q-${id}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (byKey(byId.get(id)!)) (document.activeElement as HTMLElement | null)?.blur();
+    else el?.querySelector('input')?.focus({ preventScroll: true });
+  };
+
+  const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    onKey.current = (e) => {
+      if (done || ignored(e)) return;
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const isKey = step !== 0 || ['KeyA', 'KeyW', 'KeyS', 'KeyD'].includes(e.code);
+      const visible = (id: string) => {
+        const r = document.getElementById(`q-${id}`)?.getBoundingClientRect();
+        return !!r && r.bottom > 120 && r.top < window.innerHeight - 80;
+      };
+      // đã cuộn sang chỗ khác: chọn câu đang nhìn thấy trước, chưa trả lời vội
+      if (!active || !visible(active) || !byKey(byId.get(active)!)) {
+        const seen = m.ids.find((id) => byKey(byId.get(id)!) && visible(id));
+        if (isKey && seen) setActive(seen);
+        return;
+      }
+      const i = m.ids.indexOf(active);
+      if (step) {
+        e.preventDefault();
+        return goTo(m.ids[i + step]);
+      }
+      const v = answerOf(byId.get(active)!, e.code);
+      if (v === undefined) return;
+      // không để ký tự rơi vào ô điền từ của câu kế tiếp
+      e.preventDefault();
+      answer(active, v);
+      goTo(m.ids[i + 1]);
+    };
+  });
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => onKey.current(e);
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, []);
 
   const again = () => {
     const n = newMock();
@@ -132,7 +186,10 @@ function Paper({ initial }: { initial: Mock }) {
                     id={`q-${id}`}
                     className="flex scroll-mt-20 gap-3 border-b border-line py-8 last:border-0 sm:gap-5"
                   >
-                    <span className="w-6 shrink-0 text-[17px] leading-relaxed text-bronze tabular-nums">
+                    <span
+                      data-active={(!done && id === active && byKey(byId.get(id)!)) || undefined}
+                      className="-ml-1 grid size-8 shrink-0 place-items-center rounded-full text-[17px] text-bronze tabular-nums transition-colors pointer-fine:data-active:bg-gold pointer-fine:data-active:text-ink"
+                    >
                       {m.ids.indexOf(id) + 1}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -143,11 +200,8 @@ function Paper({ initial }: { initial: Mock }) {
                         shown={done}
                         mark={m.marks[id]}
                         onChange={(v) => {
-                          setConfirm(false);
-                          update({
-                            ...latest.current,
-                            answers: { ...latest.current.answers, [id]: v },
-                          });
+                          answer(id, v);
+                          if (byKey(byId.get(id)!)) setActive(m.ids[m.ids.indexOf(id) + 1] ?? id);
                         }}
                         onMark={(k) => {
                           const marks = { ...m.marks };

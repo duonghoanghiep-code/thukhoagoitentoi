@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Arrow } from '@/components/Lines';
 import { byId, chapters } from './bank';
 import { newPractice } from './build';
+import { answerOf, ignored } from './keys';
 import { scoreOf } from './points';
 import { QuestionView } from './QuestionView';
 import { SoundToggle } from './sound';
@@ -60,17 +61,12 @@ function Runner({ p, update }: Props) {
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (ignored(e)) return;
       if (e.key === 'ArrowLeft') return move(-1);
       if (e.key === 'ArrowRight') return move(1);
       if (shown) return;
-      const k = e.key.toLowerCase();
-      if (q.s === 1) {
-        const i = 'abcd'.includes(k) ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
-        if (i >= 0 && k.length === 1) reveal(String(i));
-      }
-      if (q.s === 2 && (k === 't' || k === 'f')) reveal(k.toUpperCase());
+      const v = answerOf(q, e.code);
+      if (v !== undefined) reveal(v);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
