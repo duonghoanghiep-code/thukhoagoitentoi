@@ -1,5 +1,13 @@
 import { read, write } from '../store';
-import type { Essay } from './essays';
+import type { Word } from './essays';
+
+/** Một bài để gõ. `key` là chỗ lưu riêng; `vi` bật cách nhận phím cho tiếng Việt. */
+export type Doc = {
+  n?: number;
+  key?: string;
+  vi?: boolean;
+  paragraphs: { cue: string; words: Word[] }[];
+};
 
 /** 1: gợi ý chữ cái đầu. 2: chỉ số ô. */
 export type Level = 1 | 2;
@@ -20,7 +28,7 @@ export type Recite = {
   peek: boolean;
 };
 
-const needed = (c: string) => /[A-Za-z0-9]/.test(c);
+export const needed = (c: string) => /[\p{L}\p{N}]/u.test(c);
 
 /** Ký tự kế tiếp cần gõ, tính từ `i`. Dấu câu tự điền. */
 export function nextKey(chars: string, i: number): number {
@@ -30,7 +38,7 @@ export function nextKey(chars: string, i: number): number {
 
 const fresh = { typed: 0, misses: 0, streak: 0, peek: false };
 
-export const blank = (e: Essay, level: Level): Recite => ({
+export const blank = (e: Doc, level: Level): Recite => ({
   level,
   at: 0,
   pos: e.paragraphs.map(() => 0),
@@ -38,15 +46,19 @@ export const blank = (e: Essay, level: Level): Recite => ({
   ...fresh,
 });
 
-export const isDone = (e: Essay, s: Recite) =>
+export const isDone = (e: Doc, s: Recite) =>
   e.paragraphs.every((p, i) => s.pos[i] >= p.words.length);
 
-export const totalWords = (e: Essay) => e.paragraphs.reduce((t, p) => t + p.words.length, 0);
+export const totalWords = (e: Doc) => e.paragraphs.reduce((t, p) => t + p.words.length, 0);
 export const typedWords = (s: Recite) => s.pos.reduce((a, b) => a + b, 0);
 export const accuracy = (s: Recite) => {
   const n = typedWords(s);
   return n ? Math.floor((1 - s.slips.reduce((t, x) => t + x.length, 0) / n) * 100) : 0;
 };
+
+/** Chữ cái không dấu: "ở" → "o", "Đ" → "d". */
+export const bare = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
 
 /**
  * Bộ gõ tiếng Việt có thể biến "as" thành "á". Trả về mọi phím có thể đã tạo ra ký tự này,
@@ -75,15 +87,18 @@ function keysOf(c: string): string[] {
 export type Hit = 'ok' | 'word' | 'bad' | 'none';
 
 /** Gõ một ký tự. `soft`: ký tự do bộ gõ phát lại, sai thì bỏ qua. */
-export function press(e: Essay, s: Recite, c: string, soft: boolean): [Recite, Hit] {
+export function press(e: Doc, s: Recite, c: string, soft: boolean): [Recite, Hit] {
   const words = e.paragraphs[s.at].words;
   const word = words[s.pos[s.at]];
-  const keys = keysOf(c);
+  const keys = e.vi ? [bare(c)].filter((k) => /^[a-z0-9]$/.test(k)) : keysOf(c);
   if (!word || keys.length === 0) return [s, 'none'];
 
   const i = nextKey(word.chars, s.typed);
-  if (!keys.includes(word.chars[i].toLowerCase())) {
+  const want = e.vi ? bare(word.chars[i]) : word.chars[i].toLowerCase();
+  if (!keys.includes(want)) {
     if (soft || keys.length > 1) return [s, 'none'];
+    // phím dấu Telex gõ sau khi chữ đã xong thì bỏ qua, không tính là sai
+    if (e.vi && /^[sfrxjzwaeod]$/.test(keys[0])) return [s, 'none'];
     return [{ ...s, misses: s.misses + 1, streak: s.streak + 1 }, 'bad'];
   }
   const after = nextKey(word.chars, i + 1);
@@ -130,14 +145,14 @@ export function redoLast(s: Recite): Recite {
 
 /* ---------- Lưu ---------- */
 
-const key = (n: number) => `bas2:recite:${n}`;
+const key = (e: Doc) => e.key ?? `bas2:recite:${e.n}`;
 
-export function getRecite(e: Essay): Recite {
-  const s = read<Recite | null>(key(e.n), null);
+export function getRecite(e: Doc): Recite {
+  const s = read<Recite | null>(key(e), null);
   const ok =
     s &&
     s.pos?.length === e.paragraphs.length &&
     s.pos.every((x, i) => x <= e.paragraphs[i].words.length);
   return ok ? { ...s, ...fresh, level: s.level === 2 ? 2 : 1 } : blank(e, 1);
 }
-export const saveRecite = (e: Essay, s: Recite) => write(key(e.n), s);
+export const saveRecite = (e: Doc, s: Recite) => write(key(e), s);

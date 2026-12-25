@@ -1,20 +1,23 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, Dial, Tool } from '../ui';
-import type { Essay, Paragraph, Word } from './essays';
+import type { Word } from './essays';
 import { playMiss, playNote } from '../piano';
 import { SoundToggle, useSound } from '../sound';
 import {
   accuracy,
+  bare,
   blank,
   getRecite,
   goTo,
   isDone,
+  needed,
   nextKey,
   press,
   redoLast,
   saveRecite,
   totalWords,
   typedWords,
+  type Doc,
   type Level,
   type Recite,
 } from './recite';
@@ -45,7 +48,7 @@ const Note = memo(function Note({
       className={`inline-flex shrink-0 rounded-[14px] px-2.5 py-1.5 transition-[background-color,opacity] duration-300 ${word.italic ? 'italic' : ''} ${word.ends ? 'mr-6' : ''} ${state === 'now' ? 'bg-gold-soft' : ''} ${state === 'past' ? 'opacity-35' : ''}`}
     >
       {[...word.chars].map((c, i) => {
-        const key = /[A-Za-z0-9]/.test(c);
+        const key = needed(c);
         const filled = state === 'past' || (state === 'now' && i < cursor);
         const hinted =
           !key ||
@@ -74,7 +77,9 @@ const Note = memo(function Note({
   );
 });
 
-function Lane({ p, pos, s }: { p: Paragraph; pos: number; s: Recite }) {
+type Para = Doc['paragraphs'][number];
+
+function Lane({ p, pos, s }: { p: Para; pos: number; s: Recite }) {
   const rail = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -130,7 +135,7 @@ const Written = memo(function Written({
   slips,
   partial,
 }: {
-  p: Paragraph;
+  p: Para;
   count: number;
   slips: number[];
   /** Phần đã gõ của từ hiện tại; `null` nếu không phải đoạn đang gõ. */
@@ -210,7 +215,16 @@ function Restart({ disabled, onRestart }: { disabled: boolean; onRestart: () => 
 
 /* ---------- Khung chính ---------- */
 
-export function Reciter({ essay }: { essay: Essay }) {
+export function Reciter({
+  essay,
+  paper = true,
+  onProgress,
+}: {
+  essay: Doc;
+  /** Trang giấy hiện dần phần đã gõ. */
+  paper?: boolean;
+  onProgress?: (pos: number[]) => void;
+}) {
   const [s, setS] = useState(() => getRecite(essay));
   const sound = useSound();
   const [shake, setShake] = useState(0);
@@ -232,6 +246,7 @@ export function Reciter({ essay }: { essay: Essay }) {
     setS(next);
     saveRecite(essay, next);
   };
+  useEffect(() => onProgress?.(s.pos), [s.pos, onProgress]);
   const focus = () => input.current?.focus({ preventScroll: true });
   const change = (next: Recite) => {
     update(next);
@@ -252,6 +267,7 @@ export function Reciter({ essay }: { essay: Essay }) {
 
   /** So với lần trước để biết ký tự mới; bàn phím điện thoại và bộ gõ đều đi qua đây. */
   const onInput = (el: HTMLInputElement, composing: boolean) => {
+    if (essay.vi) return onVietnamese(el);
     const now = el.value;
     const old = seen.current;
     let k = 0;
@@ -260,6 +276,41 @@ export function Reciter({ essay }: { essay: Essay }) {
     for (const c of now.slice(k)) type(c, soft);
     if (composing) seen.current = now;
     else {
+      el.value = '';
+      seen.current = '';
+    }
+  };
+
+  /**
+   * Bộ gõ tiếng Việt thêm dấu bằng cách xóa rồi viết lại. So phần chữ không dấu nên gõ có dấu
+   * hay không dấu đều được, và chữ viết lại không bị tính hai lần.
+   */
+  const erased = useRef({ text: '', at: 0 });
+  const onVietnamese = (el: HTMLInputElement) => {
+    const now = bare(el.value);
+    let old = seen.current;
+    const t = performance.now();
+    if (now.length < old.length && old.startsWith(now)) {
+      if (t - erased.current.at > 100) erased.current.text = old;
+      erased.current.at = t;
+      seen.current = now;
+      return;
+    }
+    if (t - erased.current.at < 100) {
+      // đang viết lại phần vừa xóa (có thể từng chữ một): chờ tới khi dài bằng lúc trước
+      if (erased.current.text.startsWith(now) && now.length < erased.current.text.length) {
+        erased.current.at = t;
+        seen.current = now;
+        return;
+      }
+      old = erased.current.text;
+    }
+    erased.current.at = 0;
+    let k = 0;
+    while (k < old.length && k < now.length && old[k] === now[k]) k++;
+    for (const c of now.slice(k)) type(c, k < old.length);
+    seen.current = now;
+    if (/\s$/.test(el.value)) {
       el.value = '';
       seen.current = '';
     }
@@ -381,6 +432,7 @@ export function Reciter({ essay }: { essay: Essay }) {
                 onInput(e.currentTarget, (e.nativeEvent as InputEvent).isComposing ?? false)
               }
               onCompositionEnd={(e) => {
+                if (essay.vi) return;
                 e.currentTarget.value = '';
                 seen.current = '';
               }}
@@ -420,39 +472,41 @@ export function Reciter({ essay }: { essay: Essay }) {
       )}
 
       {/* trang giấy */}
-      <div
-        ref={page}
-        onClick={() => !window.getSelection()?.toString() && focus()}
-        style={
-          done
-            ? undefined
-            : {
-                maskImage:
-                  'linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent)',
-              }
-        }
-        className={`relative mt-2 text-[17px] leading-[1.85] text-pretty sm:mt-3 sm:text-[18px] ${done ? '' : 'h-[max(240px,calc(100dvh-440px))] overflow-y-auto scroll-smooth'}`}
-      >
-        <div className="mx-auto max-w-3xl pt-6 pb-10">
-          {essay.paragraphs.map((q, k) =>
-            s.pos[k] > 0 || (k === s.at && !done) ? (
-              <Written
-                key={k}
-                p={q}
-                count={s.pos[k]}
-                slips={s.slips[k]}
-                partial={
-                  k === s.at && !done
-                    ? s.typed > 0 && word
-                      ? word.chars.slice(0, s.typed)
-                      : ''
-                    : null
+      {paper && (
+        <div
+          ref={page}
+          onClick={() => !window.getSelection()?.toString() && focus()}
+          style={
+            done
+              ? undefined
+              : {
+                  maskImage:
+                    'linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent)',
                 }
-              />
-            ) : null,
-          )}
+          }
+          className={`relative mt-2 text-[17px] leading-[1.85] text-pretty sm:mt-3 sm:text-[18px] ${done ? '' : 'h-[max(240px,calc(100dvh-440px))] overflow-y-auto scroll-smooth'}`}
+        >
+          <div className="mx-auto max-w-3xl pt-6 pb-10">
+            {essay.paragraphs.map((q, k) =>
+              s.pos[k] > 0 || (k === s.at && !done) ? (
+                <Written
+                  key={k}
+                  p={q}
+                  count={s.pos[k]}
+                  slips={s.slips[k]}
+                  partial={
+                    k === s.at && !done
+                      ? s.typed > 0 && word
+                        ? word.chars.slice(0, s.typed)
+                        : ''
+                      : null
+                  }
+                />
+              ) : null,
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

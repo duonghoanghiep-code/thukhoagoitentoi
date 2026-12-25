@@ -11,6 +11,10 @@ const PracticeSession = lazy(() => bas().then((m) => ({ default: m.PracticeSessi
 const MockSession = lazy(() => bas().then((m) => ({ default: m.MockSession })));
 const EssayPage = lazy(() => bas().then((m) => ({ default: m.EssayPage })));
 
+const tthcm = () => import('@/pages/tthcm');
+const TthcmPage = lazy(() => tthcm().then((m) => ({ default: m.TthcmPage })));
+const LessonPage = lazy(() => tthcm().then((m) => ({ default: m.LessonPage })));
+
 export default function App() {
   return (
     <HashRouter>
@@ -21,6 +25,8 @@ export default function App() {
           <Route path="bas/luyen-tap" element={<PracticeSession />} />
           <Route path="bas/thi-thu/:id" element={<MockSession />} />
           <Route path="bas/essay/:n" element={<EssayPage />} />
+          <Route path="tthcm" element={<TthcmPage />} />
+          <Route path="tthcm/:ma" element={<LessonPage />} />
           <Route path=":mon" element={<SubjectPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
