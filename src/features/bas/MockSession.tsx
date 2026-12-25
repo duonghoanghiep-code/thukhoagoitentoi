@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { byId, sections, TOTAL_POINTS } from './bank';
-import { newMock } from './build';
+import { useCourse, type Mock } from './course';
 import { answerOf, byKey, ignored } from './keys';
-import { mockPoints, scoreOf } from './points';
 import { QuestionView } from './QuestionView';
 import { SoundToggle } from './sound';
-import { getMocks, saveMock, saveProgress, type Mock } from './store';
 import { Button, clock, Cross, num } from './ui';
 
 export function MockSession() {
   const { id } = useParams();
+  const { path, getMocks } = useCourse();
   const [found] = useState(() => getMocks().find((m) => m.id === id));
-  return found ? <Paper initial={found} /> : <Navigate to="/bas?che-do=thi-thu" replace />;
+  return found ? <Paper initial={found} /> : <Navigate to={`${path}?che-do=thi-thu`} replace />;
 }
 
 const answered = (m: Mock, id: string) => !!m.answers[id]?.trim();
 
 function Paper({ initial }: { initial: Mock }) {
   const go = useNavigate();
+  const { byId, papers, total, path, scoreOf, mockPoints, newMock, saveMock, saveProgress } =
+    useCourse();
   const [m, setM] = useState(initial);
   const [confirm, setConfirm] = useState(false);
   /** Câu đang nhận phím A W S D. */
@@ -47,7 +47,7 @@ function Paper({ initial }: { initial: Mock }) {
       clearInterval(t);
       saveMock(latest.current);
     };
-  }, [done]);
+  }, [done, saveMock]);
 
   const missing = m.ids.filter((id) => !answered(m, id)).length;
 
@@ -115,7 +115,7 @@ function Paper({ initial }: { initial: Mock }) {
   const again = () => {
     const n = newMock();
     saveMock(n);
-    go(`/bas/thi-thu/${n.id}`);
+    go(`${path}/thi-thu/${n.id}`);
   };
 
   const jump = (id: string) =>
@@ -137,7 +137,7 @@ function Paper({ initial }: { initial: Mock }) {
   const points = (
     <p className="leading-none tracking-[-0.03em]">
       <span className="text-[72px] text-bronze lg:text-[64px]">{num(mockPoints(m))}</span>
-      <span className="text-[26px] text-ink-3">/{TOTAL_POINTS}</span>
+      <span className="text-[26px] text-ink-3">/{total}</span>
     </p>
   );
   const action = done ? (
@@ -154,7 +154,7 @@ function Paper({ initial }: { initial: Mock }) {
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-16 -mt-7 sm:-mt-14">
       <div>
         <Link
-          to="/bas?che-do=thi-thu"
+          to={`${path}?che-do=thi-thu`}
           aria-label="Thoát"
           className="-ml-3 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-gold-soft hover:text-bronze"
         >
@@ -162,7 +162,7 @@ function Paper({ initial }: { initial: Mock }) {
         </Link>
         {done && <div className="mt-6 lg:hidden">{points}</div>}
 
-        {sections.map((s) => {
+        {papers.map((s, k) => {
           const ids = m.ids.filter((id) => byId.get(id)!.s === s.n);
           const got = ids.reduce((t, id) => t + scoreOf(m, id), 0) * (s.points / s.count);
           return (
@@ -172,7 +172,7 @@ function Paper({ initial }: { initial: Mock }) {
                 className="flex items-baseline justify-between gap-6 border-b border-line-2 pb-4 text-[16px] leading-snug"
               >
                 <span className="text-pretty">
-                  <span className="font-normal">Section {s.n}.</span> {s.prompt}
+                  <span className="font-normal">Section {k + 1}.</span> {s.prompt}
                 </span>
                 <span className="shrink-0 text-bronze">
                   {done && `${num(got, 2)}/`}

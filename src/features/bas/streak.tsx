@@ -11,7 +11,6 @@ type State = {
   best: number;
   log: [id: string, score: number][];
 };
-const KEY = 'bas1:streak';
 const KEEP = 100;
 
 const add = (s: { run: number; best: number }, score: number) => {
@@ -21,27 +20,33 @@ const add = (s: { run: number; best: number }, score: number) => {
 const total = (s: State) =>
   s.log.reduce((t, [, score]) => add(t, score), { run: s.run, best: s.best });
 
-let state = read<State>(KEY, { run: 0, best: 0, log: [] });
-let now = total(state);
-const listeners = new Set<() => void>();
-const subscribe = (f: () => void) => {
-  listeners.add(f);
-  return () => void listeners.delete(f);
-};
-const save = (log: State['log']) => {
-  let { run, best } = state;
-  while (log.length > KEEP) ({ run, best } = add({ run, best }, log.shift()![1]));
-  state = { run, best, log };
-  now = total(state);
-  write(KEY, state);
-  listeners.forEach((f) => f());
-};
+export type StreakStore = ReturnType<typeof makeStreak>;
 
-export const recordAnswer = (id: string, score: number) => save([...state.log, [id, score]]);
-export const regradeAnswer = (id: string, score: number) => {
-  const i = state.log.map(([x]) => x).lastIndexOf(id);
-  if (i >= 0) save(state.log.map((x, k) => (k === i ? [id, score] : x)));
-};
+export function makeStreak(key: string) {
+  let state = read<State>(key, { run: 0, best: 0, log: [] });
+  let now = total(state);
+  const listeners = new Set<() => void>();
+  const save = (log: State['log']) => {
+    let { run, best } = state;
+    while (log.length > KEEP) ({ run, best } = add({ run, best }, log.shift()![1]));
+    state = { run, best, log };
+    now = total(state);
+    write(key, state);
+    listeners.forEach((f) => f());
+  };
+  return {
+    subscribe: (f: () => void) => {
+      listeners.add(f);
+      return () => void listeners.delete(f);
+    },
+    get: () => now,
+    record: (id: string, score: number) => save([...state.log, [id, score]]),
+    regrade: (id: string, score: number) => {
+      const i = state.log.map(([x]) => x).lastIndexOf(id);
+      if (i >= 0) save(state.log.map((x, k) => (k === i ? [id, score] : x)));
+    },
+  };
+}
 
 const FLAME =
   'M12 3.2c.5 3-1 4.5-2.4 6.2C8.2 11 7 12.6 7 14.8a5 5 0 0 0 10 0c0-1.9-.8-3.4-1.7-4.6-.3 1.2-.9 1.9-1.7 2.3.5-3.3-.1-6.9-1.6-9.3Z';
@@ -49,8 +54,8 @@ const R = 17;
 const C = 2 * Math.PI * R;
 
 /** Ngọn lửa là chuỗi đang có, vòng quanh nó khép dần tới kỷ lục, vương miện là kỷ lục. */
-export function Streak({ className = '' }: { className?: string }) {
-  const { run, best } = useSyncExternalStore(subscribe, () => now);
+export function Streak({ store, className = '' }: { store: StreakStore; className?: string }) {
+  const { run, best } = useSyncExternalStore(store.subscribe, store.get);
   // chỉ chuyển động khi chuỗi đổi, không phải lúc vừa mở trang
   const [first] = useState(run);
   const [moved, setMoved] = useState(false);

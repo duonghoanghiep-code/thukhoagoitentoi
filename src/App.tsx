@@ -7,9 +7,18 @@ import { NotFound } from '@/pages/NotFound';
 
 const bas = () => import('@/pages/bas');
 const BasPage = lazy(() => bas().then((m) => ({ default: m.BasPage })));
-const PracticeSession = lazy(() => bas().then((m) => ({ default: m.PracticeSession })));
-const MockSession = lazy(() => bas().then((m) => ({ default: m.MockSession })));
+const PracticeSession = lazy(() =>
+  import('@/features/bas/PracticeSession').then((m) => ({ default: m.PracticeSession })),
+);
+const MockSession = lazy(() =>
+  import('@/features/bas/MockSession').then((m) => ({ default: m.MockSession })),
+);
+const BasCourse = lazy(() => bas().then((m) => ({ default: m.Course })));
 const EssayPage = lazy(() => bas().then((m) => ({ default: m.EssayPage })));
+
+const elt1 = () => import('@/pages/elt1');
+const Elt1Course = lazy(() => elt1().then((m) => ({ default: m.Course })));
+const Elt1Page = lazy(() => elt1().then((m) => ({ default: m.Elt1Page })));
 
 const tthcm = () => import('@/pages/tthcm');
 const TthcmPage = lazy(() => tthcm().then((m) => ({ default: m.TthcmPage })));
@@ -22,10 +31,17 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="bas" element={<BasPage />} />
-          <Route path="bas/luyen-tap" element={<PracticeSession />} />
-          <Route path="bas/thi-thu/:id" element={<MockSession />} />
-          <Route path="bas/essay/:n" element={<EssayPage />} />
+          <Route path="bas" element={<BasCourse />}>
+            <Route index element={<BasPage />} />
+            <Route path="luyen-tap" element={<PracticeSession />} />
+            <Route path="thi-thu/:id" element={<MockSession />} />
+            <Route path="essay/:n" element={<EssayPage />} />
+          </Route>
+          <Route path="elt1" element={<Elt1Course />}>
+            <Route index element={<Elt1Page />} />
+            <Route path="luyen-tap" element={<PracticeSession />} />
+            <Route path="thi-thu/:id" element={<MockSession />} />
+          </Route>
           <Route path="tthcm" element={<TthcmPage />} />
           <Route path="tthcm/thi/:id" element={<TthcmMock />} />
           <Route path="tthcm/:ma" element={<LessonPage />} />

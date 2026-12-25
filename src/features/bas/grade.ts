@@ -41,9 +41,20 @@ export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).le
 export const GAP_LIMIT = 3;
 
 export function gapCorrect(q: Gap, value: string): boolean {
-  if (!value.trim() || wordCount(value) > GAP_LIMIT) return false;
-  const v = normalize(value);
-  return [...q.a, ...(q.alt ?? [])].some((a) => normalize(a) === v);
+  if (!value.trim() || (q.s === 3 && wordCount(value) > GAP_LIMIT)) return false;
+  // trả lời bằng cụm từ: "language and logic" cũng là "logic and language"
+  const key = (s: string) =>
+    normalize(
+      q.s === 6
+        ? plain(s)
+            .replace(/^(the|a|an) /, '')
+            .split(' ')
+            .sort()
+            .join(' ')
+        : s,
+    );
+  const v = key(value);
+  return [...q.a, ...(q.alt ?? [])].some((a) => key(a) === v);
 }
 
 /* ---------- Trả lời ngắn: so ý với đáp án mẫu ---------- */
@@ -234,10 +245,12 @@ export function score(q: Question, value = '', mark?: number): number {
   if (mark !== undefined) return mark;
   switch (q.s) {
     case 1:
+    case 5:
       return value !== '' && Number(value) === q.a ? 1 : 0;
     case 2:
       return value !== '' && (value === 'T') === q.a ? 1 : 0;
     case 3:
+    case 6:
       return gapCorrect(q, value) ? 1 : 0;
     case 4:
       return value.trim() ? suggestMark(compareShort(q.q, q.a, value).pct) : 0;

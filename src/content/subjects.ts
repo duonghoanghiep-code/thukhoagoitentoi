@@ -32,7 +32,11 @@ export const subjects: Subject[] = [
     slug: 'elt1',
     code: 'ELT1',
     examDate: '2026-12-29',
-    parts: [{ slug: 'phan-1', title: 'Phần 1' }],
+    parts: [
+      { slug: 'part-1', title: 'Part 1' },
+      { slug: 'practice-1', title: 'Practice 1' },
+      { slug: 'practice-2', title: 'Practice 2' },
+    ],
   },
   {
     slug: 'tthcm',

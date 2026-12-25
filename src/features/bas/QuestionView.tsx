@@ -10,7 +10,8 @@ import {
   type Piece,
 } from './grade';
 import { playTyping } from './sound';
-import { quotesOf, type Table } from './weapon';
+import { useCourse } from './course';
+import type { Table } from './weapon';
 import { Check, Cross, Dial, Rich, Segmented } from './ui';
 
 export type ViewProps<Q extends Question = Question> = {
@@ -87,8 +88,8 @@ function ChoiceView({ q, value, onChange, shown, mark, compact }: ViewProps<Choi
       </Prompt>
       <div
         role="radiogroup"
-        aria-label="A B C D"
-        className={compact ? 'mt-5 space-y-2' : 'mt-8 space-y-3'}
+        aria-label="ABCDEFGH"
+        className={`grid ${compact ? 'mt-5 gap-2' : 'mt-8 gap-3'} ${q.o.length > 4 && q.o.every((o) => o.length < 32) ? 'sm:grid-cols-2' : ''}`}
       >
         {q.o.map((o, i) => {
           const picked = value === String(i);
@@ -126,7 +127,7 @@ function ChoiceView({ q, value, onChange, shown, mark, compact }: ViewProps<Choi
                         : 'bg-paper-2 text-ink-2'
                 }`}
               >
-                {right ? <Check /> : wrong ? <Cross /> : 'ABCD'[i]}
+                {right ? <Check /> : wrong ? <Cross /> : 'ABCDEFGH'[i]}
               </span>
               <span>
                 <Rich text={o} />
@@ -205,7 +206,7 @@ function GapView({
 
   const [before, after] = q.q.split('____');
   const words = wordCount(value);
-  const over = words > GAP_LIMIT;
+  const over = q.s === 3 && words > GAP_LIMIT;
   const exact = gapCorrect(q, value);
   const ok = mark !== undefined ? mark === 1 : exact;
   const display = ok ? value.trim() : q.a[0];
@@ -215,7 +216,7 @@ function GapView({
 
   return (
     <>
-      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
+      <Prompt compact={compact || !!q.p} verdict={shown ? score(q, value, mark) : undefined}>
         <span className={compact ? 'leading-[2.1]' : 'leading-[1.9]'}>
           <Rich text={before} />
           <span className="whitespace-nowrap">
@@ -441,7 +442,20 @@ function QuoteTable({ table, page }: { table: Table; page: string }) {
   );
 }
 
+const BOX =
+  'rounded-[22px] border border-[#ecd9b4] bg-[linear-gradient(120deg,#fbedcf,#fdf6e8_60%,#fbf3e2)] px-5 py-4 shadow-[0_24px_44px_-36px_rgb(176_122_34/0.6)] sm:px-7 sm:py-6';
+
 function Note({ q }: { q: Question }) {
+  const { quotesOf } = useCourse();
+  // môn không có đoạn trích: lời giải thích nằm trong khung
+  if (!quotesOf)
+    return q.x ? (
+      <div className={`mt-7 text-[15px] leading-[1.75] text-pretty ${BOX}`}>
+        <Rich text={q.x} /> <span className="inline-block text-[13px] text-bronze">{q.ref}</span>
+      </div>
+    ) : (
+      <p className="mt-6 text-[13px] text-bronze">{q.ref}</p>
+    );
   const quotes = quotesOf(q.id);
   // nguồn coursebook chưa có đoạn trích thì vẫn ghi số trang
   const rest = quotes.length
@@ -490,9 +504,17 @@ export function QuestionView(p: ViewProps) {
   const { q } = p;
   return (
     <div>
-      {q.s === 1 && <ChoiceView {...p} q={q} />}
+      {q.i && <p className="mb-3 text-[15px] leading-relaxed text-ink-2">{q.i}</p>}
+      {q.c && (
+        <ul className="mb-6 space-y-1.5 border-l-2 border-gold-soft pl-4 text-[15px] leading-relaxed text-ink-2">
+          {q.c.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      {(q.s === 1 || q.s === 5) && <ChoiceView {...p} q={q} />}
       {q.s === 2 && <TrueFalseView {...p} q={q} />}
-      {q.s === 3 && <GapView {...p} q={q} />}
+      {(q.s === 3 || q.s === 6) && <GapView {...p} q={q} />}
       {q.s === 4 && <ShortView {...p} q={q} />}
       {p.shown && (
         <div aria-live="polite">

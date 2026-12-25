@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Arrow } from '@/components/Lines';
-import { cellKey, chapters, questions, sections, type Question } from './bank';
-import { newPractice } from './build';
-import { getPractice, getProgress, savePractice } from './store';
+import type { Question } from './bank';
+import { useCourse } from './course';
 import { Button, Segmented } from './ui';
 
+const cellKey = (ch: number, s: number) => `${ch}-${s}`;
 const COUNTS = [10, 20, 50, 0];
 
 function Bar({ right, wrong }: { right: number; wrong: number }) {
@@ -19,6 +19,16 @@ function Bar({ right, wrong }: { right: number; wrong: number }) {
 
 export function PracticePanel() {
   const go = useNavigate();
+  const {
+    chapters,
+    questions,
+    sections,
+    path,
+    getPractice,
+    getProgress,
+    savePractice,
+    newPractice,
+  } = useCourse();
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [count, setCount] = useState(20);
   const [onlyWrong, setOnlyWrong] = useState(false);
@@ -39,7 +49,7 @@ export function PracticePanel() {
       map.set(k, c);
     }
     return map;
-  }, [progress]);
+  }, [progress, questions]);
 
   const mix = picked.size === 0;
   const isWrong = (q: Question) => progress[q.id] !== undefined && progress[q.id] < 1;
@@ -65,7 +75,7 @@ export function PracticePanel() {
 
   const start = () => {
     savePractice(newPractice(pool, size));
-    go('/bas/luyen-tap');
+    go(`${path}/luyen-tap`);
   };
 
   const head = 'rounded-xl py-2 text-ink-2 transition-colors aria-pressed:text-bronze';
@@ -74,14 +84,15 @@ export function PracticePanel() {
     <div>
       <div
         onPointerLeave={() => setAt({})}
-        className="grid grid-cols-4 gap-2 md:grid-cols-[minmax(0,1.7fr)_repeat(4,minmax(0,1fr))] md:gap-3"
+        style={{ '--n': sections.length } as CSSProperties}
+        className="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-2 md:grid-cols-[minmax(0,1.7fr)_repeat(var(--n),minmax(0,1fr))] md:gap-3"
       >
         <button
           type="button"
           aria-pressed={mix}
           onPointerEnter={() => setAt({})}
           onClick={() => setPicked(new Set())}
-          className="col-span-4 flex h-12 items-center justify-between rounded-2xl border border-line-2 bg-white px-5 text-[16px] font-normal lift aria-pressed:border-gold aria-pressed:bg-gold-soft md:col-span-1"
+          className="col-span-full flex h-12 items-center justify-between rounded-2xl border border-line-2 bg-white px-5 text-[16px] font-normal lift aria-pressed:border-gold aria-pressed:bg-gold-soft md:col-span-1"
         >
           Mix <span className="text-[14px] font-light text-ink-2">{questions.length}</span>
         </button>
@@ -107,7 +118,7 @@ export function PracticePanel() {
               aria-pressed={full(row(c.n))}
               onPointerEnter={() => setAt({ ch: c.n })}
               onClick={() => toggle(row(c.n))}
-              className={`${head} ${at.ch === c.n ? 'text-bronze!' : ''} col-span-4 mt-3 flex items-baseline gap-3 text-left md:col-span-1 md:mt-0 md:items-center md:px-2`}
+              className={`${head} ${at.ch === c.n ? 'text-bronze!' : ''} col-span-full mt-3 flex items-baseline gap-3 text-left md:col-span-1 md:mt-0 md:items-center md:px-2`}
             >
               <span className="text-[26px] leading-none md:w-8 md:text-[34px]">{c.n}</span>
               <span className="text-[15px] leading-snug">{c.title}</span>
@@ -153,7 +164,7 @@ export function PracticePanel() {
         )}
         <div className="ml-auto flex w-full gap-3 sm:w-auto">
           {saved && !saved.done && (
-            <Button tone="line" className="flex-1" onClick={() => go('/bas/luyen-tap')}>
+            <Button tone="line" className="flex-1" onClick={() => go(`${path}/luyen-tap`)}>
               Tiếp tục {Object.keys(saved.shown).length}/{saved.ids.length}
             </Button>
           )}

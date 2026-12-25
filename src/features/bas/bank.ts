@@ -1,32 +1,43 @@
 import data from '@/content/bas/part1.json';
 
-export type SectionNo = 1 | 2 | 3 | 4;
+/** 1 trắc nghiệm, 2 đúng sai, 3 điền từ, 4 trả lời 1-2 câu, 5 nối và phân loại, 6 trả lời bằng cụm từ. */
+export type SectionNo = 1 | 2 | 3 | 4 | 5 | 6;
 
-type Base = { id: string; ch: number; q: string; x?: string; ref?: string };
-export type Choice = Base & { s: 1; o: string[]; a: number };
+type Base = { id: string; ch: number; q: string; x?: string; ref?: string } & {
+  /** Câu lệnh hoặc tên bài, hiện nhỏ phía trên câu hỏi. */
+  i?: string;
+  /** Các ý cần xem cùng câu hỏi. */
+  c?: string[];
+  /** Chỗ trống nằm trong một đoạn văn dài. */
+  p?: 1;
+};
+export type Choice = Base & { s: 1 | 5; o: string[]; a: number };
 export type TrueFalse = Base & { s: 2; a: boolean };
-export type Gap = Base & { s: 3; a: string[]; alt?: string[] };
+export type Gap = Base & { s: 3 | 6; a: string[]; alt?: string[] };
 export type Short = Base & { s: 4; a: string };
 export type Question = Choice | TrueFalse | Gap | Short;
 
-const bank = data as unknown as {
-  chapters: { n: number; title: string }[];
-  questions: Question[];
-};
-
-export const chapters = bank.chapters;
-export const questions = bank.questions;
-export const byId = new Map(questions.map((q) => [q.id, q]));
-
-/** `count` và `points` lấy theo sample test trong Official Study Guide. */
-export const sections: {
+export type Chapter = { n: number; title: string };
+/** `count` là số câu trong đề thi thử; 0 là dạng chỉ có ở phần luyện tập. */
+export type Section = {
   n: SectionNo;
   name: string;
   glyph: string;
   prompt: string;
   count: number;
   points: number;
-}[] = [
+};
+
+const bank = data as unknown as {
+  chapters: Chapter[];
+  questions: Question[];
+};
+
+export const chapters = bank.chapters;
+export const questions = bank.questions;
+
+/** `count` và `points` lấy theo sample test trong Official Study Guide. */
+export const sections: Section[] = [
   {
     n: 1,
     name: 'Multiple choice',
@@ -60,16 +71,3 @@ export const sections: {
     points: 1,
   },
 ];
-
-export const TOTAL_POINTS = 5;
-export const pointsOf = (q: Question) => sections[q.s - 1].points / sections[q.s - 1].count;
-export const cellKey = (ch: number, s: number) => `${ch}-${s}`;
-
-export function shuffle<T>(list: readonly T[]): T[] {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}

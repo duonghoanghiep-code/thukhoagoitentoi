@@ -1,19 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Arrow } from '@/components/Lines';
-import { byId, chapters } from './bank';
-import { newPractice } from './build';
+import { useCourse, type Practice } from './course';
 import { answerOf, ignored } from './keys';
-import { scoreOf } from './points';
 import { QuestionView } from './QuestionView';
 import { SoundToggle } from './sound';
-import { recordAnswer, regradeAnswer, Streak } from './streak';
-import { getPractice, savePractice, saveProgress, type Practice } from './store';
+import { Streak } from './streak';
 import { Button, Cross, num } from './ui';
 
 export function PracticeSession() {
+  const { path, getPractice, savePractice } = useCourse();
   const [p, setP] = useState(getPractice);
-  if (!p) return <Navigate to="/bas" replace />;
+  if (!p) return <Navigate to={path} replace />;
   const update = (next: Practice) => {
     setP(next);
     savePractice(next);
@@ -24,6 +22,7 @@ export function PracticeSession() {
 type Props = { p: Practice; update: (p: Practice) => void };
 
 function Runner({ p, update }: Props) {
+  const { byId, chapters, path, scoreOf, saveProgress, streak } = useCourse();
   const next = useRef<HTMLButtonElement>(null);
   const id = p.ids[p.i];
   const q = byId.get(id)!;
@@ -41,9 +40,9 @@ function Runner({ p, update }: Props) {
       };
       update(n);
       saveProgress({ [id]: scoreOf(n, id) });
-      recordAnswer(id, scoreOf(n, id));
+      streak.record(id, scoreOf(n, id));
     },
-    [p, id, update],
+    [p, id, update, scoreOf, saveProgress, streak],
   );
   const move = useCallback(
     (d: 1 | -1) => {
@@ -74,14 +73,14 @@ function Runner({ p, update }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [q, shown, move, reveal]);
 
-  const typed = q.s === 3 || q.s === 4;
+  const typed = q.s === 3 || q.s === 4 || q.s === 6;
 
   return (
     <div className="mx-auto -mt-7 max-w-3xl sm:-mt-14">
       {/* ghim dưới menu: trả lời xong trang cuộn xuống phần giải thích mà vẫn thấy chuỗi đổi */}
       <div className="sticky top-16 z-10 -mx-5 flex items-center gap-4 bg-paper px-5 py-2 sm:-mx-3 sm:px-3">
         <Link
-          to="/bas"
+          to={path}
           aria-label="Thoát"
           className="-ml-2 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-gold-soft hover:text-bronze"
         >
@@ -96,7 +95,7 @@ function Runner({ p, update }: Props) {
         <span className="text-[14px] text-ink-2 tabular-nums">
           {p.i + 1}/{p.ids.length}
         </span>
-        <Streak />
+        <Streak store={streak} />
         {typed && !shown && <SoundToggle />}
       </div>
 
@@ -121,7 +120,7 @@ function Runner({ p, update }: Props) {
             const n = { ...p, marks };
             update(n);
             saveProgress({ [id]: scoreOf(n, id) });
-            regradeAnswer(id, scoreOf(n, id));
+            streak.regrade(id, scoreOf(n, id));
           }}
         />
       </div>
@@ -157,6 +156,7 @@ function Runner({ p, update }: Props) {
 }
 
 function Summary({ p, update }: Props) {
+  const { byId, chapters, path, scoreOf, saveProgress, newPractice, streak } = useCourse();
   const go = useNavigate();
   const ids = p.ids.filter((id) => p.shown[id]);
   const total = ids.reduce((t, id) => t + scoreOf(p, id), 0);
@@ -174,7 +174,7 @@ function Summary({ p, update }: Props) {
         <span className="text-bronze">{num(total)}</span>
         <span className="text-[0.4em] text-ink-3">/{ids.length}</span>
       </p>
-      <Streak className="mt-8 justify-center" />
+      <Streak store={streak} className="mt-8 justify-center" />
 
       <ul className="mx-auto mt-12 max-w-xl space-y-4">
         {groups.map(({ c, n, got }) => (
@@ -194,7 +194,7 @@ function Summary({ p, update }: Props) {
       </ul>
 
       <div className="mt-12 flex flex-wrap justify-center gap-3">
-        <Button tone="line" onClick={() => go('/bas')}>
+        <Button tone="line" onClick={() => go(path)}>
           Xong
         </Button>
         {wrong.length > 0 && (
@@ -237,7 +237,7 @@ function Summary({ p, update }: Props) {
                     const n = { ...p, marks };
                     update(n);
                     saveProgress({ [id]: scoreOf(n, id) });
-                    regradeAnswer(id, scoreOf(n, id));
+                    streak.regrade(id, scoreOf(n, id));
                   }}
                 />
               </li>

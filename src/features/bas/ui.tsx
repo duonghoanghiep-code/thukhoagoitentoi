@@ -4,11 +4,18 @@ import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode 
 export function Rich({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(\*.+?\*|_{4})/g).map((t, i) => {
+      {text.split(/(\*.+?\*|_{3,4})/g).map((t, i) => {
         if (t === '____')
           return (
             <span key={i} className="inline-block w-[4.5em] border-b border-ink-3">
               <span className="sr-only">____</span>
+            </span>
+          );
+        // chỗ trống của câu khác trong cùng đoạn văn
+        if (t === '___')
+          return (
+            <span key={i} className="inline-block w-[2.5em] border-b border-line-2">
+              <span className="sr-only">___</span>
             </span>
           );
         return i % 2 ? <em key={i}>{t.slice(1, -1)}</em> : t;
