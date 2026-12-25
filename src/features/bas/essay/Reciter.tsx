@@ -11,7 +11,7 @@ import {
   isDone,
   nextKey,
   press,
-  redo,
+  redoLast,
   saveRecite,
   totalWords,
   typedWords,
@@ -159,6 +159,54 @@ const Written = memo(function Written({
     </p>
   );
 });
+
+/* ---------- Gõ lại cả bài ---------- */
+
+/** Xóa hết phần đã gõ nên cần bấm hai lần: lần đầu nút mở ra thành chữ, lần sau mới xóa. */
+function Restart({ disabled, onRestart }: { disabled: boolean; onRestart: () => void }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button
+      type="button"
+      aria-label="Gõ lại cả bài"
+      title="Gõ lại cả bài"
+      disabled={disabled}
+      onPointerDown={(e) => e.preventDefault()}
+      onClick={(e) => {
+        if (e.detail > 1) return;
+        if (armed) onRestart();
+        setArmed(!armed);
+      }}
+      className={`lift flex h-10 items-center rounded-full border px-[11px] text-[14px] font-normal whitespace-nowrap disabled:pointer-events-none disabled:opacity-35 ${armed ? 'border-gold bg-gold-soft text-ink' : 'border-line-2 bg-white/60 text-ink-2 hover:text-bronze'}`}
+    >
+      <svg
+        viewBox="0 0 18 18"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M4 4.5v9M14 4.5 7.5 9l6.5 4.5Z" />
+      </svg>
+      <span
+        className={`grid transition-[grid-template-columns] duration-300 ${armed ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'}`}
+      >
+        <span className="overflow-hidden">
+          <span className="pr-1.5 pl-2">Gõ lại cả bài</span>
+        </span>
+      </span>
+    </button>
+  );
+}
 
 /* ---------- Khung chính ---------- */
 
@@ -355,9 +403,17 @@ export function Reciter({ essay }: { essay: Essay }) {
               <path d="M1.5 9S4.2 4 9 4s7.5 5 7.5 5-2.7 5-7.5 5S1.5 9 1.5 9Z" />
               <circle cx="9" cy="9" r="2.1" />
             </Tool>
-            <Tool label="Gõ lại đoạn này" onClick={() => change(redo(live.current, s.at))}>
+            <Tool
+              label="Gõ lại đoạn"
+              // nháy đúp không được xóa lây sang đoạn trước
+              onClick={(e) => e.detail < 2 && change(redoLast(live.current))}
+            >
               <path d="M3.5 9a5.5 5.5 0 1 0 1.8-4.1M5.5 2v3.2h3.2" />
             </Tool>
+            <Restart
+              disabled={typedWords(s) === 0}
+              onRestart={() => change(blank(essay, live.current.level))}
+            />
             <SoundToggle onToggle={focus} />
           </div>
         </div>

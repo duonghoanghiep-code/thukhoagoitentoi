@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
 /** `*in nghiêng*` và chỗ trống `____` trong ngân hàng đề. */
 export function Rich({ text }: { text: string }) {
@@ -135,7 +135,7 @@ export function Tool({
 }: {
   label: string;
   pressed?: boolean;
-  onClick: () => void;
+  onClick: (e: MouseEvent) => void;
   children: ReactNode;
 }) {
   return (

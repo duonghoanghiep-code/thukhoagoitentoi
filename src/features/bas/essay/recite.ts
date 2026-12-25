@@ -118,6 +118,16 @@ export const redo = (s: Recite, at: number): Recite => ({
   slips: s.slips.map((x, k) => (k === at ? [] : x)),
 });
 
+/**
+ * Gõ lại đoạn đang gõ. Gõ xong một đoạn thì đã tự sang đoạn mới còn trống,
+ * nên khi chưa gõ gì ở đoạn này, "gõ lại" là gõ lại đoạn ngay trước.
+ */
+export function redoLast(s: Recite): Recite {
+  if (s.pos[s.at] > 0 || s.typed > 0) return redo(s, s.at);
+  for (let k = s.at - 1; k >= 0; k--) if (s.pos[k] > 0) return redo(s, k);
+  return s;
+}
+
 /* ---------- Lưu ---------- */
 
 const key = (n: number) => `bas2:recite:${n}`;
