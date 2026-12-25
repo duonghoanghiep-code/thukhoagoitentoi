@@ -34,7 +34,7 @@ const PHAT_TRIEN =
 
 /* ---------- Câu 3 dùng lại ở nhiều đề ---------- */
 const diChuc = (verb: string) =>
-  `Trong *Di chúc*, Hồ Chí Minh ${verb} *“Điều mong muốn cuối cùng của tôi là: Toàn Đảng toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới”* [Hồ Chí Minh (2011), Toàn tập, Tập 15, ${NXB}, tr. 614]. Anh/Chị hiểu và vận dụng luận điểm trên như thế nào?`;
+  `Trong *Di chúc*, Hồ Chí Minh ${verb} *“Điều mong muốn cuối cùng của tôi là: Toàn Đảng toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới”* (Hồ Chí Minh (2011), Toàn tập, Tập 15, ${NXB}, tr. 614).\nAnh/Chị hiểu và vận dụng luận điểm trên như thế nào?`;
 
 const CUU_QUOC =
   '*“Hỡi đồng bào yêu quý! Việc cứu quốc là việc chung. Ai là người Việt Nam đều phải kề vai gánh vác một phần trách nhiệm: Người có tiền góp tiền, người có của góp của, người có sức góp sức, người có tài năng góp tài năng”*';
@@ -187,7 +187,7 @@ export const exams: Exam[] = [
       `Anh/Chị hãy phân tích luận điểm *“${CMGPDT} phải dựa trên lực lượng đại đoàn kết toàn dân, lấy liên minh công - nông làm nền tảng”* trong tư tưởng Hồ Chí Minh về cách mạng giải phóng dân tộc.`,
     ),
     c3(
-      `Trong *Sửa đổi lối làm việc* năm 1947 có đoạn ${giauGiem(`Hồ Chí Minh (2011), Toàn tập, Tập 5, ${NXB}, tr. 301`)}`,
+      `Trong *Sửa đổi lối làm việc* năm 1947 có đoạn ${giauGiem(`Hồ Chí Minh (2011), Toàn tập, Tập 5, ${NXB}, tr. 301`)}\n${HIEU}`,
     ),
   ]),
   exam(UET, 'kỳ II', '2022 - 2023', [
@@ -202,7 +202,7 @@ export const exams: Exam[] = [
     q('4.5', 'Anh/Chị hãy trình bày quan điểm Hồ Chí Minh về Nhà nước dân chủ'),
     q('2.1', 'Anh/chị hãy phân tích cơ sở thực tiễn hình thành tư tưởng Hồ Chí Minh'),
     c3(
-      `Trong *Con đường dẫn tôi đến chủ nghĩa Lênin* có đoạn *“Lúc đầu, chính là chủ nghĩa yêu nước, chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba”* [Hồ Chí Minh (2011), Toàn tập, Tập 12, ${NXB}, tr. 563]. Anh/Chị hiểu luận điểm trên như thế nào?`,
+      `Trong *Con đường dẫn tôi đến chủ nghĩa Lênin* có đoạn *“Lúc đầu, chính là chủ nghĩa yêu nước, chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba”* (Hồ Chí Minh (2011), Toàn tập, Tập 12, ${NXB}, tr. 563).\nAnh/Chị hiểu luận điểm trên như thế nào?`,
     ),
   ]),
   exam(YD, 'kỳ II', '2022 - 2023', [
@@ -216,7 +216,7 @@ export const exams: Exam[] = [
     ),
     c3(diChuc('viết:')),
   ]),
-  // chưa có ảnh đề, lời lấy theo đề Y Dược cùng kỳ
+  // lời lấy theo đề Y Dược cùng kỳ
   exam(SIS, 'kỳ II', '2022 - 2023', [
     q(
       '5.2',
@@ -238,7 +238,7 @@ export const exams: Exam[] = [
       `Anh/Chị hãy phân tích luận điểm ${VO_SAN} trong tư tưởng Hồ Chí Minh về cách mạng giải phóng dân tộc`,
     ),
     c3(
-      `Trong *Kính cáo đồng bào* năm 1941 có đoạn: ${CUU_QUOC} [Hồ Chí Minh (2011), Toàn tập, Tập 3, ${NXB}, tr. 230].\n${PHAT_TRIEN}`,
+      `Trong *Kính cáo đồng bào* năm 1941 có đoạn: ${CUU_QUOC} (Hồ Chí Minh (2011), Toàn tập, Tập 3, ${NXB}, tr. 230).\n${PHAT_TRIEN}`,
     ),
   ]),
   exam(HUS, 'kỳ hè', '2021 - 2022', [
@@ -277,7 +277,7 @@ export const exams: Exam[] = [
       ),
       q('2.1', 'Anh/chị hãy phân tích cơ sở thực tiễn hình thành tư tưởng Hồ Chí Minh'),
       c3(
-        `Trong *Kính cáo đồng bào* năm 1941 có đoạn: ${CUU_QUOC} [Hồ Chí Minh (2011), Toàn tập, Tập 3, ${NXB}, tr. 230].\n${PHAT_TRIEN}`,
+        `Trong *Kính cáo đồng bào* năm 1941 có đoạn: ${CUU_QUOC} (Hồ Chí Minh (2011), Toàn tập, Tập 3, ${NXB}, tr. 230).\n${PHAT_TRIEN}`,
       ),
     ],
     { openBook: true },
