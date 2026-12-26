@@ -2,7 +2,11 @@ import data from '@/content/elt1/part1.json';
 import type { Chapter, Question, Section } from '@/features/bas/bank';
 import { makeCourse, pick, shuffle } from '@/features/bas/course';
 
-const { chapters, questions } = data as unknown as { chapters: Chapter[]; questions: Question[] };
+const { chapters, questions, retired } = data as unknown as {
+  chapters: Chapter[];
+  questions: Question[];
+  retired: Question[];
+};
 
 /** Thứ tự, số câu và điểm của ba phần đầu theo ELT1_Final_Exam_Format; hai dạng sau chỉ để luyện. */
 const sections: Section[] = [
@@ -61,6 +65,7 @@ export const elt1 = makeCourse({
   path: '/elt1',
   chapters,
   questions,
+  retired,
   sections,
   drawPaper,
 });

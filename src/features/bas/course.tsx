@@ -58,13 +58,16 @@ export function makeCourse(def: {
   path: string;
   chapters: Chapter[];
   questions: Question[];
+  /** Câu đã bỏ, chỉ giữ để xem lại các bài thi cũ. */
+  retired?: Question[];
   sections: Section[];
   drawPaper: (used: ReadonlySet<string>) => Question[];
   /** Đoạn trích tài liệu cho phần giải thích, nếu có. */
   quotesOf?: (id: string) => Quote[];
 }) {
   const { key, questions, sections, drawPaper } = def;
-  const byId = new Map(questions.map((q) => [q.id, q]));
+  const byId = new Map([...questions, ...(def.retired ?? [])].map((q) => [q.id, q]));
+  const live = new Set(questions.map((q) => q.id));
   const papers = sections.filter((s) => s.count > 0);
   const K = { progress: `${key}:progress`, practice: `${key}:practice`, mocks: `${key}:mocks` };
   const intact = (w: Work) => w.ids.length > 0 && w.ids.every((id) => byId.has(id));
@@ -77,7 +80,10 @@ export function makeCourse(def: {
 
   /** Kết quả lần gần nhất của từng câu, 0..1. */
   const getProgress = () => read<Record<string, number>>(K.progress, {});
-  const getMocks = () => read<Mock[]>(K.mocks, []).filter(intact);
+  const getMocks = () =>
+    read<Mock[]>(K.mocks, []).filter(
+      (m) => intact(m) && (m.submitted || m.ids.every((id) => live.has(id))),
+    );
 
   return {
     ...def,
@@ -95,7 +101,20 @@ export function makeCourse(def: {
       write(K.progress, { ...getProgress(), ...patch }),
     getPractice: () => {
       const p = read<Practice | null>(K.practice, null);
-      return p && intact(p) ? p : null;
+      if (!p || !intact(p)) return null;
+      // lượt đang làm dở: bỏ những câu chưa làm mà nay không còn trong ngân hàng
+      const ids = p.ids.filter((id) => live.has(id) || p.shown[id]);
+      if (ids.length === p.ids.length) return p;
+      if (!ids.length) return null;
+      const next = ids.indexOf(p.ids[p.i]);
+      const i =
+        next >= 0
+          ? next
+          : Math.max(
+              0,
+              ids.findIndex((id) => !p.shown[id]),
+            );
+      return { ...p, ids, i };
     },
     savePractice: (p: Practice) => write(K.practice, p),
     getMocks,

@@ -16,6 +16,12 @@ TITLES = [
     "Competency-Based Language Teaching", "Communicative Language Teaching", "CBI and CLIL",
     "Task-Based Language Teaching", "Comparing the Approaches",
 ]
+# Chương 1 chỉ giữ khung của Richards và Rodgers: bỏ Anthony, Mackey, các nhà ngôn ngữ học thời đầu và câu so sánh với họ.
+OUTSIDE = {
+    f"1-{n}"
+    for r in ((1, 15), (65, 85), (87, 87), (89, 89), (193, 201), (290, 293), (295, 295), (328, 339), (390, 394))
+    for n in range(r[0], r[1] + 1)
+}
 problems = []
 
 
@@ -152,7 +158,7 @@ for q in questions:
 
 OUT.write_text(
     json.dumps(
-        {"chapters": [{"n": i, "title": t} for i, t in enumerate(TITLES, 1)], "questions": questions},
+        {"chapters": [{"n": i, "title": t} for i, t in enumerate(TITLES, 1)], "questions": [q for q in questions if q["id"] not in OUTSIDE], "retired": [q for q in questions if q["id"] in OUTSIDE]},
         ensure_ascii=False,
         separators=(",", ":"),
     )

@@ -11,135 +11,6 @@
   ],
   "questions": [
     {
-      "id": "1-1",
-      "ch": 1,
-      "s": 2,
-      "q": "In the late nineteenth century, efforts to improve language teaching often started from general principles and theories rather than from classroom techniques.",
-      "a": true,
-      "ref": "CB 15; W 1"
-    },
-    {
-      "id": "1-2",
-      "ch": 1,
-      "s": 2,
-      "q": "Sweet, Jespersen and Palmer worked out both the guiding principles and most of the practical details of language teaching programs.",
-      "a": false,
-      "x": "Họ xây dựng nguyên tắc, còn nhiều chi tiết thực hành để người khác làm tiếp. Bẫy ở “most of the practical details”.",
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-3",
-      "ch": 1,
-      "s": 2,
-      "q": "None of the early applied linguists considered an existing method to be the ideal expression of their ideas.",
-      "a": true,
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-4",
-      "ch": 1,
-      "s": 2,
-      "q": "A central issue in describing methods is the difference between a philosophy of language teaching and a set of procedures derived from it.",
-      "a": true,
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-5",
-      "ch": 1,
-      "s": 2,
-      "q": "In Anthony’s model, methods carry out a technique which is consistent with an approach.",
-      "a": false,
-      "x": "Đảo vai: technique thực hiện method, và method phải nhất quán với approach.",
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-6",
-      "ch": 1,
-      "s": 2,
-      "q": "Anthony describes an approach as procedural and a method as axiomatic.",
-      "a": false,
-      "x": "Hai tính từ bị tráo: approach là axiomatic, method là procedural.",
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-7",
-      "ch": 1,
-      "s": 2,
-      "q": "Two teachers who hold the same beliefs about language and learning may legitimately follow two different methods.",
-      "a": true,
-      "x": "Diễn đạt lại ý “Within one approach, there can be many methods”.",
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-8",
-      "ch": 1,
-      "s": 2,
-      "q": "A technique is used to reach an immediate objective in the classroom.",
-      "a": true,
-      "ref": "CB 15; W 4"
-    },
-    {
-      "id": "1-9",
-      "ch": 1,
-      "s": 2,
-      "q": "The adjective “procedural” in Anthony’s model describes the level that Richards and Rodgers later call Procedure.",
-      "a": false,
-      "x": "“Procedural” tả Method (tầng giữa). Procedure của Richards và Rodgers tương ứng với Technique.",
-      "ref": "CB 15, 16; W 4"
-    },
-    {
-      "id": "1-10",
-      "ch": 1,
-      "s": 2,
-      "q": "Anthony’s model explains what teachers and learners are expected to do in a method, but it says nothing about instructional materials.",
-      "a": false,
-      "x": "Đúng một nửa: mô hình im lặng về cả vai trò người dạy, người học lẫn học liệu.",
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-11",
-      "ch": 1,
-      "s": 2,
-      "q": "One weakness of Anthony’s model is that it does not explain how an approach may be realized in a method.",
-      "a": true,
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-12",
-      "ch": 1,
-      "s": 2,
-      "q": "Anthony’s model explains clearly how method and technique are related, but not how approach leads to method.",
-      "a": false,
-      "x": "Cả hai mối liên hệ (approach với method, method với technique) đều chưa được giải thích.",
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-13",
-      "ch": 1,
-      "s": 2,
-      "q": "Mackey’s model focuses on the levels of Approach and Method and leaves out the level of Technique.",
-      "a": false,
-      "x": "Mackey tập trung vào Method và Technique; tầng bị bỏ là Approach.",
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-14",
-      "ch": 1,
-      "s": 2,
-      "q": "Mackey’s model deals with classroom behavior only to the extent that it is represented in textbooks.",
-      "a": true,
-      "x": "Chú ý ngoại lệ “except as these are represented in textbooks”.",
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-15",
-      "ch": 1,
-      "s": 2,
-      "q": "Richards and Rodgers use the term Procedure because it is more comprehensive than Technique.",
-      "a": true,
-      "ref": "CB 16; W 6"
-    },
-    {
       "id": "1-16",
       "ch": 1,
       "s": 2,
@@ -567,294 +438,6 @@
       "ref": "CB 14; W 1"
     },
     {
-      "id": "1-65",
-      "ch": 1,
-      "s": 1,
-      "q": "Which question was NOT among the theoretical concerns of the late nineteenth-century specialists?",
-      "o": [
-        "How is language itself structured?",
-        "How is knowledge of language organized in memory?",
-        "How are language teachers trained and certified?",
-        "How are languages learned?"
-      ],
-      "a": 2,
-      "x": "Ba mối quan tâm được nêu là việc học, cách kiến thức ngôn ngữ được lưu trong trí nhớ, và cấu trúc ngôn ngữ.",
-      "ref": "CB 15; W 1–2"
-    },
-    {
-      "id": "1-66",
-      "ch": 1,
-      "s": 1,
-      "q": "Early applied linguists looked for a rational answer to questions about principles for ____.",
-      "o": [
-        "designing and marking standardized language tests",
-        "selecting and sequencing vocabulary and grammar",
-        "grouping and motivating learners in large classes",
-        "training and assessing foreign language teachers"
-      ],
-      "a": 1,
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-67",
-      "ch": 1,
-      "s": 1,
-      "q": "Which two terms name the lowest level in Anthony’s model and in Richards and Rodgers’ framework respectively?",
-      "o": [
-        "Technique and Procedure",
-        "Procedure and Technique",
-        "Method and Procedure",
-        "Technique and Design"
-      ],
-      "a": 0,
-      "ref": "CB 15–16; W 6"
-    },
-    {
-      "id": "1-68",
-      "ch": 1,
-      "s": 1,
-      "q": "What does it mean to say that Anthony’s three levels are hierarchical?",
-      "o": [
-        "A method can be chosen freely once the techniques have been decided.",
-        "A technique serves a method, which in turn agrees with an approach.",
-        "The three levels are equal and can be developed in any order.",
-        "An approach serves a method, which in turn agrees with a technique."
-      ],
-      "a": 1,
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-69",
-      "ch": 1,
-      "s": 1,
-      "q": "A teacher starts every course from the belief that people learn a language by forming habits. She does not try to prove this belief. In Anthony’s terms, the belief is ____.",
-      "o": ["procedural", "axiomatic", "implementational", "hierarchical"],
-      "a": 1,
-      "x": "Axiom là điều được chấp nhận mà không cần chứng minh, đặc trưng của Approach.",
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-70",
-      "ch": 1,
-      "s": 1,
-      "q": "In Anthony’s model, what is the relationship between a method and the selected approach?",
-      "o": [
-        "The method is chosen before the approach is defined.",
-        "No more than one method can be based on the approach.",
-        "No part of the method contradicts the approach.",
-        "The method corrects the weak points of the approach."
-      ],
-      "a": 2,
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-71",
-      "ch": 1,
-      "s": 1,
-      "q": "In Anthony’s model, how many methods may be based on one approach?",
-      "o": [
-        "Many, provided that they agree with it",
-        "One for each technique that a teacher uses",
-        "Three, one for every level of the model",
-        "One, because a method defines its approach"
-      ],
-      "a": 0,
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-72",
-      "ch": 1,
-      "s": 1,
-      "q": "In Anthony’s model, which choices are made at the level of Method?",
-      "o": [
-        "The skills and content to be taught and their order",
-        "The roles that teachers and learners will play",
-        "The tricks used to reach an immediate objective",
-        "The beliefs about language and how it is learned"
-      ],
-      "a": 0,
-      "x": "Beliefs thuộc Approach, tricks thuộc Technique; vai trò người dạy và người học thì mô hình này không nói đến.",
-      "ref": "CB 15–16; W 3"
-    },
-    {
-      "id": "1-73",
-      "ch": 1,
-      "s": 1,
-      "q": "A teacher holds up a flashcard and asks the class to shout the word. In Anthony’s model, this is an example of ____.",
-      "o": ["method", "technique", "approach", "procedure"],
-      "a": 1,
-      "x": "Mẹo ngắn, diễn ra trong lớp, phục vụ mục tiêu tức thời. Procedure là thuật ngữ của Richards và Rodgers, không phải của Anthony.",
-      "ref": "CB 15–16; W 4"
-    },
-    {
-      "id": "1-74",
-      "ch": 1,
-      "s": 1,
-      "q": "According to Anthony, techniques must be ____.",
-      "o": [
-        "consistent with a method but independent of an approach",
-        "independent of a method but in harmony with an approach",
-        "consistent with a method and in harmony with an approach",
-        "consistent with a textbook and in harmony with a syllabus"
-      ],
-      "a": 2,
-      "ref": "CB 15; W 4"
-    },
-    {
-      "id": "1-75",
-      "ch": 1,
-      "s": 1,
-      "q": "A student writes: “For Anthony, the procedural level is the lowest one.” What is wrong with this statement?",
-      "o": [
-        "Anthony uses “procedural” for the highest level.",
-        "Anthony never describes any level as procedural.",
-        "Anthony places procedures outside the three levels.",
-        "Anthony uses “procedural” for the middle level."
-      ],
-      "a": 3,
-      "x": "Tầng thấp nhất là Technique, có tính từ “implementational”.",
-      "ref": "CB 15; W 4"
-    },
-    {
-      "id": "1-76",
-      "ch": 1,
-      "s": 1,
-      "q": "Which of the following is a strength of Anthony’s model?",
-      "o": [
-        "It links method closely to technique.",
-        "It is simple and comprehensive.",
-        "It is detailed about learner roles.",
-        "It explains how materials are used."
-      ],
-      "a": 1,
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-77",
-      "ch": 1,
-      "s": 1,
-      "q": "Anthony’s model is useful because it helps us to distinguish ____.",
-      "o": [
-        "product-oriented courses from process-oriented courses",
-        "effective teachers from teachers who need more training",
-        "linguistic matter from subject matter in a syllabus",
-        "theoretical principles from the practices derived from them"
-      ],
-      "a": 3,
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-78",
-      "ch": 1,
-      "s": 1,
-      "q": "Besides its simplicity, Anthony’s model is valued because it ____.",
-      "o": [
-        "is based on the analysis of textbooks",
-        "is compatible with particular teaching contexts",
-        "removes the need for a policy on language teaching",
-        "gives a full account of teacher and learner roles"
-      ],
-      "a": 1,
-      "x": "Điểm này đến từ bài giảng trên lớp, Coursebook không in.",
-      "ref": "W 5"
-    },
-    {
-      "id": "1-79",
-      "ch": 1,
-      "s": 1,
-      "q": "Which of the following is NOT a gap in Anthony’s model?",
-      "o": [
-        "What roles teachers and learners assume in a method",
-        "What form instructional materials are expected to take",
-        "How method and technique are related to each other",
-        "How beliefs about language and learning are specified"
-      ],
-      "a": 3,
-      "x": "Beliefs được nói rõ ở tầng Approach. Ba điều còn lại nằm trong bốn khoảng trống của mô hình.",
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-80",
-      "ch": 1,
-      "s": 1,
-      "q": "A teacher says that her method allows no use of the first language. In class, she translates a difficult word. What is the problem in Anthony’s terms?",
-      "o": [
-        "The method is not consistent with the approach.",
-        "The approach has no suitable techniques to carry it out.",
-        "The approach is not consistent with the method.",
-        "The technique is not consistent with the method."
-      ],
-      "a": 3,
-      "x": "Quy định “không dùng L1” là method; hành động dịch từ là technique.",
-      "ref": "CB 15; W 5"
-    },
-    {
-      "id": "1-81",
-      "ch": 1,
-      "s": 1,
-      "q": "Which sequence shows the four dimensions of Mackey’s model?",
-      "o": [
-        "Presentation – practice – repetition – feedback",
-        "Selection – gradation – presentation – repetition",
-        "Selection – presentation – practice – free production",
-        "Approach – gradation – presentation – technique"
-      ],
-      "a": 1,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-82",
-      "ch": 1,
-      "s": 1,
-      "q": "A course writer decides that numbers will be taught before dates. Which dimension of Mackey’s model does this decision illustrate?",
-      "o": ["Presentation", "Gradation", "Repetition", "Selection"],
-      "a": 1,
-      "x": "Quyết định mục nào học trước, mục nào học sau là gradation. Selection chỉ là chọn có dạy hay không.",
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-83",
-      "ch": 1,
-      "s": 1,
-      "q": "Despite the title of his book, Mackey was primarily concerned with ____.",
-      "o": [
-        "the analysis of textbooks and how they are organized",
-        "the analysis of beliefs about how languages are learned",
-        "the comparison of approaches used in different countries",
-        "the observation of teachers and learners in real classrooms"
-      ],
-      "a": 0,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-84",
-      "ch": 1,
-      "s": 1,
-      "q": "Why can Mackey’s model not serve as a basis for a comprehensive analysis of approaches and methods?",
-      "o": [
-        "It describes too many approaches in too much detail.",
-        "It leaves out technique and most textbook principles.",
-        "It leaves out approach and most real classroom behavior.",
-        "It was written before textbooks were widely used."
-      ],
-      "a": 2,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-85",
-      "ch": 1,
-      "s": 1,
-      "q": "In Anthony’s terms, which areas did Richards and Rodgers believe needed further clarification?",
-      "o": [
-        "Approach and Method",
-        "Method and Technique",
-        "Approach and Technique",
-        "Method and Procedure"
-      ],
-      "a": 1,
-      "ref": "CB 16; W 6"
-    },
-    {
       "id": "1-86",
       "ch": 1,
       "s": 1,
@@ -862,21 +445,6 @@
       "o": ["Technique", "Procedure", "Design", "Approach"],
       "a": 2,
       "ref": "CB 16; W 6"
-    },
-    {
-      "id": "1-87",
-      "ch": 1,
-      "s": 1,
-      "q": "Why did Richards and Rodgers prefer “Procedure” to Anthony’s “Technique”?",
-      "o": [
-        "It covers more of what happens in implementation.",
-        "It refers to beliefs as well as to classroom action.",
-        "It limits implementation to activities and their order.",
-        "It includes the objectives and content of a method."
-      ],
-      "a": 0,
-      "x": "Procedure rộng hơn: ngoài hoạt động và trình tự còn có interaction patterns, feedback, assessment, aids and resources.",
-      "ref": "CB 16–17; W 6, 8"
     },
     {
       "id": "1-88",
@@ -892,20 +460,6 @@
       "a": 0,
       "x": "Ba cặp phải khớp: theoretically related – approach; organizationally determined – design; practically realized – procedure.",
       "ref": "CB 16; W 6"
-    },
-    {
-      "id": "1-89",
-      "ch": 1,
-      "s": 1,
-      "q": "How does the term “method” differ in the two models?",
-      "o": [
-        "It is the lowest level for Anthony and the highest level for Richards and Rodgers.",
-        "It is the highest level for Anthony and the lowest level for Richards and Rodgers.",
-        "It is the whole system for Anthony and the middle level for Richards and Rodgers.",
-        "It is the middle level for Anthony and the whole system for Richards and Rodgers."
-      ],
-      "a": 3,
-      "ref": "CB 16; W 7"
     },
     {
       "id": "1-90",
@@ -2269,96 +1823,6 @@
       "ref": "CB 25–26; W 30–31"
     },
     {
-      "id": "1-193",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "Its levels are arranged so that a technique carries out a method.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 0,
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-194",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It pays most attention to the way textbooks are organized.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 1,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-195",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It specifies the roles of learners, teachers and instructional materials.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 2,
-      "ref": "CB 16; W 6"
-    },
-    {
-      "id": "1-196",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It analyzes a method through selection, gradation, presentation and repetition.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 1,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-197",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It is praised for being simple and comprehensive but says nothing about roles.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 0,
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-198",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It does not include any level for beliefs about language and learning.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 1,
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-199",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It uses “method” as an umbrella term for all of its levels.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 2,
-      "ref": "CB 16; W 7"
-    },
-    {
-      "id": "1-200",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "Its lowest level is described as implementational.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 0,
-      "ref": "CB 15; W 4"
-    },
-    {
-      "id": "1-201",
-      "ch": 1,
-      "s": 5,
-      "i": "Decide which model each statement describes.",
-      "q": "It revised an earlier proposal and gave the implementation phase a broader name.",
-      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
-      "a": 2,
-      "ref": "CB 16; W 6"
-    },
-    {
       "id": "1-202",
       "ch": 1,
       "s": 5,
@@ -3624,51 +3088,11 @@
       "ref": "CB 14; W 1, 33"
     },
     {
-      "id": "1-290",
-      "ch": 1,
-      "s": 6,
-      "q": "What is the name of the level that Anthony describes as axiomatic? ____",
-      "a": ["approach"],
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-291",
-      "ch": 1,
-      "s": 6,
-      "q": "Besides the roles of teachers and learners, the role of what else is left undescribed in Anthony’s model? ____",
-      "a": ["instructional materials", "materials"],
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-292",
-      "ch": 1,
-      "s": 6,
-      "q": "Anthony’s model does not show how an approach may be realized at the next level down. Which level is this? ____",
-      "a": ["method"],
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-293",
-      "ch": 1,
-      "s": 6,
-      "q": "What kind of teaching material did Mackey mainly analyze? ____",
-      "a": ["textbooks", "coursebooks"],
-      "ref": "CB 16; W 5"
-    },
-    {
       "id": "1-294",
       "ch": 1,
       "s": 6,
       "q": "At which level of the framework are objectives, syllabus and content determined? ____",
       "a": ["design"],
-      "ref": "CB 16; W 6"
-    },
-    {
-      "id": "1-295",
-      "ch": 1,
-      "s": 6,
-      "q": "Which term replaced Anthony’s “Technique” in Richards and Rodgers’ framework? ____",
-      "a": ["Procedure"],
       "ref": "CB 16; W 6"
     },
     {
@@ -3935,103 +3359,6 @@
       "q": "Approach consists of a theory of language and a theory of ____.",
       "a": ["language learning", "second language learning"],
       "ref": "CB 14, 18; W 1, 9"
-    },
-    {
-      "id": "1-328",
-      "ch": 1,
-      "s": 3,
-      "q": "Sweet, Jespersen and Palmer elaborated ____ but left many practical details to others.",
-      "a": ["principles"],
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-329",
-      "ch": 1,
-      "s": 3,
-      "q": "Models of method try to clarify the difference between a philosophy of teaching and a set of derived ____.",
-      "a": ["procedures"],
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-330",
-      "ch": 1,
-      "s": 3,
-      "q": "In Anthony’s model, an approach is a set of ____ about the nature of language teaching and learning.",
-      "a": ["(correlative) assumptions", "beliefs"],
-      "alt": ["assumptions", "correlative assumptions"],
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-331",
-      "ch": 1,
-      "s": 3,
-      "q": "A method is an ____ for the orderly presentation of language material.",
-      "a": ["overall plan"],
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-332",
-      "ch": 1,
-      "s": 3,
-      "q": "Within one approach, there can be ____ methods.",
-      "a": ["many", "several", "different", "various"],
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-333",
-      "ch": 1,
-      "s": 3,
-      "q": "The level of Method is where theory is put into ____.",
-      "a": ["practice"],
-      "ref": "CB 15; W 3"
-    },
-    {
-      "id": "1-334",
-      "ch": 1,
-      "s": 3,
-      "q": "A technique is a trick, stratagem or contrivance used to accomplish an ____.",
-      "a": ["immediate objective", "immediate aim"],
-      "ref": "CB 15; W 4"
-    },
-    {
-      "id": "1-335",
-      "ch": 1,
-      "s": 3,
-      "q": "Anthony’s Technique corresponds to the level of ____ in Richards and Rodgers’ framework.",
-      "a": ["Procedure"],
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-336",
-      "ch": 1,
-      "s": 3,
-      "q": "Anthony’s model shows different degrees of abstraction and ____ in language teaching proposals.",
-      "a": ["specificity"],
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-337",
-      "ch": 1,
-      "s": 3,
-      "q": "Anthony does not explain how method and ____ are related.",
-      "a": ["technique"],
-      "ref": "CB 16; W 4"
-    },
-    {
-      "id": "1-338",
-      "ch": 1,
-      "s": 3,
-      "q": "Mackey’s four dimensions are selection, gradation, presentation and ____.",
-      "a": ["repetition"],
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-339",
-      "ch": 1,
-      "s": 3,
-      "q": "Mackey’s model cannot serve as a basis for ____ of approaches or methods.",
-      "a": ["comprehensive analysis", "a comprehensive analysis"],
-      "ref": "CB 16; W 5"
     },
     {
       "id": "1-340",
@@ -4432,56 +3759,6 @@
       "q": "Methods are most obviously ____ at the level of Procedure.",
       "a": ["idiosyncratic", "different", "distinctive", "distinct"],
       "ref": "CB 32; W 33"
-    },
-    {
-      "id": "1-390",
-      "ch": 1,
-      "s": 3,
-      "i": "Three models of method",
-      "q": "Anthony proposed three levels: approach, method and ____. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
-      "p": 1,
-      "a": ["technique"],
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-391",
-      "ch": 1,
-      "s": 3,
-      "i": "Three models of method",
-      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ____, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
-      "p": 1,
-      "a": ["hierarchical"],
-      "ref": "CB 15; W 2"
-    },
-    {
-      "id": "1-392",
-      "ch": 1,
-      "s": 3,
-      "i": "Three models of method",
-      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ____ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
-      "p": 1,
-      "a": ["textbooks", "coursebooks"],
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-393",
-      "ch": 1,
-      "s": 3,
-      "i": "Three models of method",
-      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ____. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
-      "p": 1,
-      "a": ["approach"],
-      "ref": "CB 16; W 5"
-    },
-    {
-      "id": "1-394",
-      "ch": 1,
-      "s": 3,
-      "i": "Three models of method",
-      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ____, where objectives, content and roles are specified.",
-      "p": 1,
-      "a": ["design"],
-      "ref": "CB 16; W 6"
     },
     {
       "id": "1-395",
@@ -25492,6 +24769,731 @@
       "p": 1,
       "a": ["syllabus"],
       "ref": "CB 38; W 199, 202"
+    }
+  ],
+  "retired": [
+    {
+      "id": "1-1",
+      "ch": 1,
+      "s": 2,
+      "q": "In the late nineteenth century, efforts to improve language teaching often started from general principles and theories rather than from classroom techniques.",
+      "a": true,
+      "ref": "CB 15; W 1"
+    },
+    {
+      "id": "1-2",
+      "ch": 1,
+      "s": 2,
+      "q": "Sweet, Jespersen and Palmer worked out both the guiding principles and most of the practical details of language teaching programs.",
+      "a": false,
+      "x": "Họ xây dựng nguyên tắc, còn nhiều chi tiết thực hành để người khác làm tiếp. Bẫy ở “most of the practical details”.",
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-3",
+      "ch": 1,
+      "s": 2,
+      "q": "None of the early applied linguists considered an existing method to be the ideal expression of their ideas.",
+      "a": true,
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-4",
+      "ch": 1,
+      "s": 2,
+      "q": "A central issue in describing methods is the difference between a philosophy of language teaching and a set of procedures derived from it.",
+      "a": true,
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-5",
+      "ch": 1,
+      "s": 2,
+      "q": "In Anthony’s model, methods carry out a technique which is consistent with an approach.",
+      "a": false,
+      "x": "Đảo vai: technique thực hiện method, và method phải nhất quán với approach.",
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-6",
+      "ch": 1,
+      "s": 2,
+      "q": "Anthony describes an approach as procedural and a method as axiomatic.",
+      "a": false,
+      "x": "Hai tính từ bị tráo: approach là axiomatic, method là procedural.",
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-7",
+      "ch": 1,
+      "s": 2,
+      "q": "Two teachers who hold the same beliefs about language and learning may legitimately follow two different methods.",
+      "a": true,
+      "x": "Diễn đạt lại ý “Within one approach, there can be many methods”.",
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-8",
+      "ch": 1,
+      "s": 2,
+      "q": "A technique is used to reach an immediate objective in the classroom.",
+      "a": true,
+      "ref": "CB 15; W 4"
+    },
+    {
+      "id": "1-9",
+      "ch": 1,
+      "s": 2,
+      "q": "The adjective “procedural” in Anthony’s model describes the level that Richards and Rodgers later call Procedure.",
+      "a": false,
+      "x": "“Procedural” tả Method (tầng giữa). Procedure của Richards và Rodgers tương ứng với Technique.",
+      "ref": "CB 15, 16; W 4"
+    },
+    {
+      "id": "1-10",
+      "ch": 1,
+      "s": 2,
+      "q": "Anthony’s model explains what teachers and learners are expected to do in a method, but it says nothing about instructional materials.",
+      "a": false,
+      "x": "Đúng một nửa: mô hình im lặng về cả vai trò người dạy, người học lẫn học liệu.",
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-11",
+      "ch": 1,
+      "s": 2,
+      "q": "One weakness of Anthony’s model is that it does not explain how an approach may be realized in a method.",
+      "a": true,
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-12",
+      "ch": 1,
+      "s": 2,
+      "q": "Anthony’s model explains clearly how method and technique are related, but not how approach leads to method.",
+      "a": false,
+      "x": "Cả hai mối liên hệ (approach với method, method với technique) đều chưa được giải thích.",
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-13",
+      "ch": 1,
+      "s": 2,
+      "q": "Mackey’s model focuses on the levels of Approach and Method and leaves out the level of Technique.",
+      "a": false,
+      "x": "Mackey tập trung vào Method và Technique; tầng bị bỏ là Approach.",
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-14",
+      "ch": 1,
+      "s": 2,
+      "q": "Mackey’s model deals with classroom behavior only to the extent that it is represented in textbooks.",
+      "a": true,
+      "x": "Chú ý ngoại lệ “except as these are represented in textbooks”.",
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-15",
+      "ch": 1,
+      "s": 2,
+      "q": "Richards and Rodgers use the term Procedure because it is more comprehensive than Technique.",
+      "a": true,
+      "ref": "CB 16; W 6"
+    },
+    {
+      "id": "1-65",
+      "ch": 1,
+      "s": 1,
+      "q": "Which question was NOT among the theoretical concerns of the late nineteenth-century specialists?",
+      "o": [
+        "How is language itself structured?",
+        "How is knowledge of language organized in memory?",
+        "How are language teachers trained and certified?",
+        "How are languages learned?"
+      ],
+      "a": 2,
+      "x": "Ba mối quan tâm được nêu là việc học, cách kiến thức ngôn ngữ được lưu trong trí nhớ, và cấu trúc ngôn ngữ.",
+      "ref": "CB 15; W 1–2"
+    },
+    {
+      "id": "1-66",
+      "ch": 1,
+      "s": 1,
+      "q": "Early applied linguists looked for a rational answer to questions about principles for ____.",
+      "o": [
+        "designing and marking standardized language tests",
+        "selecting and sequencing vocabulary and grammar",
+        "grouping and motivating learners in large classes",
+        "training and assessing foreign language teachers"
+      ],
+      "a": 1,
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-67",
+      "ch": 1,
+      "s": 1,
+      "q": "Which two terms name the lowest level in Anthony’s model and in Richards and Rodgers’ framework respectively?",
+      "o": [
+        "Technique and Procedure",
+        "Procedure and Technique",
+        "Method and Procedure",
+        "Technique and Design"
+      ],
+      "a": 0,
+      "ref": "CB 15–16; W 6"
+    },
+    {
+      "id": "1-68",
+      "ch": 1,
+      "s": 1,
+      "q": "What does it mean to say that Anthony’s three levels are hierarchical?",
+      "o": [
+        "A method can be chosen freely once the techniques have been decided.",
+        "A technique serves a method, which in turn agrees with an approach.",
+        "The three levels are equal and can be developed in any order.",
+        "An approach serves a method, which in turn agrees with a technique."
+      ],
+      "a": 1,
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-69",
+      "ch": 1,
+      "s": 1,
+      "q": "A teacher starts every course from the belief that people learn a language by forming habits. She does not try to prove this belief. In Anthony’s terms, the belief is ____.",
+      "o": ["procedural", "axiomatic", "implementational", "hierarchical"],
+      "a": 1,
+      "x": "Axiom là điều được chấp nhận mà không cần chứng minh, đặc trưng của Approach.",
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-70",
+      "ch": 1,
+      "s": 1,
+      "q": "In Anthony’s model, what is the relationship between a method and the selected approach?",
+      "o": [
+        "The method is chosen before the approach is defined.",
+        "No more than one method can be based on the approach.",
+        "No part of the method contradicts the approach.",
+        "The method corrects the weak points of the approach."
+      ],
+      "a": 2,
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-71",
+      "ch": 1,
+      "s": 1,
+      "q": "In Anthony’s model, how many methods may be based on one approach?",
+      "o": [
+        "Many, provided that they agree with it",
+        "One for each technique that a teacher uses",
+        "Three, one for every level of the model",
+        "One, because a method defines its approach"
+      ],
+      "a": 0,
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-72",
+      "ch": 1,
+      "s": 1,
+      "q": "In Anthony’s model, which choices are made at the level of Method?",
+      "o": [
+        "The skills and content to be taught and their order",
+        "The roles that teachers and learners will play",
+        "The tricks used to reach an immediate objective",
+        "The beliefs about language and how it is learned"
+      ],
+      "a": 0,
+      "x": "Beliefs thuộc Approach, tricks thuộc Technique; vai trò người dạy và người học thì mô hình này không nói đến.",
+      "ref": "CB 15–16; W 3"
+    },
+    {
+      "id": "1-73",
+      "ch": 1,
+      "s": 1,
+      "q": "A teacher holds up a flashcard and asks the class to shout the word. In Anthony’s model, this is an example of ____.",
+      "o": ["method", "technique", "approach", "procedure"],
+      "a": 1,
+      "x": "Mẹo ngắn, diễn ra trong lớp, phục vụ mục tiêu tức thời. Procedure là thuật ngữ của Richards và Rodgers, không phải của Anthony.",
+      "ref": "CB 15–16; W 4"
+    },
+    {
+      "id": "1-74",
+      "ch": 1,
+      "s": 1,
+      "q": "According to Anthony, techniques must be ____.",
+      "o": [
+        "consistent with a method but independent of an approach",
+        "independent of a method but in harmony with an approach",
+        "consistent with a method and in harmony with an approach",
+        "consistent with a textbook and in harmony with a syllabus"
+      ],
+      "a": 2,
+      "ref": "CB 15; W 4"
+    },
+    {
+      "id": "1-75",
+      "ch": 1,
+      "s": 1,
+      "q": "A student writes: “For Anthony, the procedural level is the lowest one.” What is wrong with this statement?",
+      "o": [
+        "Anthony uses “procedural” for the highest level.",
+        "Anthony never describes any level as procedural.",
+        "Anthony places procedures outside the three levels.",
+        "Anthony uses “procedural” for the middle level."
+      ],
+      "a": 3,
+      "x": "Tầng thấp nhất là Technique, có tính từ “implementational”.",
+      "ref": "CB 15; W 4"
+    },
+    {
+      "id": "1-76",
+      "ch": 1,
+      "s": 1,
+      "q": "Which of the following is a strength of Anthony’s model?",
+      "o": [
+        "It links method closely to technique.",
+        "It is simple and comprehensive.",
+        "It is detailed about learner roles.",
+        "It explains how materials are used."
+      ],
+      "a": 1,
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-77",
+      "ch": 1,
+      "s": 1,
+      "q": "Anthony’s model is useful because it helps us to distinguish ____.",
+      "o": [
+        "product-oriented courses from process-oriented courses",
+        "effective teachers from teachers who need more training",
+        "linguistic matter from subject matter in a syllabus",
+        "theoretical principles from the practices derived from them"
+      ],
+      "a": 3,
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-78",
+      "ch": 1,
+      "s": 1,
+      "q": "Besides its simplicity, Anthony’s model is valued because it ____.",
+      "o": [
+        "is based on the analysis of textbooks",
+        "is compatible with particular teaching contexts",
+        "removes the need for a policy on language teaching",
+        "gives a full account of teacher and learner roles"
+      ],
+      "a": 1,
+      "x": "Điểm này đến từ bài giảng trên lớp, Coursebook không in.",
+      "ref": "W 5"
+    },
+    {
+      "id": "1-79",
+      "ch": 1,
+      "s": 1,
+      "q": "Which of the following is NOT a gap in Anthony’s model?",
+      "o": [
+        "What roles teachers and learners assume in a method",
+        "What form instructional materials are expected to take",
+        "How method and technique are related to each other",
+        "How beliefs about language and learning are specified"
+      ],
+      "a": 3,
+      "x": "Beliefs được nói rõ ở tầng Approach. Ba điều còn lại nằm trong bốn khoảng trống của mô hình.",
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-80",
+      "ch": 1,
+      "s": 1,
+      "q": "A teacher says that her method allows no use of the first language. In class, she translates a difficult word. What is the problem in Anthony’s terms?",
+      "o": [
+        "The method is not consistent with the approach.",
+        "The approach has no suitable techniques to carry it out.",
+        "The approach is not consistent with the method.",
+        "The technique is not consistent with the method."
+      ],
+      "a": 3,
+      "x": "Quy định “không dùng L1” là method; hành động dịch từ là technique.",
+      "ref": "CB 15; W 5"
+    },
+    {
+      "id": "1-81",
+      "ch": 1,
+      "s": 1,
+      "q": "Which sequence shows the four dimensions of Mackey’s model?",
+      "o": [
+        "Presentation – practice – repetition – feedback",
+        "Selection – gradation – presentation – repetition",
+        "Selection – presentation – practice – free production",
+        "Approach – gradation – presentation – technique"
+      ],
+      "a": 1,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-82",
+      "ch": 1,
+      "s": 1,
+      "q": "A course writer decides that numbers will be taught before dates. Which dimension of Mackey’s model does this decision illustrate?",
+      "o": ["Presentation", "Gradation", "Repetition", "Selection"],
+      "a": 1,
+      "x": "Quyết định mục nào học trước, mục nào học sau là gradation. Selection chỉ là chọn có dạy hay không.",
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-83",
+      "ch": 1,
+      "s": 1,
+      "q": "Despite the title of his book, Mackey was primarily concerned with ____.",
+      "o": [
+        "the analysis of textbooks and how they are organized",
+        "the analysis of beliefs about how languages are learned",
+        "the comparison of approaches used in different countries",
+        "the observation of teachers and learners in real classrooms"
+      ],
+      "a": 0,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-84",
+      "ch": 1,
+      "s": 1,
+      "q": "Why can Mackey’s model not serve as a basis for a comprehensive analysis of approaches and methods?",
+      "o": [
+        "It describes too many approaches in too much detail.",
+        "It leaves out technique and most textbook principles.",
+        "It leaves out approach and most real classroom behavior.",
+        "It was written before textbooks were widely used."
+      ],
+      "a": 2,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-85",
+      "ch": 1,
+      "s": 1,
+      "q": "In Anthony’s terms, which areas did Richards and Rodgers believe needed further clarification?",
+      "o": [
+        "Approach and Method",
+        "Method and Technique",
+        "Approach and Technique",
+        "Method and Procedure"
+      ],
+      "a": 1,
+      "ref": "CB 16; W 6"
+    },
+    {
+      "id": "1-87",
+      "ch": 1,
+      "s": 1,
+      "q": "Why did Richards and Rodgers prefer “Procedure” to Anthony’s “Technique”?",
+      "o": [
+        "It covers more of what happens in implementation.",
+        "It refers to beliefs as well as to classroom action.",
+        "It limits implementation to activities and their order.",
+        "It includes the objectives and content of a method."
+      ],
+      "a": 0,
+      "x": "Procedure rộng hơn: ngoài hoạt động và trình tự còn có interaction patterns, feedback, assessment, aids and resources.",
+      "ref": "CB 16–17; W 6, 8"
+    },
+    {
+      "id": "1-89",
+      "ch": 1,
+      "s": 1,
+      "q": "How does the term “method” differ in the two models?",
+      "o": [
+        "It is the lowest level for Anthony and the highest level for Richards and Rodgers.",
+        "It is the highest level for Anthony and the lowest level for Richards and Rodgers.",
+        "It is the whole system for Anthony and the middle level for Richards and Rodgers.",
+        "It is the middle level for Anthony and the whole system for Richards and Rodgers."
+      ],
+      "a": 3,
+      "ref": "CB 16; W 7"
+    },
+    {
+      "id": "1-193",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "Its levels are arranged so that a technique carries out a method.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 0,
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-194",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It pays most attention to the way textbooks are organized.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 1,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-195",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It specifies the roles of learners, teachers and instructional materials.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 2,
+      "ref": "CB 16; W 6"
+    },
+    {
+      "id": "1-196",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It analyzes a method through selection, gradation, presentation and repetition.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 1,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-197",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It is praised for being simple and comprehensive but says nothing about roles.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 0,
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-198",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It does not include any level for beliefs about language and learning.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 1,
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-199",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It uses “method” as an umbrella term for all of its levels.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 2,
+      "ref": "CB 16; W 7"
+    },
+    {
+      "id": "1-200",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "Its lowest level is described as implementational.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 0,
+      "ref": "CB 15; W 4"
+    },
+    {
+      "id": "1-201",
+      "ch": 1,
+      "s": 5,
+      "i": "Decide which model each statement describes.",
+      "q": "It revised an earlier proposal and gave the implementation phase a broader name.",
+      "o": ["Anthony’s model", "Mackey’s model", "Richards and Rodgers’ framework"],
+      "a": 2,
+      "ref": "CB 16; W 6"
+    },
+    {
+      "id": "1-290",
+      "ch": 1,
+      "s": 6,
+      "q": "What is the name of the level that Anthony describes as axiomatic? ____",
+      "a": ["approach"],
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-291",
+      "ch": 1,
+      "s": 6,
+      "q": "Besides the roles of teachers and learners, the role of what else is left undescribed in Anthony’s model? ____",
+      "a": ["instructional materials", "materials"],
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-292",
+      "ch": 1,
+      "s": 6,
+      "q": "Anthony’s model does not show how an approach may be realized at the next level down. Which level is this? ____",
+      "a": ["method"],
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-293",
+      "ch": 1,
+      "s": 6,
+      "q": "What kind of teaching material did Mackey mainly analyze? ____",
+      "a": ["textbooks", "coursebooks"],
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-295",
+      "ch": 1,
+      "s": 6,
+      "q": "Which term replaced Anthony’s “Technique” in Richards and Rodgers’ framework? ____",
+      "a": ["Procedure"],
+      "ref": "CB 16; W 6"
+    },
+    {
+      "id": "1-328",
+      "ch": 1,
+      "s": 3,
+      "q": "Sweet, Jespersen and Palmer elaborated ____ but left many practical details to others.",
+      "a": ["principles"],
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-329",
+      "ch": 1,
+      "s": 3,
+      "q": "Models of method try to clarify the difference between a philosophy of teaching and a set of derived ____.",
+      "a": ["procedures"],
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-330",
+      "ch": 1,
+      "s": 3,
+      "q": "In Anthony’s model, an approach is a set of ____ about the nature of language teaching and learning.",
+      "a": ["(correlative) assumptions", "beliefs"],
+      "alt": ["assumptions", "correlative assumptions"],
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-331",
+      "ch": 1,
+      "s": 3,
+      "q": "A method is an ____ for the orderly presentation of language material.",
+      "a": ["overall plan"],
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-332",
+      "ch": 1,
+      "s": 3,
+      "q": "Within one approach, there can be ____ methods.",
+      "a": ["many", "several", "different", "various"],
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-333",
+      "ch": 1,
+      "s": 3,
+      "q": "The level of Method is where theory is put into ____.",
+      "a": ["practice"],
+      "ref": "CB 15; W 3"
+    },
+    {
+      "id": "1-334",
+      "ch": 1,
+      "s": 3,
+      "q": "A technique is a trick, stratagem or contrivance used to accomplish an ____.",
+      "a": ["immediate objective", "immediate aim"],
+      "ref": "CB 15; W 4"
+    },
+    {
+      "id": "1-335",
+      "ch": 1,
+      "s": 3,
+      "q": "Anthony’s Technique corresponds to the level of ____ in Richards and Rodgers’ framework.",
+      "a": ["Procedure"],
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-336",
+      "ch": 1,
+      "s": 3,
+      "q": "Anthony’s model shows different degrees of abstraction and ____ in language teaching proposals.",
+      "a": ["specificity"],
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-337",
+      "ch": 1,
+      "s": 3,
+      "q": "Anthony does not explain how method and ____ are related.",
+      "a": ["technique"],
+      "ref": "CB 16; W 4"
+    },
+    {
+      "id": "1-338",
+      "ch": 1,
+      "s": 3,
+      "q": "Mackey’s four dimensions are selection, gradation, presentation and ____.",
+      "a": ["repetition"],
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-339",
+      "ch": 1,
+      "s": 3,
+      "q": "Mackey’s model cannot serve as a basis for ____ of approaches or methods.",
+      "a": ["comprehensive analysis", "a comprehensive analysis"],
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-390",
+      "ch": 1,
+      "s": 3,
+      "i": "Three models of method",
+      "q": "Anthony proposed three levels: approach, method and ____. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
+      "p": 1,
+      "a": ["technique"],
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-391",
+      "ch": 1,
+      "s": 3,
+      "i": "Three models of method",
+      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ____, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
+      "p": 1,
+      "a": ["hierarchical"],
+      "ref": "CB 15; W 2"
+    },
+    {
+      "id": "1-392",
+      "ch": 1,
+      "s": 3,
+      "i": "Three models of method",
+      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ____ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
+      "p": 1,
+      "a": ["textbooks", "coursebooks"],
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-393",
+      "ch": 1,
+      "s": 3,
+      "i": "Three models of method",
+      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ____. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ___, where objectives, content and roles are specified.",
+      "p": 1,
+      "a": ["approach"],
+      "ref": "CB 16; W 5"
+    },
+    {
+      "id": "1-394",
+      "ch": 1,
+      "s": 3,
+      "i": "Three models of method",
+      "q": "Anthony proposed three levels: approach, method and ___. The arrangement is ___, because each lower level has to agree with the one above it. Mackey’s model is narrower. It is mainly concerned with the analysis of ___ and does not address the level of ___. Richards and Rodgers kept the idea of beliefs but opened up the middle of the model. They introduced the level of ____, where objectives, content and roles are specified.",
+      "p": 1,
+      "a": ["design"],
+      "ref": "CB 16; W 6"
     }
   ]
 }
