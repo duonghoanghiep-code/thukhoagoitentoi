@@ -30,7 +30,7 @@ type Entry = { page: string; text: string } | { page: string; no: string; rows: 
 
 /**
  * weapon.txt: `# chương`, rồi từng cặp dòng `@trang | số các câu dùng đoạn này` và đoạn trích,
- * hoặc `[bảng:dòng]`. Trang ghi `CB` là của coursebook, `SG` là Official Study Guide.
+ * hoặc `[bảng:dòng]`. Trang ghi `CB` là của coursebook, `SG` là Official Study Guide, tên khác là nguồn trên mạng (diễn đạt lại).
  */
 const byQuestion = new Map<string, Entry[]>();
 let chapter = '';
@@ -40,7 +40,7 @@ for (const line of raw.split('\n')) {
   else if (line.startsWith('@')) {
     const [page, ids] = line.slice(1).split('|');
     const p = page.trim();
-    head = { page: /^(CB|SG)/.test(p) ? p : `W ${p}`, ids: ids.trim().split(/\s+/) };
+    head = { page: /^\D/.test(p) ? p : `W ${p}`, ids: ids.trim().split(/\s+/) };
   } else if (line && head) {
     const ref = /^\[(\d+):([\d,-]+)\]$/.exec(line);
     for (const n of head.ids) {
