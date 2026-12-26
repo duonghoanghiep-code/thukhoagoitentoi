@@ -156,6 +156,10 @@ for q in questions:
     if "\\" in json.dumps(q, ensure_ascii=False).replace('\\"', ""):
         problems.append(f"{q['id']}: còn dấu \\")
 
+for q in questions:
+    if q["id"] == "1-16":
+        q["x"] = "Method bao trùm cả ba tầng; tầng giữa là Design."
+
 OUT.write_text(
     json.dumps(
         {"chapters": [{"n": i, "title": t} for i, t in enumerate(TITLES, 1)], "questions": [q for q in questions if q["id"] not in OUTSIDE], "retired": [q for q in questions if q["id"] in OUTSIDE]},
