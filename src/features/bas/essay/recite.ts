@@ -145,7 +145,7 @@ export function redoLast(s: Recite): Recite {
 
 /* ---------- Lưu ---------- */
 
-const key = (e: Doc) => e.key ?? `bas2:recite:${e.n}`;
+const key = (e: Doc) => e.key ?? `bas2:recite:v2:${e.n}`;
 
 export function getRecite(e: Doc): Recite {
   const s = read<Recite | null>(key(e), null);
