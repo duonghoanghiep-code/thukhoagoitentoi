@@ -13,7 +13,7 @@ const PracticeSession = lazy(() =>
 const MockSession = lazy(() =>
   import('@/features/bas/MockSession').then((m) => ({ default: m.MockSession })),
 );
-const BasCourse = lazy(() => bas().then((m) => ({ default: m.Course })));
+const BasCourse = lazy(() => bas().then((m) => m.ready.then(() => ({ default: m.Course }))));
 const EssayPage = lazy(() => bas().then((m) => ({ default: m.EssayPage })));
 
 const elt1 = () => import('@/pages/elt1');

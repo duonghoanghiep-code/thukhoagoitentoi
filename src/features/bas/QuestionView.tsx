@@ -12,7 +12,7 @@ import {
 import { playTyping } from './sound';
 import { useCourse } from './course';
 import type { Table } from './weapon';
-import { Check, Cross, Dial, Rich, Segmented } from './ui';
+import { Check, Cross, Dial, Rich, Seal, Segmented } from './ui';
 
 export type ViewProps<Q extends Question = Question> = {
   q: Q;
@@ -57,10 +57,12 @@ function Verdict({ value }: { value: number }) {
 }
 
 function Prompt({
+  q,
   children,
   compact,
   verdict,
 }: {
+  q: Question;
   children: React.ReactNode;
   compact?: boolean;
   /** Điểm 0..1, chỉ có sau khi đã chấm. */
@@ -74,6 +76,7 @@ function Prompt({
           : 'text-[21px] leading-[1.5] text-pretty sm:text-[25px]'
       }
     >
+      {q.gv && <Seal className="mr-[0.65em] ml-[0.2em] align-[0.12em]" />}
       {children}
       {verdict !== undefined && <Verdict value={verdict} />}
     </div>
@@ -83,9 +86,14 @@ function Prompt({
 function ChoiceView({ q, value, onChange, shown, mark, compact }: ViewProps<Choice>) {
   return (
     <>
-      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
+      <Prompt q={q} compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
+      {q.t && (
+        <div className="mt-6 max-w-lg">
+          <QuoteTable table={q.t} />
+        </div>
+      )}
       <div
         role="radiogroup"
         aria-label="ABCDEFGH"
@@ -143,7 +151,7 @@ function ChoiceView({ q, value, onChange, shown, mark, compact }: ViewProps<Choi
 function TrueFalseView({ q, value, onChange, shown, mark, compact }: ViewProps<TrueFalse>) {
   return (
     <>
-      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
+      <Prompt q={q} compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
       <div
@@ -216,7 +224,7 @@ function GapView({
 
   return (
     <>
-      <Prompt compact={compact || !!q.p} verdict={shown ? score(q, value, mark) : undefined}>
+      <Prompt q={q} compact={compact || !!q.p} verdict={shown ? score(q, value, mark) : undefined}>
         <span className={compact ? 'leading-[2.1]' : 'leading-[1.9]'}>
           <Rich text={before} />
           <span className="whitespace-nowrap">
@@ -331,7 +339,7 @@ function ShortView({
 
   return (
     <>
-      <Prompt compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
+      <Prompt q={q} compact={compact} verdict={shown ? score(q, value, mark) : undefined}>
         <Rich text={q.q} />
       </Prompt>
       {!result ? (
@@ -386,7 +394,7 @@ function ShortView({
   );
 }
 
-function QuoteTable({ table, page }: { table: Table; page: string }) {
+function QuoteTable({ table, page }: { table: Table; page?: string }) {
   // cột đầu là nhãn của dòng, trừ bảng hai danh sách ngang hàng
   const labelled = table.head[0] === '' || !/^(Myth|Federal|The UK sells)/.test(table.head[0]);
   return (
@@ -435,9 +443,11 @@ function QuoteTable({ table, page }: { table: Table; page: string }) {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-[#ecd9b4] px-4 py-1.5 text-right text-[13px] text-bronze">
-        {page}
-      </figcaption>
+      {page && (
+        <figcaption className="border-t border-[#ecd9b4] px-4 py-1.5 text-right text-[13px] text-bronze">
+          {page}
+        </figcaption>
+      )}
     </figure>
   );
 }

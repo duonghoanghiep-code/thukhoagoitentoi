@@ -1,4 +1,5 @@
 import data from '@/content/bas/part1.json';
+import type { Table } from './weapon';
 
 /** 1 trắc nghiệm, 2 đúng sai, 3 điền từ, 4 trả lời 1-2 câu, 5 nối và phân loại, 6 trả lời bằng cụm từ. */
 export type SectionNo = 1 | 2 | 3 | 4 | 5 | 6;
@@ -8,6 +9,10 @@ type Base = { id: string; ch: number; q: string; x?: string; ref?: string } & {
   i?: string;
   /** Các ý cần xem cùng câu hỏi. */
   c?: string[];
+  /** Bảng số liệu của câu hỏi. */
+  t?: Table;
+  /** Câu có chấm tròn hổ phách. */
+  gv?: 1;
   /** Chỗ trống nằm trong một đoạn văn dài. */
   p?: 1;
 };

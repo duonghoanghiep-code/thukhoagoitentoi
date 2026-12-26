@@ -29,9 +29,9 @@ Elizabeth's Scottish relative, King James VI of Scotland, now also became King J
 1642–1651, the **English Civil War**. Charles I tried to rule without listening to Parliament. He lost the war and his head. Oliver Cromwell, a Puritan, then ruled as a dictator.
 @23 | 15 117 195
 1688, the **Glorious Revolution**. James II was Catholic and unpopular. He was quickly removed. His Protestant daughter Mary and her husband William of Orange took the throne by invitation of Parliament. … The result: from 1688 on, the monarch rules only because Parliament agrees.
-@24 | 10 16 17 116 118 119 121 196 197
+@24 | 10 16 17 116 118 119 121 196 197 g4 g9
 1707: **Great Britain**. The Treaty of Union (made law by the Acts of Union) joined the English and Scottish Parliaments. It created the single Kingdom of Great Britain and put political power in London. Scotland kept its own legal system and its own church.
-@24 | 18 120 121 198
+@24 | 18 120 121 198 g4
 1800: **the United Kingdom**. The Acts of Union 1800 merged the Kingdom of Great Britain with the Kingdom of Ireland. The new state, from 1 January 1801, was called the United Kingdom of Great Britain and Ireland.
 @24 | 19
 1536–1543: England + Wales. … 1707: Great Britain. The Treaty of Union (made law by the Acts of Union) joined the English and Scottish Parliaments. … 1800: the United Kingdom. The Acts of Union 1800 merged the Kingdom of Great Britain with the Kingdom of Ireland.
@@ -45,7 +45,7 @@ A distant German cousin became George I. According to the Coursebook, he could n
 The era is named after Queen Victoria. She became queen on 20 June 1837, at the age of 18, and died on 22 January 1901. It lasted almost 64 years.
 @26 | 23 24
 It was a time of flourishing development in many fields.
-@27 | 24 127 201
+@27 | 24 127 201 g5
 **The largest empire in the world.** The Coursebook says that Victoria ruled over 40% of the globe and a quarter of the world's people.
 @27 | 24 124 202
 **Industrial wealth.** Britain was "the workshop of the world", with railways, factories, coal and steel. The country became rich. **Urbanization.** For the first time, most people lived in towns and cities.
@@ -127,7 +127,7 @@ In 1803 Jefferson bought the **Louisiana Territory** from France. It almost doub
 The immediate question was not "Should we end slavery everywhere?" It was: should slavery be legal in the new western territories? Every new state could change the balance in Congress.
 @44 | 62 63 223
 [12:1-4]
-@45 | 58 59 153 154 155 224 225
+@45 | 58 59 153 154 155 224 225 g8
 In 1860 **Abraham Lincoln**, an opponent of slavery, was elected president. Eleven southern states then left the Union. They called themselves the **Confederate States of America**. To leave a country in this way is called **secession** (ly khai).
 @45 | 60 155
 The war lasted from 1861 to 1865. … The South surrendered in 1865. A few days later Lincoln was assassinated.
@@ -135,7 +135,7 @@ The war lasted from 1861 to 1865. … The South surrendered in 1865. A few days 
 The war settled two questions that had troubled Americans since 1776: 1. It ended slavery. 2. It decided that the United States is not a collection of semi-independent states but an indivisible whole.
 @46 | 57 152 222
 The major debate was about slavery, and especially whether slavery should be allowed to spread into the new western territories.
-@46 | 58 62 153 223 224
+@46 | 58 62 153 223 224 g8
 **Union** = North = stay together. **Confederacy** (Confederate States of America) = South = the secessionist side.
 @46 | 65 158
 Huge companies joined together into **trusts** (tổ hợp độc quyền) to control whole industries and fix prices. The government answered with the Interstate Commerce Commission (1887) and the **Sherman Antitrust Act** (1890).
@@ -159,7 +159,7 @@ A **Red Scare** (nỗi sợ Cộng sản) is a time of public fear about communi
 In 1917 communists took power in the Russian Revolution, and Americans were afraid that it could happen at home. Then in 1919 a series of terrorist bombings hit the US. Attorney General A. Mitchell Palmer ordered raids on political meetings. Several hundred foreign-born radicals were deported, and most of them were innocent of any crime.
 @52 | 73 167
 World War I had just ended. People were tired of sadness and wanted to live. The economy grew fast. Radios, home machines and cheap cars changed daily life.
-@52 | 74 75 234
+@52 | 74 75 234 g3
 The spirit of the time was novelty: a feeling that everything was new, modern and exciting, and that the old rules were gone. The music was **jazz**.
 @52 | 77 235
 **Prohibition** (from 1920) made it illegal to sell alcohol. So people drank in secret bars called speakeasies, and gangsters became rich.
@@ -173,15 +173,15 @@ The party ended with the **Wall Street Crash** of October 1929.
 **Overproduction.** Factories and farms made more than people could buy. **Too much protection.** High tariffs (thuế nhập khẩu, taxes on imported goods) protected American companies but hurt foreign trade.
 @55 | 80 173 238
 In 1932 Americans elected **Franklin D. Roosevelt** (FDR). He promised "a **New Deal**". It was a series of programs, laws and regulations between 1933 and 1939 to fight the Depression.
-@56 | 78 81 239
+@56 | 78 81 239 g7
 [13:1-3]
 @56 | 82 172
 Before it, the rule was laissez-faire. FDR was the first president to intervene substantially in the economy. After him, Americans expected the government to help in a crisis.
-@56 | 171
+@56 | 171 g7
 The New Deal did not end the Depression. It helped, but full recovery came only with the military production for World War II.
 @57 | 83 175 241 243
 The war lasted from 1939 to 1945. Two groups fought: the **Allies** (Britain, the Soviet Union, the US, China, France and others) and the **Axis** (Germany, Italy and Japan).
-@57 | 84 162 174 240
+@57 | 84 162 174 240 g6
 The US was neutral again at first. Then, on December 7, 1941, Japan attacked the naval base at **Pearl Harbor** in Hawaii. The next day the US declared war on Japan. Germany and Italy then declared war on the US.
 @58 | 85 86 242
 August 6 and 9, 1945: on the order of President Harry Truman, the US dropped atomic bombs on **Hiroshima and Nagasaki**. According to the Coursebook, nearly 200,000 civilians were killed. Japan surrendered. People still argue about this decision. Supporters say that an invasion of Japan would have killed even more people.
@@ -189,7 +189,7 @@ August 6 and 9, 1945: on the order of President Harry Truman, the US dropped ato
 [14:1-2]
 @58 | 87 88 176 177 244 245
 Bretton Woods = banks. Dumbarton Oaks = the UN.
-@58, 59 | 89 175 178 179 246
+@58, 59 | 89 175 178 179 246 g10
 **The Cold War** (Chiến tranh Lạnh) was the long rivalry between the United States and the Soviet Union and their allies. It was political, economic, military and ideological: capitalism and liberal democracy against communism. It is called "cold" because the two superpowers never fought each other directly.
 @59 | 90
 [15:1]
@@ -251,10 +251,24 @@ The stock market crashed, triggering a **worldwide depression**.
 A month earlier the United States had allied with Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal, and the United Kingdom to form the **North Atlantic Treaty Organization** (NATO).
 @CB 30 | 94
 Soviet Premier Nikita Khrushchev ultimately agreed to remove the missiles, in return for an American promise not to invade Cuba.
+@112, 113 | g1
+The **Industrial Revolution** (from the late 18th century). Coal, steel, iron, steam power and new machines came together. Factories, railways and big industrial towns appeared.
+@27 | g1
+**Urbanization.** For the first time, most people lived in towns and cities.
+@45, 46 | g2
+The war settled two questions that had troubled Americans since 1776: 1. It ended **slavery**. 2. It decided that the United States is not a collection of semi-independent states but an **indivisible whole**.
+@53 | g3
+What is often said about the spirit of the **Roaring Twenties**? It was a spirit of novelty, fun and modernity. People broke with tradition and enjoyed jazz, dancing, cars, radio and movies.
+@27 | g5
+**Industrial wealth.** Britain was "the workshop of the world", with railways, factories, coal and steel. The country became rich.
+@24 | g9
+[9:2,3]
+@59 | g10
+[15:1-9]
 # 4
 @86 | 1 143
 [25:1]
-@86 | 2 144 5
+@86 | 2 144 5 g6
 [25:2]
 @86 | 3 86 87 145
 [25:3]
@@ -268,7 +282,7 @@ Soviet Premier Nikita Khrushchev ultimately agreed to remove the missiles, in re
 [25:7]
 @86, 87 | 13 149 150 151
 **Legislative** (lập pháp): makes the laws. **Executive** (hành pháp): carries out the laws. **Judicial** (tư pháp): interprets the laws and judges.
-@87 | 2 85
+@87 | 2 85 g6
 Britain is a constitutional monarchy and a parliamentary democracy at the same time. The first name tells you about the head of state. The second tells you who really has power.
 @87 | 1 6 82 153
 Does Britain have a constitution? Yes. But you cannot buy it in a bookshop. There is no single written document that is the highest law.
@@ -276,7 +290,7 @@ Does Britain have a constitution? Yes. But you cannot buy it in a bookshop. Ther
 Some are written in laws passed by Parliament; some come from court judgments, which were spoken and then written down; some have never been written down at all. These are called **conventions** (tập quán, thông lệ).
 @87 | 83
 "The UK has an unwritten constitution" is a True/False item, and the expected answer is TRUE. But "unwritten" is not exact, because many parts are written. The better word is **uncodified** (bất thành văn, không được pháp điển hóa): not collected in one document.
-@88 | 9 10 11 86 89 90 148
+@88 | 9 10 11 86 89 90 148 g4
 In the US, a member of the government cannot sit in Congress. In the UK it is the opposite: the Prime Minister and almost all ministers must be members of Parliament. The people who propose the laws also vote on them. The writer Walter Bagehot called this a **"fusion of powers"**.
 @88 | 12 14 91
 [26:1-2]
@@ -306,7 +320,7 @@ The PM seems modest ("first among equals", primus inter pares) but is very power
 When the PM moves ministers from one job to another, this is called a **cabinet reshuffle**, like shuffling a pack of cards.
 @90 | 23 97
 The reports of the meetings never say who said what. That way, the Cabinet always looks united.
-@90 | 24
+@90 | 24 g2
 Parliament works in the Palace of Westminster in London. It makes laws (legislation), checks the government (scrutiny), allows the government to raise and spend money, and debates current issues.
 @90 | 43 79 98
 British voters do not elect the PM directly. They elect MPs, and the leader of the winning party becomes PM.
@@ -322,7 +336,7 @@ Britain normally has **single-party government**: all ministers belong to one pa
 [28:7]
 @91 | 27
 Its supporters say that the Commons is too busy to read every bill carefully, while the Lords have time and experience. They also say that the Lords are a check on a government that controls the Commons and could become dictatorial.
-@91 | 28
+@91 | 28 g3
 Its critics say that in a democracy nobody should make laws without being elected.
 @91 | 29 100 101 159
 [28:1,2,4]
@@ -334,7 +348,7 @@ Before the bill, the government often publishes a **Green Paper** (first ideas, 
 1. **First reading.** A formal announcement only. No debate. 2. **Second reading.** The House debates the general principles and, in most cases, votes. 3. **Committee stage.** A small group of MPs examines the details and votes on amendments. 4. **Report stage.** The whole House considers the amendments. 5. **Third reading.** The amended bill is debated as a whole.
 @94 | 17 34 93 105 106 163
 **To the other House.** The bill goes through the same stages there. **Royal Assent.** When both Houses agree, the monarch approves the bill. It is now an Act of Parliament.
-@94, 95 | 35 36 107 164
+@94, 95 | 35 36 107 164 g11
 Britain is described as having a **two-party system**. This does not mean that only two parties exist. It means that since 1945 one of the two big parties has normally controlled the government alone, and that the two parties together have held more than 90% of the seats in the House of Commons.
 @95 | 36 37
 **The Conservative Party** ("Tories"): right of centre, more private business, lower taxes, tradition. **The Labour Party:** left of centre, formed outside Parliament to protect the working class.
@@ -344,7 +358,7 @@ The second largest party has an official job. Its leader is the **Leader of the 
 The country is divided into 650 **constituencies** (khu vực bầu cử). Each constituency elects one MP. … The person with the most votes wins, even without a majority. This is called **first-past-the-post** (FPTP), a term from horse racing: only the first horse past the finishing post counts. All votes for the losers are ignored.
 @95 | 43 98 109
 The party with the most seats forms the government, and its leader becomes Prime Minister.
-@95 | 42 113 168 169
+@95 | 42 113 168 169 g7
 If no party has a majority of the seats, there is a **hung parliament** (quốc hội treo). Then two or more parties can form a **coalition** (chính phủ liên hiệp), or one party can govern as a minority.
 @96 | 40 111 112
 FPTP rewards parties whose voters live close together and punishes parties whose support is spread out. The number of seats does not match the number of votes.
@@ -414,7 +428,7 @@ The power to declare a law unconstitutional is called **judicial review** (quy�
 [31:1]
 @104 | 68
 [31:2]
-@104 | 64 70 131
+@104 | 64 70 131 g10
 [31:3]
 @105 | 66 70
 It is the system in which each branch of government can limit the power of the other branches, so that none becomes superior. For example, the president can veto a bill, but Congress can override the veto.
@@ -434,13 +448,13 @@ Election Day is every four years, on the first Tuesday after the first Monday in
 1. **Primaries and caucuses** (bầu cử sơ bộ và họp kín). Members of the same party compete. Voters in each state choose the person whom they like best.
 @107 | 76 140
 2. **National conventions.** Each party holds a big meeting in summer and officially names its candidate.
-@107 | 76 79 137 193
+@107 | 76 79 137 193 g1
 3. **General election.** All Americans vote in November. But, strictly speaking, they do not vote for the president. They vote for **electors** (đại cử tri). 4. **Electoral College** (Đại cử tri đoàn). There are 538 electors. A candidate needs 270 to win.
 @107 | 77 78
 In almost every state, the winner takes all the electors of that state (**winner-takes-all**). Maine and Nebraska are the exceptions.
 @107 | 138
 The number of electors of a state = its representatives + its two senators. A big state has many, a small state has at least three.
-@107 | 77 139
+@107 | 77 139 g1
 Because of this system, a candidate can win more votes in the whole country and still lose. This happened in 2000 and in 2016.
 @107 | 194
 It also explains why candidates spend most of their time in a few **swing states** (bang dao động), where both parties have a chance.
@@ -460,6 +474,26 @@ In the US, the three branches are independent, and nobody can hold power in more
 On the national level, the majority party in Congress has not always been the same as the party of the president.
 @CB 26 | 132
 A president should not be removed from office because Congress disagrees with his policies, but only if he has committed, in the words of the Constitution, "treason, bribery, or other high crimes and misdemeanors."
+@88 | g2
+[26:1-3]
+@108 | g3
+[33:5]
+@91 | g3
+[28:2]
+@86 | g4
+[25:5,6]
+@90 | g5
+Out of this habit grew an important tradition, **collective responsibility** (trách nhiệm tập thể). Every member of the government shares responsibility for every policy. A minister may disagree in private, but he may not criticize the policy in public. If he wants to do so, he must resign.
+@105 | g8
+What does **"checks and balances"** mean? Give an example. It is the system in which each branch of government can limit the power of the other branches, so that none becomes superior. For example, the president can veto a bill, but Congress can override the veto.
+@104 | g8
+[31:1-3]
+@86 | g9
+[25:3,4]
+@101 | g10
+The courts decide whether laws and actions of the president break the Constitution. The highest is the **Supreme Court** (Tòa án Tối cao). It is the only court that the Constitution itself requires.
+@105 | g11
+For over a century American politics has been a contest between the **Democratic Party** and the **Republican Party**. Third parties appear from time to time, but they are soon absorbed or they disappear.
 # 5
 @46 | 62
 Huge companies joined together into **trusts** (tổ hợp độc quyền) to control whole industries and fix prices. The government answered with the Interstate Commerce Commission (1887) and the **Sherman Antitrust Act** (1890).
@@ -491,7 +525,7 @@ Unemployed does not mean "not working". A person is unemployed only if he has no
 [35:6]
 @112 | 11 12 100 161
 Both the UK and the US have a **mixed economy** (nền kinh tế hỗn hợp): a private sector and a public sector live side by side, and the government plays an important role.
-@112 | 101
+@112 | 101 g4
 **Private sector** (khu vực tư nhân): businesses owned by individuals or shareholders. Their aim is profit.
 @112 | 13 162
 **Public sector** (khu vực công): industries and services run by the state, such as schools and the army.
@@ -505,17 +539,17 @@ The colonies sent cheap raw materials. Britain turned them into manufactured goo
 The **Luddites** broke the new machines, because the machines took their jobs.
 @113 | 17 104
 **Relative decline** (from the end of the 19th century). Germany and the US built more modern industries. Britain was still rich, but it was no longer number one. Relative decline means that the others grew faster.
-@113 | 18 19 105 106 164
+@113 | 18 19 105 106 164 g5
 After World War II the government took over many industries: energy, transport and communications. This is **nationalization** (quốc hữu hóa). The idea was that the most important things should belong to everybody.
 @114 | 20 107
 People spoke about the **"British disease"**: an expensive welfare system, powerful trade unions, a large public sector, falling productivity and weak exports.
 @114 | 21
 The worst moment was the **"Winter of Discontent"** (1978–1979). There were so many strikes that rubbish lay in the streets.
-@114 | 22 23 106 108 165 166 167
+@114 | 22 23 106 108 165 166 167 g7
 In 1979 Margaret Thatcher (Conservative) became Prime Minister. She believed that the state was the problem, not the answer. Her ideas are called **Thatcherism**: let market forces decide; **privatization** (tư nhân hóa): sell state companies to private shareholders; **deregulation** (bãi bỏ quy định): fewer rules for business; lower taxes and less spending on social security.
 @114 | 22 23 110 167
 Weaker trade unions: for example, a strike now needs a secret vote by the members; individual responsibility: people should help themselves.
-@114 | 25 13
+@114 | 25 13 g7
 Between 1980 and 1994 a large number of companies were privatized. Today the services that are left in government hands are mainly social ones: education, social welfare and health care.
 @114 | 24 29 109
 Business became more modern and the economy grew. But factories closed, many people lost their jobs, above all in the north of England, Scotland and Wales, and the gap between rich and poor became wider.
@@ -523,9 +557,9 @@ Business became more modern and the economy grew. But factories closed, many peo
 "From 1945 until 1980, the general trend in the UK was for the state to have less and less control over economic planning." This is FALSE. It had more and more control. The change of direction came in 1980.
 @115 | 22 167
 Thatcherism is the set of ideas and policies of Conservative Prime Minister Margaret Thatcher (1979–1990). It includes privatization of state-owned industries, free markets, deregulation, low taxes and weaker trade unions.
-@116 | 26 111
+@116 | 26 111 g2
 **Services** (almost 80%): banking, insurance, business services, tourism, education. They are the key driver of British growth.
-@116 | 28 111 169
+@116 | 28 111 169 g2
 **Industry** (about 20%). Manufacturing alone is only about 10%. It has declined for a long time.
 @116 | 27 113
 **Agriculture** (under 1%): small but very efficient. Less than 2% of the workers produce about 60% of the food that the country needs.
@@ -537,7 +571,7 @@ The financial district in London is called **the City of London** or simply **th
 It earns money from abroad through **invisible exports** (xuất khẩu vô hình): services such as banking and insurance. You cannot see them in a ship, but foreigners pay for them. This money helps to balance the trade deficit in goods.
 @117 | 33 34 117 118 172
 But dependence is dangerous. In the crisis of 2007–2010 the banks nearly collapsed. The Labour government had to save them with taxpayers' money. This is called a **bailout** (gói cứu trợ). The Royal Bank of Scotland and Northern Rock are two examples.
-@118 | 32
+@118 | 32 g9
 The finance sector, centred in the City of London, is a key driver of GDP growth. It earns large invisible exports that help to balance the UK's trade deficit in goods, and it makes London a global financial centre.
 @118 | 35 119 173 174
 The **Bank of England** is the country's central bank (its nickname is "the Old Lady of Threadneedle Street"). Since 1997 it has been independent of the government. Its main job is to control inflation by setting **interest rates**.
@@ -593,7 +627,7 @@ The US had rich natural resources, a large common market without internal tariff
 **War:** the demand of the Civil War and the World Wars pushed industry forward, and there was no fighting on American soil after 1865.
 @125, 126 | 58 135 186
 In The Wealth of Nations (1776) he wrote about the **"invisible hand"** (bàn tay vô hình). The baker does not bake bread because he loves you. He bakes it because he wants money. But to get your money he must make good bread at a fair price, because there is another baker across the street. So self-interest plus competition brings a good result for everybody, as if an invisible hand guided them.
-@126 | 60 187
+@126 | 60 187 g10
 The practical conclusion was **laissez-faire**: leave business alone.
 @126 | 59
 **Pollution:** a factory will not pay for clean air if nobody forces it to.
@@ -613,19 +647,19 @@ Even Adam Smith accepted some rules. So the US is not a purely capitalist countr
 [39:1-4]
 @127 | 69 193
 A **recession** (suy thoái) is a period of falling output and high unemployment. It is often defined as two quarters in a row in which GDP falls.
-@127 | 70 141 194
+@127 | 70 141 194 g6
 President Franklin D. Roosevelt answered with the **New Deal** (1933–1939). He was the first president to intervene substantially in the economy and to balance the public and the private sector.
 @128 | 71 195
 To prevent social and economic hardship, above all through the **Social Security Act** (1935).
-@129 | 72 142
+@129 | 72 142 g6
 [40:1-4]
 @129 | 72 142
 The two leaders moved in opposite directions, but each changed what people expect from the state.
-@129 | 57
+@129 | 57 g8
 **Services:** more than three quarters of GDP and of all jobs. Examples are finance, health care, education, IT, hotels and trade.
 @129 | 145
 **Manufacturing and industry:** about 20% of GDP. The strong areas are aircraft, cars, chemicals, machines and high technology.
-@129 | 73 143
+@129 | 73 143 g3
 **Agriculture, forestry and fisheries:** only about 1% of GDP and less than 1% of the workers. But the US is still the world's largest food producer and exporter (corn, soybeans, cotton), because its farms are big and use machines.
 @129 | 75 144
 Aircraft, computers, microchips and phones took their place. These new industries are highly automated, so they need fewer workers.
@@ -635,7 +669,7 @@ The old industrial area around the Great Lakes (Detroit, Pittsburgh, Ohio) is no
 **Wall Street** in New York is the financial centre. The New York Stock Exchange is there. "Wall Street" in the US = "the City" in the UK.
 @130 | 67 77 147 198
 **The Federal Reserve** ("the Fed"), founded in 1913, is the central bank. It has 12 regional banks. It sets interest rates, controls the money supply and tries to keep inflation low.
-@130 | 78
+@130 | 78 g1
 The top five partners in 2018 were **China, Canada, Mexico, Germany and Japan**.
 @130 | 148
 The US has had a trade deficit with the world every year since 1980: it buys more than it sells.
@@ -663,12 +697,22 @@ Has the American economy been a success? It uses four measures. 1. Income per pe
 The **Human Development Index** (HDI) therefore combines three things: life expectancy, education and income.
 @133 | 90
 Of the children who were born in the poorest fifth, 57% moved up, but only 4% reached the top fifth. So "from rags to riches" is possible, but very rare.
-@133 | 91
+@133 | 91 g8
 Both economies have moved from agriculture to industry and then to services. Since the 1970s traditional manufacturing has declined, while finance, technology and other services have become dominant.
 @133 | 112 168
 [41:2]
 @CB 85 | 128
 Majority of British workforce is employed in the **service sector**.
+@119 | g1
+The single biggest country for exports is the US. But if you count the EU as one partner, **the EU is the largest**: 42% of UK exports and 48% of UK imports in 2022.
+@112 | g4 g10
+The American state traditionally does less, and Americans are more suspicious of it.
+@133 | g4
+[41:1]
+@112 | g5
+The British state does more (for example, the National Health Service).
+@116 | g9
+Look at how manufacturing fell. In 1938 Britain made 22% of the world's exports of manufactured goods. In 1989 it was only 6.5%.
 # 6
 @59 | 54
 Republican Senator Joseph McCarthy said that the State Department and the army were full of communists. He had little proof, but many people lost their jobs.
@@ -676,7 +720,7 @@ Republican Senator Joseph McCarthy said that the State Department and the army w
 [16:1,4]
 @99 | 138
 In the US there is no single national curriculum, because schools belong to the states.
-@135 | 1 82 140
+@135 | 1 82 140 g1 g8
 **Educationalization** (giáo dục hóa các vấn đề xã hội). It is the general trend of thinking that education is the main place to solve larger social problems.
 @135 | 2 82
 Young people drive too fast? Teach road safety at school. Children are too fat? Teach healthy eating at school. Teenagers get pregnant? Teach sex education at school. The country is poor? Improve the schools.
@@ -684,7 +728,7 @@ Young people drive too fast? Teach road safety at school. Children are too fat? 
 **The dark side.** Schools were not built mainly to free people. They were built for social control, discipline and standardization. Children learned to sit still, obey and write between the lines.
 @135, 136 | 4 84
 **The bright side.** Once you teach people to read and think, you cannot control what they think about. Education always has an emancipating effect (giải phóng), even when nobody planned it.
-@136 | 85
+@136 | 85 g9
 Labaree says that American schools try to do three things at the same time, and that these goals fight against each other.
 @136, 137 | 5 11 86 142 145
 **Democratic equality** (bình đẳng dân chủ): the citizen is speaking. "We vote together, so we all depend on each other. If my neighbour is ignorant, he will vote for a fool, and I will suffer too." So schools must prepare all children equally to be good citizens. Education is a **public good** (lợi ích công).
@@ -714,11 +758,11 @@ In Britain a **"public school"** is an expensive private school, such as Eton. A
 Then the Industrial Revolution needed workers who could read and count, and the state had to act.
 @139 | 15 17 92
 [44:2]
-@139 | 92 149
+@139 | 92 149 g5
 [44:6]
-@139 | 93
+@139 | 93 g2
 By 1920 only 9.2% of 13-year-olds in England and Wales got a free place in a secondary school. A clever poor child could win a scholarship, but most left school early.
-@139 | 80 94
+@139 | 80 94 g2
 State education became free and compulsory up to the age of 15.
 @139 | 19
 It was divided into three stages: **primary** (5–11), **secondary** (11–15) and **further** training after school.
@@ -726,7 +770,7 @@ It was divided into three stages: **primary** (5–11), **secondary** (11–15) 
 It created a decentralized system. The Ministry of Education wrote the general policy, but **Local Education Authorities** (LEAs) decided which types of schools to use in their areas.
 @139 | 95
 There were two types of state school: county schools (run by the LEA) and voluntary schools (started by churches, now partly paid by the LEA).
-@139 | 18 80 148
+@139 | 18 80 148 g5
 Its intention was to provide **universal and free** state primary and secondary education and to give working-class children a better chance.
 @140 | 21 97 98 150
 At the age of 11 every child took the **eleven-plus examination**. It tested English, maths and general knowledge. The result sent the child to one of three kinds of schools.
@@ -776,7 +820,7 @@ But in the South it was illegal to teach slaves to read.
 The **Morrill Act** (1862) was revolutionary. The federal government gave every state large areas of land to pay for colleges. These **land-grant colleges** taught agriculture and engineering, and they opened higher education to the working class.
 @145 | 43 44 113 161
 Schools had to turn their children into Americans: teach them English, democracy and work skills, and keep them out of factories and gangs. This is **assimilation** (đồng hóa). So states passed compulsory attendance laws.
-@145 | 46 80 114 163
+@145 | 46 80 114 163 g3
 In 1896 the Supreme Court made segregation legal in **Plessy v. Ferguson**. Homer Plessy had refused to sit in the "Jim Crow" car of a train. The Court answered, by 7 votes to 1, that "separate but equal" facilities did not break the Constitution.
 @146 | 49 115 116 165
 In the old classroom the teacher talked, and the pupils learned the book by heart. At the end of the 19th century, the philosopher **John Dewey** and others said that this was wrong. A child is not an empty bottle to be filled.
@@ -792,7 +836,7 @@ Not everybody liked it. Some immigrant parents were angry. They said that music 
 **Sputnik** (1957). The Soviet Union put the first satellite into space. Americans were shocked: "Are their schools better than ours?" The answer was the National Defense Education Act (1958): a lot of federal money for science, maths and foreign languages.
 @148 | 56 121 122
 On May 17, 1954 the Supreme Court decided unanimously that "separate educational facilities are inherently unequal". Even if two schools have the same books and buildings, the separation itself tells Black children that they are worth less.
-@148 | 55 57 80 120 170
+@148 | 55 57 80 120 170 g3
 It struck down the principle of "separate but equal" from Plessy v. Ferguson (1896). It made segregation in public schools unconstitutional and forced school districts to plan for racial balance. It gave a great push to the Civil Rights Movement.
 @149 | 169
 "The Supreme Court's Brown v. Board of Education decision struck down the principle of ______ education facilities for the races in 1954." The answer is **separate but equal** (or separate-but-equal).
@@ -814,7 +858,7 @@ If a man has been in chains for years, you cannot simply take off the chains, pu
 In the **Bakke case** (1978) the Supreme Court said that universities may not use fixed quotas (chỉ tiêu cố định), but race could still be one factor.
 @153 | 127
 Affirmative action is not the same as equal treatment. Equal treatment gives everybody the same thing. Affirmative action gives more help to groups that start behind.
-@153 | 67 130 131 176
+@153 | 67 130 131 176 g4
 Their pupils did worse in maths, science and reading than pupils in many other developed countries. Poor and minority children were far behind. President **George W. Bush** answered with the **No Child Left Behind Act** (NCLB). Congress passed it in 2001, and he signed it in January 2002.
 @153 | 50 68 134 177
 **National and state standards** in the core subjects. **Standardized tests** (bài thi chuẩn hóa) every year, for pupils and also for teachers.
@@ -864,3 +908,23 @@ In the North and Midwest, immigrant groups began to establish **parochial** (pri
 **Coeducational higher education** (colleges open to both men and women) became the norm there during the Civil War, when fee-paying women were necessary to replace men who joined the Union armies.
 @CB 126 | 54
 In the 1950s, state after state required teachers to sign **"loyalty oaths"** to the US, and Senator Joseph McCarthy (among others) attacked the universities as hotbeds of communism.
+@135, 136 | g1
+The bright side. Once you teach people to read and think, you cannot control what they think about. Education always has an **emancipating effect** (giải phóng), even when nobody planned it.
+@CB 115 | g2
+It was hoped that such equality of opportunity would expand the educational market, lead to a **better-educated society**, encourage more working-class children to enter university and achieve greater social mobility.
+@153 | g4
+National and state **standards** in the core subjects.
+@141 | g6
+Labour wanted **comprehensive schools** (trường phổ thông hỗn hợp, không tuyển chọn): one kind of school for all children of all abilities. The Conservatives defended selection and choice. Nobody won completely. Today most state schools are comprehensive, but about 160 grammar schools still exist in England.
+@154 | g7
+The aim was good, but the tool was narrow. Teachers began to **"teach to the test"**. Art, music and sport lost time.
+@153 | g7
+**Standardized tests** (bài thi chuẩn hóa) every year, for pupils and also for teachers.
+@135 | g8
+Young people drive too fast? Teach road safety at school. Children are too fat? Teach healthy eating at school.
+@137 | g9
+[43:1-4]
+@SG | g10
+The documentary ‘Waiting for Superman’ suggests that public schools in the US are **failing** and that charter schools are a **better alternative** than traditional public schools.
+@156 | g10
+[46:1,3]

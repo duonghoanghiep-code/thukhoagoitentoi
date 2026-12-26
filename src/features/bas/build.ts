@@ -1,4 +1,4 @@
-import { questions, sections, type Question } from './bank';
+import { sections, type Question } from './bank';
 import { pick, shuffle } from './course';
 
 /**
@@ -22,7 +22,7 @@ function layout(): number[][] {
   }
 }
 
-export function drawPaper(used: ReadonlySet<string>): Question[] {
+export function drawPaper(questions: Question[], used: ReadonlySet<string>): Question[] {
   const taken = new Set<string>();
   return layout().flatMap((row, i) =>
     row.map((ch) =>

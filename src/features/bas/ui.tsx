@@ -172,3 +172,14 @@ export function Tool({
     </button>
   );
 }
+
+/** Chấm tròn hổ phách: câu do giáo viên cung cấp. */
+export function Seal({ className = '' }: { className?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label="Câu của giáo viên"
+      className={`inline-block size-[0.55em] shrink-0 rounded-full bg-gold shadow-[0_0_0_0.2em_var(--color-gold-soft)] ${className}`}
+    />
+  );
+}

@@ -6,6 +6,8 @@ import { CourseContext } from '@/features/bas/course';
 export { BasPage } from './BasPage';
 export { EssayPage } from '@/features/bas/essay/EssayPage';
 
+export { ready } from '@/features/bas/bas';
+
 export const Course = () => (
   <CourseContext.Provider value={bas}>
     <Outlet />

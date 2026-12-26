@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Arrow } from '@/components/Lines';
 import type { Question } from './bank';
 import { useCourse } from './course';
-import { Button, Segmented } from './ui';
+import { Button, Seal, Segmented } from './ui';
 
 const cellKey = (ch: number, s: number) => `${ch}-${s}`;
 const COUNTS = [10, 20, 50, 0];
@@ -32,6 +32,7 @@ export function PracticePanel() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [count, setCount] = useState(20);
   const [onlyWrong, setOnlyWrong] = useState(false);
+  const [onlyGv, setOnlyGv] = useState(false);
   /** Ô, hàng hoặc cột đang được trỏ tới. */
   const [at, setAt] = useState<{ ch?: number; s?: number }>({});
   const [progress] = useState(getProgress);
@@ -53,7 +54,10 @@ export function PracticePanel() {
 
   const mix = picked.size === 0;
   const isWrong = (q: Question) => progress[q.id] !== undefined && progress[q.id] < 1;
-  const inScope = questions.filter((q) => mix || picked.has(cellKey(q.ch, q.s)));
+  const inCells = questions.filter((q) => mix || picked.has(cellKey(q.ch, q.s)));
+  const gvCount = inCells.filter((q) => q.gv).length;
+  const useGv = onlyGv && gvCount > 0;
+  const inScope = useGv ? inCells.filter((q) => q.gv) : inCells;
   const wrongCount = inScope.filter(isWrong).length;
   const useWrong = onlyWrong && wrongCount > 0;
   const pool = useWrong ? inScope.filter(isWrong) : inScope;
@@ -152,6 +156,17 @@ export function PracticePanel() {
           onChange={setCount}
           options={COUNTS.map((n) => ({ value: n, label: n === 0 ? 'Tất cả' : n }))}
         />
+        {gvCount > 0 && (
+          <button
+            type="button"
+            aria-pressed={useGv}
+            onClick={() => setOnlyGv(!useGv)}
+            className="flex h-12 items-center gap-3 rounded-full border border-line-2 bg-white/60 px-5 text-[14px] font-normal text-ink-2 lift hover:text-ink aria-pressed:border-gold aria-pressed:bg-gold-soft aria-pressed:text-ink"
+          >
+            <Seal className="text-[15px]" />
+            Giáo viên {gvCount}
+          </button>
+        )}
         {wrongCount > 0 && (
           <button
             type="button"

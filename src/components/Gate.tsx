@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { keepKey, storedKey } from '@/features/bas/sealed';
 import { Ring } from './Lines';
 
 /** SHA-256 của mật khẩu. Đổi mật khẩu: `printf MAT_KHAU | sha256sum`. */
@@ -13,7 +14,7 @@ async function sha256(s: string) {
 
 const remembered = () => {
   try {
-    return sessionStorage.getItem(KEY) === HASH;
+    return sessionStorage.getItem(KEY) === HASH && storedKey() !== null;
   } catch {
     return false;
   }
@@ -38,6 +39,7 @@ export function Gate({ children }: { children: ReactNode }) {
     setBad(false);
     if (v.length < LENGTH) return;
     if ((await sha256(v)) === HASH) {
+      await keepKey(v);
       try {
         sessionStorage.setItem(KEY, HASH);
       } catch {

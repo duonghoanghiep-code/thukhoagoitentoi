@@ -22,6 +22,8 @@ ELT1 Part 1 dùng chung khung luyện tập, thi thử với BAS (`src/features/
 python3 scripts/build-elt1-part1.py ELT1_Question_Bank_Part_1.md
 ```
 
+Một phần câu BAS Part 1 nằm ở `src/content/bas/extra.json` dưới dạng mã hóa. Cách mở và khóa lại ghi ở đầu `scripts/seal.mjs`. Đổi mật khẩu web thì phải mở bằng mật khẩu cũ rồi khóa lại bằng mật khẩu mới.
+
 TTHCM nằm trong `src/features/tthcm/`. Bài mẫu mỗi mã là một file `src/content/tthcm/<mã>.txt` (dòng `# ` là chủ đề lớn, `## ` là đề mục, `*…*` in nghiêng); sơ đồ tư duy tự dựng nguyên văn từ file đó. Bài mẫu chỉ dùng để chấm (chưa mở trang học) nằm ở `src/content/tthcm/mau/`; đề thi thử ở `src/content/tthcm/exams.ts`.
 
 Mỗi lần đẩy mã lên nhánh `main`, Vercel tự deploy lại.
